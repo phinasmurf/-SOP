@@ -37,6 +37,7 @@ Heraf får vi så at det første koordinat er funktionen partiel afledt med hens
 - definitionsmængder, førsteorden
 - Gradienter
 == Globale og lokale minima og maksima
+Minima og maksima er de punkter hvor der enten lokalt eller globalt er den højeste værdi af en funktion. Når vi arbejder med flere variable opstår der dog nogle problemer med at finde minima og maksima, da vi ikke bare kan bruge de klassiske metoder som bruges til funktioner af en variable. Der opstår nemlig lokale minima og maksima, som kan gøre det svært at finde det globale minima eller maksima. Der kan f.eks. forekommer saddelpunkter, som kan være svære at komme over for at finde globalt punkt. Se *figur*:
 
 - Bestemmelse af lokale og globale minima og maksima vha. partielle afledte (hvad er problemet med at finde globale minima og maksima, når der er flere variable? Det er nemmere med kun 2 variable, evt ift maskinæring med 1.000 parametre)
 
