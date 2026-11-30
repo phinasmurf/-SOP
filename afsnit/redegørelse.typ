@@ -14,10 +14,24 @@ En multivariabel funktion, også kaldet en funktion af flere variable, er funkti
 ) <graf-xyz>
 For at kunne plotte grafer i sådan et koordinatsystem kræver det dog at funktion kun tager to input ind og har et output @khan_multi. Vi kommer til at tage udgangspunkts i en lineær funktion af to variable som ser således ud:
 $ f(x,y) = a x + b y + c $
-Hvor $a, b, c$ er vores parametre, eller konstanter. $x, y$ er vores variable.
+Hvor $a, b, c$ er vores parametre, eller konstanter. $x, y$ er vores variable. Vi kan visualisere denne  funktion i et 3 dimensionelt rum, som kan ses i @3d. Vi ved det er *en lineær sammenhæng og kan derfor forvente en flad plan* - skal dette forklares?
+
+#figure(
+  image("../img/axbyc_3d.png", width: 80%),
+  caption: [3D graf af funktion f(x,y)],
+) <3d>
+
 
 == Differentiation af funktioner af flere variable
-Når vi differentiere en funktion af en variable så ønsker vi at finde ud af hvad hældningen er i præcis det punkt.  Når vi differentiere med funktioner af flere variable, ønsker vi at finde hældningen i én bestemt retning ad gangen, hvilket kaldes for partielle afledte. Det er ikke alle funktioner, af flere variable eller ikke, som er differentiable. At funktionen er differentiabel kræver at man kan beregne differentialet til ethvert punkt @ml_mystery. Kernen af at differentiere funktioner af flere variable er således at man lader en af variablerne være variabel, hvilket er den man differentiere, mens man holder de andre variable konstante @aau2018. Notationen for dette skrives som: 
+Når vi differentiere en funktion af en variable så ønsker vi at finde ud af hvad hældningen er i præcis det punkt. For en funktion med en variabel er den differentiabel når differentialkvotienten har en entydig og endelig grænseværdi når vi lader skridtene gå mod nul, hvilket også beskrives som en glat graf når funktionen plottes. Derimod når vi differentierer med funktioner af flere variable, ønsker vi stadig at finde hældningen, men her er det i én bestemt retning ad gangen. Det er det partielle afledte, altså retningshældningen, for en af variablerne i en bestemt retning. Med andre ord, er den partielle afledte altså differentiationen af en af variablerne mens de andre variabler holdes konstante. Dette kan visualiseres med snitkurver. En snitkurve er en plan som er parallel med enten x- eller y-aksen i en given funktion, skæringen mellem planen og funktionen kaldes snitkurven. Dette kan ses på @snitkurve
+#figure(
+  image("../img/axbyc_3d.png", width: 80%),
+  caption: [Snitkurve af funktionen f(x,y)]
+) <snitkurve>
+
+* billede af snitkurve i en funktion* 
+
+\ Dette gøres med de partielle afledte . Det er ikke alle funktioner, af flere variable eller ikke, som er differentiable. At funktionen er differentiabel kræver at man kan beregne differentialet til ethvert punkt @ml_mystery. Kernen af at differentiere funktioner af flere variable er således at man lader en af variablerne være variabel, hvilket er den man differentiere, mens man holder de andre variable konstante @aau2018. Notationen for dette skrives som: 
 $ frac(partial , partial x) f(x, y) = f'_x (x,y) $ 
 $ frac(partial , partial y) f(x, y) = f'_y (x,y) $
 Her kaldes $partial$ for et blødt d. Når man differentiere en funktion af flere variable bruges de samme regneregler som for differentiation af en variabel. 
@@ -41,9 +55,6 @@ Minima og maksima er de punkter hvor der enten lokalt eller globalt er den høje
 
 - Bestemmelse af lokale og globale minima og maksima vha. partielle afledte (hvad er problemet med at finde globale minima og maksima, når der er flere variable? Det er nemmere med kun 2 variable, evt ift maskinæring med 1.000 parametre)
 
-== Mindste kvadrats metode med flere variable
-- Hvordan udvides mindste kvadrats metode til funktioner af flere variable
-- Hvordan bliver afvigelsen en funktion af flere variable
 
 = Optimeringsalgoritme
 I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. Derfor bygger optimeringsalgoritmer netop på matematikken bag multivariable funktioner og differentiation af disse.
@@ -58,6 +69,11 @@ blød folk op til differentiation, opvarminng f(x,y)=z
 == Mindste kvadrats metode
 - Hvordan opstilles en kvadratsums funktion
 - Hvordan kan man minimere den vha. differentation 
+
+== Mindste kvadrats metode med flere variable
+- Hvordan udvides mindste kvadrats metode til funktioner af flere variable
+- Hvordan bliver afvigelsen en funktion af flere variable
+- 
 
 == Matematikken bag Gradient Descent
 Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, derfor er den en god start (forklar mere uddybende).
