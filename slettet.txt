@@ -1,0 +1,1 @@
+Deraf kan man plotte en funktion med en variabel på et x-y graf, hvor x-aksen er den uafhængige variabel og y-aksen er den afhængige variabel, også kaldet funktionsværdien.
