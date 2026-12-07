@@ -1,0 +1,11 @@
+3.2 
+- Introduktion til funktioner af flere variable (f.eks. grafisk repræsentation)
+- Partielle afledte (f.eks. ∂f/∂x, ∂f/∂y)
+- definitionsmængder, førsteorden
+- Gradienter
+
+3.3
+- Bestemmelse af lokale og globale minima og maksima vha. partielle afledte (hvad er problemet med at finde globale minima og maksima, når der er flere variable? Det er nemmere med kun 2 variable, evt ift maskinæring med 1.000 parametre)
+- Forskellen på global/local
+
+For at finde et maksima af en funktion af flere variable bruges gradienter. De bruges for at finde ud af hvor og hvor stejlt en funktion  stiger. 

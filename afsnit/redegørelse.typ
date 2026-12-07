@@ -8,7 +8,7 @@ Man har kun et input og et output, hvilket kan visualiseres i et koordinatsystem
   image("/img/graf_x_y.png", width: 60%),
   caption: [x,y-plot],
 ) <graf-xy>
-\ Tager vi udgangspunkt i funktioner af to variable, $f(x,y)$, så kræver det et tredimensionelt koordinatsystem til at kunne tegne grafen. Det skyldes at vi skal bruge to akser til de to uafhængige variable, og en akse til funktionsværdien. Funktionsværdien kaldes typisk for z-aksen som afbildes lodret opad, således at $z = f(x,y)$. Grafen for en funktion af en variable danner en kurve i rummet, hvor grafen for en funktion af to variable danner en flade i rummet. Det tredimensionelle rum er visualiseret i @graf-xyz. *Ville det være smart at vise grafer med?*
+\ Tager vi udgangspunkt i funktioner af to variable, $f(x,y)$, så kræver det et tredimensionelt koordinatsystem til at kunne tegne grafen. Det skyldes at vi skal bruge to akser til de to uafhængige variable, og en akse til funktionsværdien. Funktionsværdien kaldes typisk for z-aksen som afbildes lodret opad, således at $z = f(x,y)$. Grafen for en funktion af en variable danner en kurve i rummet, hvor grafen for en funktion af to variable danner en flade i rummet. Det tredimensionelle rum er visualiseret i @graf-xyz. *Ville det være smart at vise grafer med?* JA!!!
 #figure(
   image("/img/graf_x_y_z.png", width: 60%),
   caption: [x,y,z-plot],
@@ -42,6 +42,17 @@ Hvis vi vender tilabage til snitkurven, er det netop den vi kan bruge til at ill
 En funktion af flere variable kan f.eks. se således ud: $ f(x)=a x+b y +c $
 Her er $x$ og $y$ to forskellige variable. Når man skal differentiere funktioner af flere variable, hedder det partiel differentiation. Kernen i partiel differentiation er at man holder den ene af variablerne konstante mens man differentiere den anden @aau2018.
 
+Det er også muligt med funktioner af flere variable at finde anden ordens partielle afledte. Ved at kigge på  Ved første ordens partielle afledte får vi to nye differentierede funktioner som set ovenfor:
+$ (partial f)/ (partial x) "&" (partial f)/ (partial y)  $
+
+Ved at differentiere første ordens partielle afledte får man fire ny funktioener som noteres @aau2018 :
+$ f_"xx"(x,y) = (partial^2 f) /(partial x^2)(x,y) $
+$ f_"xy"(x,y) = (partial^2 f) /(partial y partial x)(x,y) $
+$ f_"yx"(x,y) = (partial^2 f) /(partial x partial y)(x,y) $
+$ f_"yy"(x,y) = (partial^2 f) /(partial y^2)(x,y) $
+
+Vi kommer nærmere ind på anden ordens partielle afledte når vi snakker om maksima og minima.
+
 == Gradienter 
 Gradienten af en funktion er en vektor som fortæller i hvilken retning funktionen vokser mest i et bestemt punkt. Det er altså den som gør vi kan finde hældningen af funktioner af flere variable @ml_mystery. For at finde gradient kræver det derfor at vi har differentialet af vores givne funktion. Gradienten er defineret af nabla-operatoren:
 $ nabla eq.triple (nabla/(nabla x), nabla/(nabla y)) $
@@ -49,14 +60,13 @@ Dette er altså definitioen på gradienten, det er en vektor som betegner vektor
 $ nabla f(x, y) =  (nabla/(nabla x), nabla/(nabla y)) f(x,y) = (nabla/(nabla x)f(x,y), nabla/(nabla y)f(x,y) ) $
 Heraf får vi så at det første koordinat er funktionen partiel afledt med hensyn til x, og det andet koordinat er funktionen partiel afledt med hensyn til y. Nabla-operatoren findes i flere dimensioner. Forskellen på nabla-operatoren og gradienten er at gradienten er resultatet af at bruge nabla-operatoren på en funktion af flere variable@webmat_gradient.
 
-- Introduktion til funktioner af flere variable (f.eks. grafisk repræsentation)
-- Partielle afledte (f.eks. ∂f/∂x, ∂f/∂y)
-- definitionsmængder, førsteorden
-- Gradienter
-== Globale og lokale minima og maksima
-Minima og maksima er de punkter hvor der enten lokalt eller globalt er den højeste værdi af en funktion. Når vi arbejder med flere variable opstår der dog nogle problemer med at finde minima og maksima, da vi ikke bare kan bruge de klassiske metoder som bruges til funktioner af en variable. Der opstår nemlig lokale minima og maksima, som kan gøre det svært at finde det globale minima eller maksima. Der kan f.eks. forekommer saddelpunkter, som kan være svære at komme over for at finde globalt punkt. Se *figur*:
 
-- Bestemmelse af lokale og globale minima og maksima vha. partielle afledte (hvad er problemet med at finde globale minima og maksima, når der er flere variable? Det er nemmere med kun 2 variable, evt ift maskinæring med 1.000 parametre)
+== Globale og lokale minima og maksima
+Minima og maksima er de punkter hvor der enten lokalt eller globalt er den højeste værdi af en funktion. Når vi arbejder med flere variable opstår der dog nogle problemer med at finde minima og maksima. Der opstår nemlig lokale minima og maksima, som kan gøre det svært at finde det globale minima eller maksima. Der kan f.eks. forekommer saddelpunkter, som kan være svære at komme over for at finde globalt punkt. Se *figur*:
+
+Men den analytiske tilgang til at finde ekstrema er meget lig med den man bruger når man finder det i funktioner af en variable. Men det kommer i lidt flere steps. Vi starter med at prøve at finde lokalt maksima/minima. Til at starte med gør man som med en variabel. Af en funktion, $f(x,y)$, ønsker vi at finde de input punkter hvor gradienten er nul. Det vil vise hvor tangent planen er flad @khan_partial_test. Altså, gradienten har sin nul vektor: 
+$ nabla f(x,y) = 0 $
+Men dette er ikke nok for at finde ud af om vi har lokalt minima, maksima eller endda et sadelpunkt. Her kommer 2. ordens partielle afledte ind i billedet. Disse bruger vi til at finde ud af hvordan en hældning hælder.
 
 
 = Optimeringsalgoritme
