@@ -77,9 +77,11 @@ Det bliver dog langt mere kompliceret og i nogle tilfælde umuligt at finde et g
 I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. I maskinlæring, fx billedgenkendelse, er der typisk mange tusinde input, fremfor de to, $(x,y)$ som vi har arbejdet med. Man kan deraf forestille sig hvor kompliceret det er at skulle finde andens ordens partielle afledte af alle tusinde parametre og undersøge om funktion har maksimum eller minimum. Yderligere i maskinlæring er der ikke en begrænset region. Den analytiske metode til at finde et ekstrema er derfor ikke en reel mulighed i den virkelig verdenen, da det ville tage for meget energi ift. en numerisk tilgang. Sådan en tilgang finder ikke eksakte værdier, men estimater som er tæt nok på. Derfor bygger optimeringsalgoritmer netop på matematikken bag multivariable funktioner og differentiation af disse. 
 
 == Lineær regression
-Regression er en analyse metode til at finde den bedste model og/eller funktion til en række datapunkter. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? 
-- sammenhæng mellem variable, regression(smodel), modellens afvigelser fra observede data
-blød folk op til differentiation, opvarminng f(x,y)=z
+Regression er den måde man modellerer og undersøger sammenhænge mellem input og output på baggrund af data, for at forudsige nye værdier. Når vi specifikt arbejder med lineær regression, betyder det at vi bruger en linear model som tolkning/forventning af det mønster vi kommer til at se i dataene. En linear model ser således ud:
+$ y = a x+b $
+I regressionen er det så a og b som parametre som vi skruer på for at få x og y til at have den bedste sammenhæng. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? Vi kan vurdere om modellens parametre er gode vha. mindste kvadraters metode, som vi snakker mere om i næste afsnit. For at vurdere funktionen er god, ser vi på afvigelsen mellem vores forventede output og faktiske output. Dette kaldes residualer og betegnes: $ r_i = y_i - hat(y)_i $ Her er $r_i$ afvigelsen mellem forventet output og faktiske output, $y_i$ er den observerede y-værdi ud fra datasættet og $hat(y)_i$ er den estimerede y-værdi ud fra modellen. Målet er altså at finde den model, herefter "indstille" parametrene ud fra dataen for at få det mindste residual.
+@fb2013
+
 
 == Mindste kvadrats metode
 - Hvordan opstilles en kvadratsums funktion
@@ -95,10 +97,6 @@ Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, derfo
 - Inkluder f(x,y) = x^2 + y^2 som eksempel, og forklar hvordan gradienten bruges til at finde minimum.
 - Vis matematikken og kobl det på mindste kvadrats metode, og hvordan man kan bruge gradient descent til at finde minimum af kvadratsums afvigelsen. 
 - kvadratssums afvigelsen som loss funktion
-
-== Adam 
-- Forklar hvordan Adam optimering fungerer og hvorfor det er en forbedring i forhold til Gradient Descent.
-(HVIS TID; MEN EN HEL ALGORITME SKAL LAVES???)
 
 == Hvorfor er optimering vigtigt i machine learning
 - Forklar at optimering er vigtigt i machine learning, fordi det bruges til at finde de parametre, der giver den bedst mulige model ud fra store mængder data.

@@ -9,3 +9,13 @@
 - Forskellen på global/local
 
 For at finde et maksima af en funktion af flere variable bruges gradienter. De bruges for at finde ud af hvor og hvor stejlt en funktion  stiger. 
+
+4.1 
+Det er netop her hvor mindste kvadraters metode kommer ind i billedet. Fokus på om parametrene er gode = lsm og om output er godt afvigelser mellem data og forventet ish
+- sammenhæng mellem variable, regression(smodel), modellens afvigelser fra observede data
+blød folk op til differentiation, opvarminng f(x,y)=z
+Regression er en analyse metode til at finde den bedste model og/eller funktion til en række datapunkter. 
+
+4 == Adam 
+- Forklar hvordan Adam optimering fungerer og hvorfor det er en forbedring i forhold til Gradient Descent.
+(HVIS TID; MEN EN HEL ALGORITME SKAL LAVES???)
