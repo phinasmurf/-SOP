@@ -67,15 +67,17 @@ Minima og maksima er de punkter hvor der enten lokalt eller globalt er den høje
 Men den analytiske tilgang til at finde ekstrema er meget lig med den man bruger når man finder det i funktioner af en variable. Men det kommer i lidt flere steps. Vi starter med at prøve at finde lokalt maksima/minima. Til at starte med gør man som med en variabel. Af en funktion, $f(x,y)$, ønsker vi at finde de input punkter hvor gradienten er nul. Det vil vise hvor tangent planen er flad @khan_partial_test. Altså, gradienten har sin nul vektor: 
 $ nabla f(x,y) = 0 $
 Men dette er ikke nok for at finde ud af om vi har lokalt minima, maksima eller endda et sadelpunkt. Her kommer 2. ordens partielle afledte ind i billedet. Disse bruger vi til at finde ud af hvordan en hældning hælder.
-
+Dette kaldes andens ordens partielle afledte test, og den kan bruges til analytisk at verificere om vores fundne punkt tidligere er lokalt minima, maksima eller sadelpunkt @khan_partial_test. \
+Man udregner for sin funktion af andens ordens partielle afledte denne:
+$ H = f_"xx"(x_0, y_0)f_"yy"(x_0, y_0) - f_"xy" (x_0, y_0)^2 $
+Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere. \
+Det bliver dog langt mere kompliceret og i nogle tilfælde umuligt at finde et globalt ekstrema, i hvert fald uden afgrænsning. Ved at sætte en afgrænsning er man garanteret et globalt ekstrema  
 
 = Optimeringsalgoritme
-I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. Derfor bygger optimeringsalgoritmer netop på matematikken bag multivariable funktioner og differentiation af disse.
-Noget med analytisk og numerisk optimering.
-- Forklar at analytisk metode ik er nødvendig, eller muligt, men numerisk metode er nødvendig, når der er mange variable.
+I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. I maskinlæring, fx billedgenkendelse, er der typisk mange tusinde input, fremfor de to, $(x,y)$ som vi har arbejdet med. Man kan deraf forestille sig hvor kompliceret det er at skulle finde andens ordens partielle afledte af alle tusinde parametre og undersøge om funktion har maksimum eller minimum. Yderligere i maskinlæring er der ikke en begrænset region. Den analytiske metode til at finde et ekstrema er derfor ikke en reel mulighed i den virkelig verdenen, da det ville tage for meget energi ift. en numerisk tilgang. Sådan en tilgang finder ikke eksakte værdier, men estimater som er tæt nok på. Derfor bygger optimeringsalgoritmer netop på matematikken bag multivariable funktioner og differentiation af disse. 
 
 == Lineær regression
-Til at starte med når vi arbejder med funktioner af en variabel 
+Regression er en analyse metode til at finde den bedste model og/eller funktion til en række datapunkter. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? 
 - sammenhæng mellem variable, regression(smodel), modellens afvigelser fra observede data
 blød folk op til differentiation, opvarminng f(x,y)=z
 
