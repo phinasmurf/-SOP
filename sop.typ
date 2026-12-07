@@ -41,7 +41,14 @@ Resumé \
 #outline(title: "Indholdsfortegnelse")
 
 #pagebreak()
-#set page(footer: "Side %p af %P", )
+#counter(page).update(1)
+#set page(
+  footer: context [
+    #align(center)[
+      Side #counter(page).display("1") af #counter(page).final().first()
+    ]
+  ],
+)
 
 = Indledning \
 Optimering spiller en central rolle i mange af de teknologier, der anvendes i dag, fra ruteplanlæg-

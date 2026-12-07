@@ -80,12 +80,13 @@ I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der gi
 Regression er den måde man modellerer og undersøger sammenhænge mellem input og output på baggrund af data, for at forudsige nye værdier. Når vi specifikt arbejder med lineær regression, betyder det at vi bruger en linear model som tolkning/forventning af det mønster vi kommer til at se i dataene. En linear model ser således ud:
 $ y = a x+b $
 I regressionen er det så a og b som parametre som vi skruer på for at få x og y til at have den bedste sammenhæng. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? Vi kan vurdere om modellens parametre er gode vha. mindste kvadraters metode, som vi snakker mere om i næste afsnit. For at vurdere funktionen er god, ser vi på afvigelsen mellem vores forventede output og faktiske output. Dette kaldes residualer og betegnes: $ r_i = y_i - hat(y)_i $ Her er $r_i$ afvigelsen mellem forventet output og faktiske output, $y_i$ er den observerede y-værdi ud fra datasættet og $hat(y)_i$ er den estimerede y-værdi ud fra modellen. Målet er altså at finde den model, herefter "indstille" parametrene ud fra dataen for at få det mindste residual.
-@fb2013
-
 
 == Mindste kvadrats metode
-- Hvordan opstilles en kvadratsums funktion
-- Hvordan kan man minimere den vha. differentation 
+Formålet med mindste kvadraters metode er at mindske residualet for hvert datapunkt. Vi ønsker altså at gøre afstanden mellem vores datapunkter og regressionslinje mindst mulig på flest mulige datapunkter @fb2013. Der findes mange måder at mindske afstanden og finde paramatrene. Vi bruger mindste kvadraters metode da det er en simpel og effektiv måde. Den tager højde for at datapunkter kan have forskellige fortegn og dermed udligne hinanden, dette gøres ved at tage kvadratet. Herefter gør kvadratet også at større fejl spiller en større rolle en små fejl.
+Ved mindste kvadraters metode opstilles en anden funktion end den vi arbejder med, da det nu er parametrene som er i fokus. Hvis vi f.eks. ønsker at finde værdien for en funktion af en paramter, $f(x)=a$, så er fremgangsmåden følgende. Vi starter med at finde summen af alle kvadrerede afvigelser mellem de målte data og funktionen, f.eks g(x)=a, her er det så kun a vi kan ændre på for at gøre funktionen mindre:
+$ q(a) = (g(1)-"data"_1) + (g(2)-"data"_2) + (g(3)-"data"_3) $
+Heraf kan $g(1), g(2) "&" g(3)$ skrives som a, da noget med konstant. Så vil vi gerne differentiere funktionen, fordi vi ønsker at minimere funktionen da det er det som giver den bedst mulige funktion @fb2013. Vi differentiere funktionen og sætter den lig nul, ligesom da vi skulle finde minima af en funktion af flere variable. Nu gør vi det så kun med en variabel og med en førsteordens differentiation, men tanken bag er lidt det samme. Ved at løse: $ q'(a) = 0 $
+Finder man der hvor funktionen er mindst og heraf hvad a som parameter bør være for at få mindst mulige kvadrater @fb2013.
 
 == Mindste kvadrats metode med flere variable
 - Hvordan udvides mindste kvadrats metode til funktioner af flere variable
@@ -97,6 +98,8 @@ Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, derfo
 - Inkluder f(x,y) = x^2 + y^2 som eksempel, og forklar hvordan gradienten bruges til at finde minimum.
 - Vis matematikken og kobl det på mindste kvadrats metode, og hvordan man kan bruge gradient descent til at finde minimum af kvadratsums afvigelsen. 
 - kvadratssums afvigelsen som loss funktion
+, så kan vi skrive den som: $ L(a) = sum_(i=1)^n (y_i - (a))^2 $
+Til at starte med, den nye funktion er med ord egentlig bare vores residual for det givne datapunkt. 
 
 == Hvorfor er optimering vigtigt i machine learning
 - Forklar at optimering er vigtigt i machine learning, fordi det bruges til at finde de parametre, der giver den bedst mulige model ud fra store mængder data.
