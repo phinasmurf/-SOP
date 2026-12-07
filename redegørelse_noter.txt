@@ -20,6 +20,12 @@ Regression er en analyse metode til at finde den bedste model og/eller funktion 
 - Hvordan opstilles en kvadratsums funktion
 - Hvordan kan man minimere den vha. differentation 
 
+4.3
+- Hvordan udvides mindste kvadrats metode til funktioner af flere variable
+- Hvordan bliver afvigelsen en funktion af flere variable
+- skriv evt. til hver def. at der er n muligheder
+
+
 4 == Adam 
 - Forklar hvordan Adam optimering fungerer og hvorfor det er en forbedring i forhold til Gradient Descent.
 (HVIS TID; MEN EN HEL ALGORITME SKAL LAVES???)

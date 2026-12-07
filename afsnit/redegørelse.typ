@@ -82,6 +82,7 @@ $ y = a x+b $
 I regressionen er det så a og b som parametre som vi skruer på for at få x og y til at have den bedste sammenhæng. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? Vi kan vurdere om modellens parametre er gode vha. mindste kvadraters metode, som vi snakker mere om i næste afsnit. For at vurdere funktionen er god, ser vi på afvigelsen mellem vores forventede output og faktiske output. Dette kaldes residualer og betegnes: $ r_i = y_i - hat(y)_i $ Her er $r_i$ afvigelsen mellem forventet output og faktiske output, $y_i$ er den observerede y-værdi ud fra datasættet og $hat(y)_i$ er den estimerede y-værdi ud fra modellen. Målet er altså at finde den model, herefter "indstille" parametrene ud fra dataen for at få det mindste residual.
 
 == Mindste kvadrats metode
+residualet mellem hver x & y, i anden (kvadrat) og summen af dem alle giver en funktion, den diff. og diff = 0
 Formålet med mindste kvadraters metode er at mindske residualet for hvert datapunkt. Vi ønsker altså at gøre afstanden mellem vores datapunkter og regressionslinje mindst mulig på flest mulige datapunkter @fb2013. Der findes mange måder at mindske afstanden og finde paramatrene. Vi bruger mindste kvadraters metode da det er en simpel og effektiv måde. Den tager højde for at datapunkter kan have forskellige fortegn og dermed udligne hinanden, dette gøres ved at tage kvadratet. Herefter gør kvadratet også at større fejl spiller en større rolle en små fejl.
 Ved mindste kvadraters metode opstilles en anden funktion end den vi arbejder med, da det nu er parametrene som er i fokus. Hvis vi f.eks. ønsker at finde værdien for en funktion af en paramter, $f(x)=a$, så er fremgangsmåden følgende. Vi starter med at finde summen af alle kvadrerede afvigelser mellem de målte data og funktionen, f.eks g(x)=a, her er det så kun a vi kan ændre på for at gøre funktionen mindre:
 $ q(a) = (g(1)-"data"_1) + (g(2)-"data"_2) + (g(3)-"data"_3) $
@@ -89,12 +90,23 @@ Heraf kan $g(1), g(2) "&" g(3)$ skrives som a, da noget med konstant. Så vil vi
 Finder man der hvor funktionen er mindst og heraf hvad a som parameter bør være for at få mindst mulige kvadrater @fb2013.
 
 == Mindste kvadrats metode med flere variable
-- Hvordan udvides mindste kvadrats metode til funktioner af flere variable
-- Hvordan bliver afvigelsen en funktion af flere variable
-- 
+Udvider vi mindste kvadraters metode til at indeholde flere variable kan vi f.eks. omskrive funktion g til:
+$ g(x) = a_1 dot f_1(x) + a_2 dot f_2(x) $
+Hvoraf $f_1(x) = x^2$ og $f_2(x)=x$, men kan selvfølgelige være hvilken som helst given funktion som afhænger af x. Heraf er vores g(x) en funktion som afhænger af to parametre og af to funktioner som begge afhænger af x. Igen sætter vi q til at være summen af kvadraterne på afvigelserne:
+$ q(a_1, a_2) = (g(1)-y_1)^2 +(g(2)-y_2)^2 +...+ (g(n)-y_n)^2 $
+Forskellen er nu at q er en funktion af to variable, som vi ønsker at finde minimum af. Dette gør vi ved at finde de partielle afledte mht. $a_1 "&" a_2$ @fb2013: 
+$ (partial q)/(partial a_1) "&" (partial q)/(partial a_2) $
+Hvorefter vi finder: 
+$ (partial q)/(partial a_1) = 0 \ (partial q)/(partial a_2)=0 $
+Dette kan også skrives som en mere generel formel:
+$ q(a_1, a_2) = sum_(i=1)^n (y_i - g(x_i))^2 $
+Dette bliver generelle formel for mindste kvadraters metode med to parametre som skal optimeres. N er datapunkter osv..
 
 == Matematikken bag Gradient Descent
-Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, derfor er den en god start (forklar mere uddybende).
+Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig en værdi. Det er en simpel og effektiv metode til at. . Gradient descent formlen ser således ud:
+$ x_(n+1) = x_n - alpha gradient f(x_n) $
+
+Vi bruger mindste kvadraters metode som loss function til lineær regression da det er en meget let og anderkendt metode til netop lineær regression.
 - Inkluder f(x,y) = x^2 + y^2 som eksempel, og forklar hvordan gradienten bruges til at finde minimum.
 - Vis matematikken og kobl det på mindste kvadrats metode, og hvordan man kan bruge gradient descent til at finde minimum af kvadratsums afvigelsen. 
 - kvadratssums afvigelsen som loss funktion
