@@ -19,28 +19,29 @@ Det er let at se på grafen her hvor minimummet for funktionen ligger, men det e
 
 
 == Differentiation af funktioner af flere variable
-Når vi differentiere en funktion af en variable, vil vi finde hældningen i et bestemt punkt. For en funktion af en variabel kræver det at differentialkvotienten har en entydig og endelig grænseværdi når vi lader skridtene gå mod nul: $ f'(x_0) = display(lim_(h->0)) (f(x_0 + h)-f(x_0))/h "skal den med?" $ Hvilket også kan beskrives som en glat graf, uden knæk, når funktionen plottes, se @graf-xy. 
+Når vi differentiere en funktion af en variable, vil vi finde hældningen i et bestemt punkt. For en funktion af en variabel kræver det at differentialkvotienten har en entydig og endelig grænseværdi når vi lader skridtene gå mod nul: $ f'(x_0) = display(lim_(h->0)) (f(x_0 + h)-f(x_0))/h $ Hvilket også kan beskrives som en glat graf, uden knæk, når funktionen plottes, se @graf-xy. 
 
-Når vi har en funktioner af flere variable, vil vi stadig undersøge hældningen. Men i stedet for hældningen i et bestemt punkt, vil vi undersøge den i én bestemt retning ad gangen. Det gør vi ved brug af partielle afledte, hvor vi lader en variabel ændrer sig og holder de andre konstante. Det kan visualiseres gennem en snitkurve, som er en parallel plan med enten x- eller y-aksen der skærer grafen for funktionen. 
+Når vi har en funktion af flere variable, vil vi stadig undersøge hældningen. Men i stedet for hældningen i et bestemt punkt, vil vi undersøge den i én bestemt retning ad gangen. Det gør vi ved brug af partielle afledte, hvor vi lader en variabel ændrer sig og holder de andre konstante. Det kan visualiseres gennem en snitkurve, som er skæringskurven mellem grafen for funktionen og et plan, hvor $x$ eller $y$ holdes konstant, se @snitkurve. En snitfunktion til snitkurven for konstant $y_0$ er den funktion hvor og vi lader x-variere. Altså $g(x)=f(x,y_0)$ @aimat_snit. Tilsvarende ved konstant $x_0$ og vi lader y variere får man snitfunktionen $h(y)=f(x_0,y)$. Hvis vi derefter vil finde hældningen langs snitkurven differentieres snitfunktionen.
 
-=== Snitkurver, -funktioner 
-Dette kan visualiseres med snitkurver. En snitkurve er en plan som er parallel med enten x- eller y-aksen i en given funktion, skæringen mellem planen og funktionen kaldes snitkurven. Dette kan ses på @snitkurve
 #figure(
   image("../img/axbyc_3d.png", width: 80%),
   caption: [Snitkurve af funktionen f(x,y)]
 ) <snitkurve>
 
-* billede af snitkurve i en funktion* 
+Notationen for første ordens partielle afledede af $f(x,y)$ med hensyn til henholdsvis $x$ og $y$ skrives som: 
+$ frac(partial , partial x) f(x, y) = f_x (x,y) $ 
+$ frac(partial , partial y) f(x, y) = f_y (x,y) $
+Her kaldes $partial$ for et blødt d. Når man differentiere en funktion af flere variable bruges de samme regneregler som for differentiation af en variabel. Yderligere, når de partielle afledede funktioner $f_x (x,y)$ og $f_y (x,y)$ er veldefineret i alle punkter i et givent område, så er de i sig selv funktioner af to reelle variable @aau2018. 
 
-\ Dette gøres med de partielle afledte . Det er ikke alle funktioner, af flere variable eller ikke, som er differentiable. At funktionen er differentiabel kræver at man kan beregne differentialet til ethvert punkt @ml_mystery. Kernen af at differentiere funktioner af flere variable er således at man lader en af variablerne være variabel, hvilket er den man differentiere, mens man holder de andre variable konstante @aau2018. Notationen for dette skrives som: 
-$ frac(partial , partial x) f(x, y) = f'_x (x,y) $ 
-$ frac(partial , partial y) f(x, y) = f'_y (x,y) $
-Her kaldes $partial$ for et blødt d. Når man differentiere en funktion af flere variable bruges de samme regneregler som for differentiation af en variabel. 
+Snitfunktionen $g(x) = f(x, y_0)$ fra tidligere giver en funktion langs et bestemt snit, men den partielle afledte $f_x (x,y)$ er en generel funktion der viser hældningen i $x$-retningen for vilkårlige $(x,y)$ punkter hvor $y$ er konstant under differentiationen. \ *Giv f.eks. eksempel via. snitkurven*
 
-Hvis vi vender tilabage til snitkurven, er det netop den vi kan bruge til at illustrere hvordan vi finder de partielle afledede. Når vi holder en variabel konstant og kun differentierer den anden variabel, får vi nemlig snitkurven så vi kan finde du af hvad hældningen er i det punkt.
-
-En funktion af flere variable kan f.eks. se således ud: $ f(x)=a x+b y +c $
-Her er $x$ og $y$ to forskellige variable. Når man skal differentiere funktioner af flere variable, hedder det partiel differentiation. Kernen i partiel differentiation er at man holder den ene af variablerne konstante mens man differentiere den anden @aau2018.
+Et hurtigt eksempel på en funktion af to variable kunne være $f(x,y) = x^2 + y^2$. Heraf kan vi finde snitfunktion hvor $y_0 = 2$:
+$ f(x,2) = g(x) = x^2 + 4 $ 
+Differentierer vi snitfunktionen får vi hældningen i det givne snit:
+$ g'(x) = 2x $
+Hvis vi derimod finder den partielle afledte med hensyn til x, får vi:
+$ (partial)/(partial x) f_x (x,y) = 2x $
+De giver altså begge $2x$ da den ikke afhænger af $y$. Men snitfunktionen er knyttet til en bestemt værdi af $y$ hvor partielle afledte gælder for hele funktionen.
 
 Det er også muligt med funktioner af flere variable at finde anden ordens partielle afledte. Ved at kigge på  Ved første ordens partielle afledte får vi to nye differentierede funktioner som set ovenfor:
 $ (partial f)/ (partial x) "&" (partial f)/ (partial y)  $
@@ -51,17 +52,28 @@ $ f_"xy"(x,y) = (partial^2 f) /(partial y partial x)(x,y) $
 $ f_"yx"(x,y) = (partial^2 f) /(partial x partial y)(x,y) $
 $ f_"yy"(x,y) = (partial^2 f) /(partial y^2)(x,y) $
 
-Vi kommer nærmere ind på anden ordens partielle afledte når vi snakker om maksima og minima.
+Netop fordi førsteordens partielle afledte selv er funktioner af to reelle variable, bliver det muligt at finde de partielle afledte af anden orden.Vi kommer nærmere ind på anden ordens partielle afledte når vi snakker om maksima og minima. \
+Så partielle afledte bruges altså til at finde hældningen i en bestemt retning, men det er ikke tilstrækkelig information til at finde et minimum eller maksimum. Derfor bruges gradienten, som er en vektor der kan beskrive i hvilken retning en hældning er.
 
 == Gradienter 
-Gradienten af en funktion er en vektor som fortæller i hvilken retning funktionen vokser mest i et bestemt punkt. Det er altså den som gør vi kan finde hældningen af funktioner af flere variable @ml_mystery. For at finde gradient kræver det derfor at vi har differentialet af vores givne funktion. Gradienten er defineret af nabla-operatoren:
-$ nabla eq.triple (nabla/(nabla x), nabla/(nabla y)) $
-Dette er altså definitioen på gradienten, det er en vektor som betegner vektoren i to dimensioner. Gradienten for vores tidligere funktion $f(x,y)$ er således:
-$ nabla f(x, y) =  (nabla/(nabla x), nabla/(nabla y)) f(x,y) = (nabla/(nabla x)f(x,y), nabla/(nabla y)f(x,y) ) $
-Heraf får vi så at det første koordinat er funktionen partiel afledt med hensyn til x, og det andet koordinat er funktionen partiel afledt med hensyn til y. Nabla-operatoren findes i flere dimensioner. Forskellen på nabla-operatoren og gradienten er at gradienten er resultatet af at bruge nabla-operatoren på en funktion af flere variable@webmat_gradient.
+Gradienten af en funktion er en vektor som fortæller i hvilken retning funktionen vokser mest i et bestemt punkt. Længden af gradienten er defineret som normen af vektoren, og gradienten er nulvektoren i stationære punkter @baeldung_gradient. Gradienten er defineret af nabla-operatoren:
+$ nabla eq.triple (partial/(partial x), partial/(partial y)) $
+Gradienten tager et punkt á to input og giver en 2 dimensionel vektor. Så gradienten af en funktion er lig med vektoren med de partielle afledede @khan_gradient. For at finde gradient kræver det derfor at vi har de partielle afledte af vores givne funktion. 
+Gradienten for en given funktion $f(x,y)$ er således:
+$ nabla f(x, y) =  (partial/(partial x), partial/(partial y)) f(x,y) = (partial/(partial x)f(x,y), partial/(partial y)f(x,y) ) $
+Heraf får vi så at det første koordinat er funktionen partiel afledt med hensyn til x, og det andet koordinat er funktionen partiel afledt med hensyn til y. Nabla-operatoren findes i flere dimensioner end to. Ligeså mange variable man har til en funktion, så mange koordinater har gradienten @khan_gradient. Skrevet matematisk betyder det:
+$ f(x_1, x_2, ... , x_n) = gradient f_n = ((partial f)/(partial x_1), (partial f)/(partial x_2), ... , (partial f)/(partial x_n) ) $
+Forskellen på nabla-operatoren og gradienten er at gradienten er resultatet af at bruge nabla-operatoren på en funktion af flere variable @webmat_gradient. \
+Bruger vi eksemplet $f(x,y) = x^2 + y^2$ får vi gradienten:
+$ nabla f(x,y) = (2x,2y) $
+Det er også muligt med eksemplet at se at et givent punkt vil give en vektor der peger væk fra origo, vi arbejder i punkt(1,1)
+$ nabla f(1,1) = ((partial f)/(partial x), (partial f)/(partial y))= (2dot 1,2 dot 1)=(2,2) $
+Vi får altså en vektor der peger væk fra origo. Det er også relativt let at forestille sig at jo længere væk fra origo vi kommer, jo længere bliver vektoren, samtidig med at vi kan se det i @graf-xyz.
 
 
 == Globale og lokale minima og maksima
+=== Lokale ekstrema 
+Ekstrema er en betegnelse for både minima og maksima. 
 Minima og maksima er de punkter hvor der enten lokalt eller globalt er den højeste værdi af en funktion. Når vi arbejder med flere variable opstår der dog nogle problemer med at finde minima og maksima. Der opstår nemlig lokale minima og maksima, som kan gøre det svært at finde det globale minima eller maksima. Der kan f.eks. forekommer saddelpunkter, som kan være svære at komme over for at finde globalt punkt. Se *figur*:
 
 Men den analytiske tilgang til at finde ekstrema er meget lig med den man bruger når man finder det i funktioner af en variable. Men det kommer i lidt flere steps. Vi starter med at prøve at finde lokalt maksima/minima. Til at starte med gør man som med en variabel. Af en funktion, $f(x,y)$, ønsker vi at finde de input punkter hvor gradienten er nul. Det vil vise hvor tangent planen er flad @khan_partial_test. Altså, gradienten har sin nul vektor: 
@@ -71,6 +83,8 @@ Dette kaldes andens ordens partielle afledte test, og den kan bruges til analyti
 Man udregner for sin funktion af andens ordens partielle afledte denne:
 $ H = f_"xx"(x_0, y_0)f_"yy"(x_0, y_0) - f_"xy" (x_0, y_0)^2 $
 Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere. \
+
+=== Globale ekstrema
 Det bliver dog langt mere kompliceret og i nogle tilfælde umuligt at finde et globalt ekstrema, i hvert fald uden afgrænsning. Ved at sætte en afgrænsning er man garanteret et globalt ekstrema  
 
 = Optimeringsalgoritme

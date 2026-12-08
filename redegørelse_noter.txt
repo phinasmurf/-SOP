@@ -11,6 +11,14 @@ Hvor $a, b, c$ er vores parametre, eller konstanter. $x, y$ er vores variable. V
 3.1
 men her er det i én bestemt retning ad gangen. Det er det partielle afledte, altså retningshældningen, for en af variablerne i en bestemt retning. Med andre ord, er den partielle afledte altså differentiationen af en af variablerne mens de andre variabler holdes konstante.
 
+Dette kan visualiseres med snitkurver. En snitkurve er en plan som er parallel med enten x- eller y-aksen i en given funktion, skæringen mellem planen og funktionen kaldes snitkurven. Dette kan ses på @snitkurve
+
+\ Dette gøres med de partielle afledte . Det er ikke alle funktioner, af flere variable eller ikke, som er differentiable. At funktionen er differentiabel kræver at man kan beregne differentialet til ethvert punkt @ml_mystery. Kernen af at differentiere funktioner af flere variable er således at man lader en af variablerne være variabel, hvilket er den man differentiere, mens man holder de andre variable konstante @aau2018.
+En funktion af flere variable kan f.eks. se således ud: $ f(x)=a x+b y +c $
+
+Her er $x$ og $y$ to forskellige variable. Når man skal differentiere funktioner af flere variable, hedder det partiel differentiation. Kernen i partiel differentiation er at man holder den ene af variablerne konstante mens man differentiere den anden @aau2018.
+Snitkurven fra tidligere er en kurve der viser funktionens hældning i én bestemt retning når $x$ fastholdes i $x_0$, snitfunktionen er heraf den specifikke funktion til funktionen når x er $x_0$. På den anden side er de partielle afledte en generel funktion der viser hældningen i alle punkter hvor f.eks. y er konstant.
+
 3.2 
 - Introduktion til funktioner af flere variable (f.eks. grafisk repræsentation)
 - Partielle afledte (f.eks. ∂f/∂x, ∂f/∂y)
