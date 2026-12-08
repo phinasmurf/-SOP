@@ -75,26 +75,37 @@ Vi får altså en vektor der peger væk fra origo. Det er også relativt let at 
 Ekstrema er en betegnelse for både minima og maksima. Når vi snakker om ekstrema i en funktion er det vigtigt at skelne mellem globale og lokale ekstrema. Et globalt minimum er det punkt hvor funktionen har den laveste værdi i hele sin mængde. Et lokalt minimum er derimod et punkt hvor funktionen har den laveste værdi i et bestemt område. Det samme gælder for globale og lokale maksima. 
 
 === Lokale ekstrema 
-Vil vi finde et lokalt ekstrema for en funktion af flere variable kan vi bruge gradienten. Vi ved at ved stationære punkter er gradienten lig med nulvektoren. Derfor kan vi finde lokale ekstrema ved at finde de punkter hvor gradienten er lig med nulvektoren. Det er samme tilgang som når vi finder lokale ekstrema for funktioner af en variabel, hvor differentialkvotienten er lig med nul. Matematisk kan det skrives som:
+Vil vi finde et lokalt ekstrema for en funktion af flere variable kan vi bruge gradienten. Vi ved at ved stationære punkter er gradienten lig med nulvektoren. Afgrænser vi et område funktionsmængden af en funktion, er vi garanteret at finde et lokalt ekstrema. Som vi kan finde ved at finde de punkter hvor gradienten er lig med nulvektoren. Det er samme tilgang som når vi finder lokale ekstrema for funktioner af en variabel, hvor differentialkvotienten er lig med nul. 
+
+\ Matematisk kan det skrives som:
 $ nabla f(x,y) = 0 $
-Når vi arbejder med flere variable opstår der dog nogle problemer med at finde minima og maksima. Der opstår nemlig lokale minima og maksima, som kan gøre det svært at finde det globale minima eller maksima. Der kan f.eks. forekommer saddelpunkter, som kan være svære at komme over for at finde globalt punkt. Se *figur*:
+
+Der kan f.eks. forekommer saddelpunkter, som kan være svære at komme over for at finde globalt punkt. Se *figur*:
 
 Men den analytiske tilgang til at finde ekstrema er meget lig med den man bruger når man finder det i funktioner af en variable. Men det kommer i lidt flere steps. Vi starter med at prøve at finde lokalt maksima/minima. Til at starte med gør man som med en variabel. Af en funktion, $f(x,y)$, ønsker vi at finde de input punkter hvor gradienten er nul. Det vil vise hvor tangent planen er flad @khan_partial_test. Altså, gradienten har sin nul vektor: 
 $ nabla f(x,y) = 0 $
-Men dette er ikke nok for at finde ud af om vi har lokalt minima, maksima eller endda et sadelpunkt. Her kommer 2. ordens partielle afledte ind i billedet. Disse bruger vi til at finde ud af hvordan en hældning hælder.
-Dette kaldes andens ordens partielle afledte test, og den kan bruges til analytisk at verificere om vores fundne punkt tidligere er lokalt minima, maksima eller sadelpunkt @khan_partial_test. \
+Ligesom med en funktion af en variabel, kan man ikke vide om det er et lokalt minimum eller maksimum man finder ved nulvektoren. Yderligere, når man arbejder med flere variable kan der også forekomme saddelpunkter, som er et punkt hvor funktionen har en højere værdi end de omkringliggende punkter i en retning, men lavere værdi i en anden retning, se @saddle-point .
+
+#figure(
+  image("../img/saddle_point.svg", width: 80%),
+  caption: [Saddelpunkt af funktionen f(x,y) - billede wikipedia],
+) <saddle-point>
+
+Det er derfor nødvendigt at bruge andre metoder til at bestemme om der er lokalt maksimum, minimum eller saddelpunkt. Der findes forskellige metoder, men alle analytiske tilgange kræver at man finder de partielle afledte af anden orden. Man kan nemlig bruge anden ordens partielle afledte til at finde ud af hvordan en hældning hælder. Man kan bla.a. bruge det som kaldes andens ordens partielle afledte test, der netop verificere hvordan et givent punkt hælder @khan_partial_test. 
+
+
 Man udregner for sin funktion af andens ordens partielle afledte denne:
-$ H = f_"xx"(x_0, y_0)f_"yy"(x_0, y_0) - f_"xy" (x_0, y_0)^2 $
-Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere. \
+$ H = f_"xx" (x_0, y_0)f_"yy" (x_0, y_0) - f_"xy" (x_0, y_0)^2 $
+Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere @khan_partial_test. \
 
 === Globale ekstrema
-Det bliver dog langt mere kompliceret og i nogle tilfælde umuligt at finde et globalt ekstrema, i hvert fald uden afgrænsning. Ved at sætte en afgrænsning er man garanteret et globalt ekstrema  
+Målet med optimering er at finde et globalt ekstrema, men dette kan være svært at finde da der opstår lokale ekstrema. På en funktions hele mængde er det ikke garanteret at finde et globalt ekstrema, da funktionen kan uendelig mange bakker og dale. Metoden til at finde et globalt ekstrema er at finde alle lokale ekstrema og sammenligne dem, men det kan være svært og nogle gange umulig med komplicerede funktioner at gøre. Derfor bruges der i stedet optimeringsalgoritmer til at finde et globalt ekstrema, som er en numerisk tilgang til at finde et minimum eller maksimum.
 
 = Optimeringsalgoritme
-I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. I maskinlæring, fx billedgenkendelse, er der typisk mange tusinde input, fremfor de to, $(x,y)$ som vi har arbejdet med. Man kan deraf forestille sig hvor kompliceret det er at skulle finde andens ordens partielle afledte af alle tusinde parametre og undersøge om funktion har maksimum eller minimum. Yderligere i maskinlæring er der ikke en begrænset region. Den analytiske metode til at finde et ekstrema er derfor ikke en reel mulighed i den virkelig verdenen, da det ville tage for meget energi ift. en numerisk tilgang. Sådan en tilgang finder ikke eksakte værdier, men estimater som er tæt nok på. Derfor bygger optimeringsalgoritmer netop på matematikken bag multivariable funktioner og differentiation af disse. 
+I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. I fx billedgenkendelse, er der typisk mange tusinde eller millioner af input, altså variable, fremfor de to, $(x,y)$ som vi har arbejdet med. Man kan deraf forestille sig hvor kompliceret det er at skulle finde andens ordens partielle afledte af alle tusinde parametre og undersøge hvor funktionen har maksimum eller minimum. Yderligere i maskinlæring er der ikke en begrænset funktionsmængde. Den analytiske metode til at finde et ekstrema er derfor ikke en reel mulighed i den virkelig verdenen, da det ville tage for meget tid og ressourcer ift. en numerisk tilgang. Sådan en tilgang finder ikke eksakte værdier, men estimater som er tæt nok på. Optimeringsalgoritmer bygger på matematikken af multivariable funktioner med fokus på partielle afledte og gradienter. 
 
 == Lineær regression
-Regression er den måde man modellerer og undersøger sammenhænge mellem input og output på baggrund af data, for at forudsige nye værdier. Når vi specifikt arbejder med lineær regression, betyder det at vi bruger en linear model som tolkning/forventning af det mønster vi kommer til at se i dataene. En linear model ser således ud:
+Regression er den måde man modellerer og undersøger sammenhænge mellem input og output på baggrund af data, for at forudsige nye værdier. Når vi specifikt arbejder med lineær regression, betyder det at vi bruger en lineær model som tolkning/forventning af det mønster vi kommer til at se i dataene. En linear model ser således ud:
 $ y = a x+b $
 I regressionen er det så a og b som parametre som vi skruer på for at få x og y til at have den bedste sammenhæng. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? Vi kan vurdere om modellens parametre er gode vha. mindste kvadraters metode, som vi snakker mere om i næste afsnit. For at vurdere funktionen er god, ser vi på afvigelsen mellem vores forventede output og faktiske output. Dette kaldes residualer og betegnes: $ r_i = y_i - hat(y)_i $ Her er $r_i$ afvigelsen mellem forventet output og faktiske output, $y_i$ er den observerede y-værdi ud fra datasættet og $hat(y)_i$ er den estimerede y-værdi ud fra modellen. Målet er altså at finde den model, herefter "indstille" parametrene ud fra dataen for at få det mindste residual.
 
@@ -120,11 +131,18 @@ $ q(a_1, a_2) = sum_(i=1)^n (y_i - g(x_i))^2 $
 Dette bliver generelle formel for mindste kvadraters metode med to parametre som skal optimeres. N er datapunkter osv..
 
 == Matematikken bag Gradient Descent
-Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig en værdi. Det er en simpel og effektiv metode til at. . Gradient descent formlen ser således ud:
+Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig en værdi.En af de forskel fra at finde lokale ekstrema analytisk og numerisk gennem gradient descent, er at gradient descent ikke bruger andenordens partielle afledte. Den bruger bare gradienten med førsteordens partielle afledte, hvilket gør den meget hurtigere og kræver mindre "regnekraft". Det er en simpel, effektiv og anerkendt metode til at fit lineære modeller. Gradient descent formlen ser således ud:
 $ x_(n+1) = x_n - alpha gradient f(x_n) $
-En af de forskel fra at finde lokale ekstrema analytisk og numerisk gennem gradient descent, er at gradient descent ikke bruger andenordens partielle afledte. Den bruger bare gradienten med førsteordens partielle afledte, hvilket gør den meget hurtigere og kræver mindre "regnekraft". 
+Hvor $x_n$ er den nuværende værdi, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learning rate, og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. Gradient descent starter med en tilfældig værdi for $x_0$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at vi har fundet et minimum. 
 
-Den vigtigeste parameter i gradient descent at vælge rigtig er $alpha$, da den kan ødelægge optimeringen. $alpha$ er skridt størrelsen. Hvis den er for stor divergerer modellen, er den for lille går det alt for langsomt til at gradient descent er en fordel at bruge @medium_GD. 
+=== "Problemer" med Gradient Descent
+Den er vigtigt i gradient descent at vælge  $alpha$ helt rigtig, da den kan ødelægge optimeringen. Hvis den er for stor divergerer(forklar) modellen, er den for lille går det alt for langsomt til at gradient descent er en fordel at bruge @medium_GD. 
+Yderligere, er gradient descent ikke garanteret at finde 
+
+=== Loss funktion
+er mindste kvadraters metodes funktion  :)
+"I maskinlæring bruges loss funktioner til at vurdere hvor godt en model passer til data. Loss funktioner måler forskellen mellem de forudsagte værdier og de faktiske værdier, og jo mindre forskellen er, jo bedre passer modellen til data. I lineær regression bruges mindste kvadraters metode som loss funktion, da det er en simpel og effektiv måde at minimere afvigelsen mellem de forudsagte og faktiske værdier." no trust andet citat"
+
 
 https://www.khanacademy.org/math/multivariable-calculus/applications-of-multivariable-derivatives/optimizing-multivariable-functions/a/what-is-gradient-descent 
 

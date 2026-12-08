@@ -29,7 +29,12 @@ Snitkurven fra tidligere er en kurve der viser funktionens hældning i én beste
 - Bestemmelse af lokale og globale minima og maksima vha. partielle afledte (hvad er problemet med at finde globale minima og maksima, når der er flere variable? Det er nemmere med kun 2 variable, evt ift maskinæring med 1.000 parametre)
 - Forskellen på global/local
 
-For at finde et maksima af en funktion af flere variable bruges gradienter. De bruges for at finde ud af hvor og hvor stejlt en funktion  stiger. 
+For at finde et maksima af en funktion af flere variable bruges gradienter. De bruges for at finde ud af hvor og hvor stejlt en funktion  stiger.
+
+Men dette er ikke nok for at finde ud af om vi har lokalt minima, maksima eller endda et sadelpunkt. Her kommer 2. ordens partielle afledte ind i billedet. Disse bruger vi til at finde ud af hvordan en hældning hælder.
+Dette kaldes , og den kan bruges til analytisk at verificere om vores fundne punkt tidligere er lokalt minima, maksima eller sadelpunkt @khan_partial_test. \
+Det bliver dog langt mere kompliceret og i nogle tilfælde umuligt at finde et globalt ekstrema, i hvert fald uden afgrænsning. Ved at sætte en afgrænsning er man garanteret et globalt ekstrema 
+
 
 4.1 
 Det er netop her hvor mindste kvadraters metode kommer ind i billedet. Fokus på om parametrene er gode = lsm og om output er godt afvigelser mellem data og forventet ish
