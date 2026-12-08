@@ -16,7 +16,7 @@ ax1.set_zlabel("z")
 
 #plot af funktion af to variable i 3d rum
 def f(x,y):    
-    return x**2 + y**2
+    return 1*x + 1*y + 1
 
 x = np.linspace(-10, 10, 100)
 y = np.linspace(-10, 10, 100)

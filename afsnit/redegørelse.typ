@@ -2,29 +2,29 @@
 #set text(lang: "da")
 
 = Redegørelse for funktioner af flere variable
-En funktion af flere variable, også kaldet en multivariabel funktion, er funktioner der har mere end én uafhængig variabel @webmat_multi. I en klassisk funktion afhænger funktionsværdien kun af en enkelt variabel, nemlig x-værdien. Altså: $ f(x) = x $ 
+En funktion af flere variable, også kaldet en multivariabel funktion, er funktioner der har mere end én uafhængig variabel @webmat_multi. I en klassisk funktion afhænger funktionsværdien kun af en enkelt variabel, nemlig x-værdien. Altså: $ y = f(x) $ 
 Man har kun et input og et output, hvilket kan visualiseres i et koordinatsystem med to dimensioner, nemlig x-aksen og y-aksen. Se @graf-xy med graf for $f(x)=x^2$. 
 #figure(
   image("/img/graf_x_y.png", width: 60%),
   caption: [x,y-plot af $f(x)=x^2$],
 ) <graf-xy>
-\ Tager vi udgangspunkt i funktioner af to variable, $f(x,y)$, så kræver det et tredimensionelt koordinatsystem for at kunne tegne grafen. Det skyldes at vi skal bruge to akser til de to uafhængige variable, og en akse til funktionsværdien. Funktionsværdien kaldes typisk for z-aksen og  afbildes oftest lodret opad, således at $z = f(x,y)$. I modsætning til grafen for en funktion af en variable der danner en kurve i rummet, danner grafen for en funktion af to variable en flade i rummet. Det tredimensionelle rum er visualiseret i @graf-xyz med graf for $f(x,y) = x^2 + y^2$
+\ Tager vi udgangspunkt i funktioner af to variable, $f(x,y)$, så kræver det et tredimensionelt koordinatsystem for at kunne tegne grafen. Det skyldes at vi skal bruge to akser til de to uafhængige variable, og en akse til funktionsværdien. Funktionsværdien er z-aksen, også skrevet $f(x,y)$, og  afbildes oftest lodret opad, således at $z = f(x,y)$. I modsætning til grafen for en funktion af en variable der danner en kurve i planen, danner grafen for en funktion af to variable en flade i rummet. Det tredimensionelle rum er visualiseret i @graf-xy med graf for $f(x,y) = x^2 + y^2$
 #figure(
   image("/img/graf_x_y_z.png", width: 60%),
   caption: [x,y,z-plot af $f(x,y)=x^2+y^2$],
 ) <graf-xyz>
-Vi kommer til at tage udgangspunkts i en lineær funktion af to variable som ser således ud:
-$ f(x,y) = a x + b y + c $
-Hvor $a, b, c$ er vores parametre, eller konstanter. $x, y$ er vores variable. Vi kan visualisere denne  funktion i et 3 dimensionelt rum, som kan ses i @3d. Vi ved det er *en lineær sammenhæng og kan derfor forvente en flad plan* - skal dette forklares?
+Det er let at se på grafen her hvor minimummet for funktionen ligger, men det er ikke lige så let, når funktionen har flere variable eller når vi skal undersøge hvordan den ændrer sig i forskellige retninger. Derfor bruges differentiation af flere variable til at bestemme hældninger og steder hvor der potentielt er et minimum eller maksimum.
 
-#figure(
-  image("../img/axbyc_3d.png", width: 80%),
-  caption: [3D graf af funktion f(x,y)],
-) <3d>
+\
 
 
 == Differentiation af funktioner af flere variable
-Når vi differentiere en funktion af en variable så ønsker vi at finde ud af hvad hældningen er i præcis det punkt. For en funktion med en variabel er den differentiabel når differentialkvotienten har en entydig og endelig grænseværdi når vi lader skridtene gå mod nul, $f'(x_0) = display(lim_(h->0)) (f(x_0 + h)-f(x_0))/h$, hvilket også beskrives som en glat graf når funktionen plottes. Derimod når vi differentierer med funktioner af flere variable, ønsker vi stadig at finde hældningen, men her er det i én bestemt retning ad gangen. Det er det partielle afledte, altså retningshældningen, for en af variablerne i en bestemt retning. Med andre ord, er den partielle afledte altså differentiationen af en af variablerne mens de andre variabler holdes konstante. Dette kan visualiseres med snitkurver. En snitkurve er en plan som er parallel med enten x- eller y-aksen i en given funktion, skæringen mellem planen og funktionen kaldes snitkurven. Dette kan ses på @snitkurve
+Når vi differentiere en funktion af en variable, vil vi finde hældningen i et bestemt punkt. For en funktion af en variabel kræver det at differentialkvotienten har en entydig og endelig grænseværdi når vi lader skridtene gå mod nul: $ f'(x_0) = display(lim_(h->0)) (f(x_0 + h)-f(x_0))/h "skal den med?" $ Hvilket også kan beskrives som en glat graf, uden knæk, når funktionen plottes, se @graf-xy. 
+
+Når vi har en funktioner af flere variable, vil vi stadig undersøge hældningen. Men i stedet for hældningen i et bestemt punkt, vil vi undersøge den i én bestemt retning ad gangen. Det gør vi ved brug af partielle afledte, hvor vi lader en variabel ændrer sig og holder de andre konstante. Det kan visualiseres gennem en snitkurve, som er en parallel plan med enten x- eller y-aksen der skærer grafen for funktionen. 
+
+=== Snitkurver, -funktioner 
+Dette kan visualiseres med snitkurver. En snitkurve er en plan som er parallel med enten x- eller y-aksen i en given funktion, skæringen mellem planen og funktionen kaldes snitkurven. Dette kan ses på @snitkurve
 #figure(
   image("../img/axbyc_3d.png", width: 80%),
   caption: [Snitkurve af funktionen f(x,y)]

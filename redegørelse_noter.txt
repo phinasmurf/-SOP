@@ -1,3 +1,16 @@
+3
+Vi kommer til at tage udgangspunkts i en lineær funktion af to variable som ser således ud:
+$ f(x,y) = a x + b y + c $
+Hvor $a, b, c$ er vores parametre, eller konstanter. $x, y$ er vores variable. Vi kan visualisere denne  funktion i et 3 dimensionelt rum, som kan ses i @3d. Vi ved det er *en lineær sammenhæng og kan derfor forvente en flad plan* - skal dette forklares?
+
+#figure(
+  image("../img/axbyc_3d.png", width: 80%),
+  caption: [3D graf af funktion f(x,y)],
+) <3d>
+
+3.1
+men her er det i én bestemt retning ad gangen. Det er det partielle afledte, altså retningshældningen, for en af variablerne i en bestemt retning. Med andre ord, er den partielle afledte altså differentiationen af en af variablerne mens de andre variabler holdes konstante.
+
 3.2 
 - Introduktion til funktioner af flere variable (f.eks. grafisk repræsentation)
 - Partielle afledte (f.eks. ∂f/∂x, ∂f/∂y)
