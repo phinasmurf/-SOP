@@ -2,16 +2,16 @@
 #set text(lang: "da")
 
 = Redegørelse for funktioner af flere variable
-Funktion af flere variable, også kaldet en multivariabel funktion, er funktioner der har mere end én uafhængig variabel @webmat_multi. I en klassisk funktion afhænger funktionsværdien kun af en enkelt variabel, nemlig x-værdien. Altså: $ f(x) = x $ 
-Man har kun et input og et output, hvilket kan visualiseres i et koordinatsystem med to dimensioner, nemlig x-aksen og y-aksen. Dette er visualiseret i @graf-xy. 
+En funktion af flere variable, også kaldet en multivariabel funktion, er funktioner der har mere end én uafhængig variabel @webmat_multi. I en klassisk funktion afhænger funktionsværdien kun af en enkelt variabel, nemlig x-værdien. Altså: $ f(x) = x $ 
+Man har kun et input og et output, hvilket kan visualiseres i et koordinatsystem med to dimensioner, nemlig x-aksen og y-aksen. Se @graf-xy med graf for $f(x)=x^2$. 
 #figure(
   image("/img/graf_x_y.png", width: 60%),
-  caption: [x,y-plot],
+  caption: [x,y-plot af $f(x)=x^2$],
 ) <graf-xy>
-\ Tager vi udgangspunkt i funktioner af to variable, $f(x,y)$, så kræver det et tredimensionelt koordinatsystem til at kunne tegne grafen. Det skyldes at vi skal bruge to akser til de to uafhængige variable, og en akse til funktionsværdien. Funktionsværdien kaldes typisk for z-aksen som afbildes lodret opad, således at $z = f(x,y)$. Grafen for en funktion af en variable danner en kurve i rummet, hvor grafen for en funktion af to variable danner en flade i rummet. Det tredimensionelle rum er visualiseret i @graf-xyz. *Ville det være smart at vise grafer med?* JA!!!
+\ Tager vi udgangspunkt i funktioner af to variable, $f(x,y)$, så kræver det et tredimensionelt koordinatsystem for at kunne tegne grafen. Det skyldes at vi skal bruge to akser til de to uafhængige variable, og en akse til funktionsværdien. Funktionsværdien kaldes typisk for z-aksen og  afbildes oftest lodret opad, således at $z = f(x,y)$. I modsætning til grafen for en funktion af en variable der danner en kurve i rummet, danner grafen for en funktion af to variable en flade i rummet. Det tredimensionelle rum er visualiseret i @graf-xyz med graf for $f(x,y) = x^2 + y^2$
 #figure(
   image("/img/graf_x_y_z.png", width: 60%),
-  caption: [x,y,z-plot],
+  caption: [x,y,z-plot af $f(x,y)=x^2+y^2$],
 ) <graf-xyz>
 Vi kommer til at tage udgangspunkts i en lineær funktion af to variable som ser således ud:
 $ f(x,y) = a x + b y + c $
@@ -105,6 +105,12 @@ Dette bliver generelle formel for mindste kvadraters metode med to parametre som
 == Matematikken bag Gradient Descent
 Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig en værdi. Det er en simpel og effektiv metode til at. . Gradient descent formlen ser således ud:
 $ x_(n+1) = x_n - alpha gradient f(x_n) $
+En af de forskel fra at finde lokale ekstrema analytisk og numerisk gennem gradient descent, er at gradient descent ikke bruger andenordens partielle afledte. Den bruger bare gradienten med førsteordens partielle afledte, hvilket gør den meget hurtigere og kræver mindre "regnekraft". 
+
+Den vigtigeste parameter i gradient descent at vælge rigtig er $alpha$, da den kan ødelægge optimeringen. $alpha$ er skridt størrelsen. Hvis den er for stor divergerer modellen, er den for lille går det alt for langsomt til at gradient descent er en fordel at bruge @medium_GD. 
+
+https://www.khanacademy.org/math/multivariable-calculus/applications-of-multivariable-derivatives/optimizing-multivariable-functions/a/what-is-gradient-descent 
+
 
 Vi bruger mindste kvadraters metode som loss function til lineær regression da det er en meget let og anderkendt metode til netop lineær regression.
 - Inkluder f(x,y) = x^2 + y^2 som eksempel, og forklar hvordan gradienten bruges til at finde minimum.
