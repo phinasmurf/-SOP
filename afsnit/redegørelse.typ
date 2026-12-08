@@ -72,9 +72,12 @@ Vi får altså en vektor der peger væk fra origo. Det er også relativt let at 
 
 
 == Globale og lokale minima og maksima
+Ekstrema er en betegnelse for både minima og maksima. Når vi snakker om ekstrema i en funktion er det vigtigt at skelne mellem globale og lokale ekstrema. Et globalt minimum er det punkt hvor funktionen har den laveste værdi i hele sin mængde. Et lokalt minimum er derimod et punkt hvor funktionen har den laveste værdi i et bestemt område. Det samme gælder for globale og lokale maksima. 
+
 === Lokale ekstrema 
-Ekstrema er en betegnelse for både minima og maksima. 
-Minima og maksima er de punkter hvor der enten lokalt eller globalt er den højeste værdi af en funktion. Når vi arbejder med flere variable opstår der dog nogle problemer med at finde minima og maksima. Der opstår nemlig lokale minima og maksima, som kan gøre det svært at finde det globale minima eller maksima. Der kan f.eks. forekommer saddelpunkter, som kan være svære at komme over for at finde globalt punkt. Se *figur*:
+Vil vi finde et lokalt ekstrema for en funktion af flere variable kan vi bruge gradienten. Vi ved at ved stationære punkter er gradienten lig med nulvektoren. Derfor kan vi finde lokale ekstrema ved at finde de punkter hvor gradienten er lig med nulvektoren. Det er samme tilgang som når vi finder lokale ekstrema for funktioner af en variabel, hvor differentialkvotienten er lig med nul. Matematisk kan det skrives som:
+$ nabla f(x,y) = 0 $
+Når vi arbejder med flere variable opstår der dog nogle problemer med at finde minima og maksima. Der opstår nemlig lokale minima og maksima, som kan gøre det svært at finde det globale minima eller maksima. Der kan f.eks. forekommer saddelpunkter, som kan være svære at komme over for at finde globalt punkt. Se *figur*:
 
 Men den analytiske tilgang til at finde ekstrema er meget lig med den man bruger når man finder det i funktioner af en variable. Men det kommer i lidt flere steps. Vi starter med at prøve at finde lokalt maksima/minima. Til at starte med gør man som med en variabel. Af en funktion, $f(x,y)$, ønsker vi at finde de input punkter hvor gradienten er nul. Det vil vise hvor tangent planen er flad @khan_partial_test. Altså, gradienten har sin nul vektor: 
 $ nabla f(x,y) = 0 $
