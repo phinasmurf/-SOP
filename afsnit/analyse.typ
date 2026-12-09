@@ -25,7 +25,7 @@ Hvilket er indenfor den nøjagtighedsgrænse som er sat på $+ - 0.5$. Vi kan se
   caption: [Scatterplot af data],
 ) <loss_landskab_0.2>
 Vi kan for det første se at der kun er et minima, så gradienten kommer altid til at stile efter det globale minima. For det andet, kan vi se at gradient descent rammer bunden, men på vejen når den at overshoot og glider altså ikke "pænt" ned ad bakken. $alpha$ er dog ikke for høj, så der kommer ikke divergens hvoraf gradient descent slet ikke kan finde minimum. \
-Sættes $alpha$ for højt, f.eks. $alpha = 2$, tager gradient descent for store skridt og kan simpelthen ikke komme ned i bakken og ramme minimum.
+Sættes $alpha$ for højt, f.eks. $alpha = 2$, tager gradient descent for store skridt og kan simpelthen ikke komme ned i bakken og ramme minimum. Jeg har lavet nye data ud fra samme matematiske model og lader gradient descent konvergere:
 
 
 

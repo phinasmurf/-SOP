@@ -44,9 +44,8 @@ Resumé \
 #counter(page).update(1)
 #set page(
   footer: context [
-    #align(center)[
-      Side #counter(page).display("1") af #counter(page).final().first()
-    ]
+    #align(center)[]
+    Side #counter(page).display("1") af #counter(page).final().first()
   ],
 )
 
