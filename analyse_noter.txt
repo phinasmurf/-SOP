@@ -1,0 +1,8 @@
+INTRO
+Introduktion til hvordan og hvilke algoritmer jeg vil undersøge, hvordan jeg vil lægge vægt på forskellige parametre, og hvordan jeg vil analysere algoritmen.
+- Skrive om hvilken model som algoritmen skal optimere, andengrads og/eller flere?
+- Tabsfunktionen, hvordan beregnes den, og hvorfor er det netop denne som skal minimeres? (skriver jeg hellere om dette i redegørelsen for optimeringsalgoritmen?)
+- Kort om algoritmens hvilke startværdier der anvendes og med hvilken learning rate samt hvor mange iterationer der køres.
+- Vurderingskriterier for algoritmens performance, f.eks. hvor hurtigt den konvergerer, og hvor tæt den kommer på det globale minimum.
+- vurdering af: hvor tæt på den originale model kommer algoritmen
+- vurdering af: hvor goft algoritmen finder minimum af tabsfunktionen, og forklar differencen
