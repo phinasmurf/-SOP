@@ -135,13 +135,18 @@ Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, den b
 $ x_(n+1) = x_n - alpha gradient f(x_n) $
 Hvor $x_n$ er den nuværende værdi, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learning rate, og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. Gradient descent starter med en tilfældig værdi for $x_0$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at vi har fundet et minimum. 
 
-=== "Problemer" med Gradient Descent
-Den er vigtigt i gradient descent at vælge  $alpha$ helt rigtig, da den kan ødelægge optimeringen. Hvis den er for stor divergerer(forklar) modellen, er den for lille går det alt for langsomt til at gradient descent er en fordel at bruge @medium_GD. 
-Yderligere, er gradient descent ikke garanteret at finde 
-
 === Loss funktion
 er mindste kvadraters metodes funktion  :)
 "I maskinlæring bruges loss funktioner til at vurdere hvor godt en model passer til data. Loss funktioner måler forskellen mellem de forudsagte værdier og de faktiske værdier, og jo mindre forskellen er, jo bedre passer modellen til data. I lineær regression bruges mindste kvadraters metode som loss funktion, da det er en simpel og effektiv måde at minimere afvigelsen mellem de forudsagte og faktiske værdier." no trust andet citat"
+
+=== Begrænsninger med Gradient Descent
+Gradient descent har flere begrænsninger. Den er yderst sensitiv overfor learningrate, og den er ikke optimal til at finde globale minimum. Det er den ikke da gradienten kun peger direkte hvor den står nu, det første gæt er altså også et make og break for om gradient descent kan finde det globale minimum.
+Den er vigtigt i gradient descent at vælge  $alpha$ helt rigtig, da den kan ødelægge optimeringen. Hvis den er for stor divergerer(forklar) modellen, er den for lille går det alt for langsomt til at gradient descent er en fordel at bruge @medium_GD. 
+Yderligere, er gradient descent ikke garanteret at finde 
+- learning rate er vigtig (evt. med grafik)
+- local minimum er issue
+
+
 
 
 https://www.khanacademy.org/math/multivariable-calculus/applications-of-multivariable-derivatives/optimizing-multivariable-functions/a/what-is-gradient-descent 

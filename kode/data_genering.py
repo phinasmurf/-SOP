@@ -4,20 +4,19 @@ from pathlib import Path
 import pandas as pd
 
 #Definerer de originale parametre 
-a = 6
+a = 5
 b = 2
-c = 6
 
 #Indstillinger
 n = 100
-noise_std = 10
+noise_std = 3
 
 #Generer inputdata for x værdierne 
 x_1 = np.random.uniform(-5, 5, n)
 x_2 = np.random.uniform(-5, 5, n)
 
 #Ideel y-værdi
-y_ideal = a*x_1+b*x_2+c
+y_ideal = a*x_1+b*x_2
 
 #-----------------Støj genering---------------
 noise =  np.random.normal(0, noise_std, n)
@@ -33,9 +32,7 @@ pd.DataFrame({
     "y": y_data
 }).to_csv(Path(__file__).with_name("data.csv"), index=False)
 
-
 #Visualiser data
-
 plt.scatter(range(n), y_ideal, label="Ideelle værdier")
 plt.scatter(range(n), y_data, label="Data med støj")
 plt.xlabel("Observation")

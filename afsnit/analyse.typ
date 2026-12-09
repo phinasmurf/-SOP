@@ -1,8 +1,38 @@
 = Analysering af algoritmen
 Jeg kommer til at analysere Gradient Descent algoritmen ud fra en kendt matematisk model, som jeg selv har generet data ud fra. Den matematiske model som jeg analyserer modellen ud fra er en lineær funktion af to variable. Målet er at minimere tabsfunktionen, da den repræsenterer hvor godt modellen passer til data. Før algoritmen analyseres ud fra tabsfunktionen, så sættes der fokus på hvilken effekt startværdier, iterationer og learningrate har for gradient descents evne til at minimere tabsfunktionen. Herefter vil fokus være på hvor hurtigt algoritmen minimere tabsfunktionen med en stigende grad af støj i datasættet. Tabsfunktionen bliver repræsenteret som et tre dimensionel landskab, for at vise grafisk hvordan gradient descent finder rundt i loss landskabet. \
+
 Gradient descent bliver først analyseret ud fra startværdier, iterationer og learningrate for at etablere de bedst mulige forhold til at undersøge dens evne til at navigere i et loss-landskab. Heraf ved vi med større sikkerhed også at det ikke er andre parametre der spiller ind i en dårligere performet gradient descent.
 For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om den kovergerer/divergerer, om nøjagtighed ligger inden for *+/- x* ud fra den originale model og om den finder det globale minimum.
 
+== Optimering med forskellige parametre af algoritmen
+Til at starte med kigger vi på et datasæt med minimal støj, det gør vi fordi det ikke giver mening at lade gradient descent finde minimere noget som er på minimum.\
+Den første og mest kritiske parameter er learningrate $alpha$. Det er netop denne som kan gøre optimeringen god eller ødelægge gradient descents mulighed for at finde minimum. Som nævnt tidligere. Alle gennemgange har en noise på 2, det giver en smule variation således at gradient descent kan arbejde, men giver stadig mulighed for at finde og se fejl. Som visualiseret i @alpha_0.2 er data lidt væk fra den originale, uden at have outliers og lignende.
+#figure(
+  image("/img/data_alpha0.2_scatterplot.png", width: 70%),
+  caption: [Scatterplot af data ved $alpha = 0.2$],
+) <alpha_0.2>
+Gradient descent starter ud med at bruge en $alpha = 0.2$ som gæt. Den matematiske model som gradient descent skal finde er: 
+$ f(x,y) = 5x + 2y $ Se @loss_0.2 under:
+#figure(
+  image("/img/loss_0.2.png", width: 70%),
+  caption: [Scatterplot af data ved $alpha = 0.2$],
+) <loss_0.2>
+Her kan vi se at loss functionen rammer et minimum. Gradient descent finder frem til en matematisk model der er:
+$ f(x,y) = 4.94x + 2.00y $
+Hvilket er indenfor den nøjagtighedsgrænse som er sat på $+ - 0.5$. Vi kan se på losslandskabet med de indtegnede skridt:
+#figure(
+  image("/img/loss_landskab_0.2.png", width: 70%),
+  caption: [Scatterplot af data ved $alpha = 0.2$],
+) <loss_landskab_0.2>
+Vi kan for det første se at der kun er et minima, så gradienten kommer altid til at stile efter det globale minima. For det andet, kan vi se at gradient descent rammer bunden, men på vejen når den at overshoot og glider altså ikke "pænt" ned ad bakken. $alpha$ er dog ikke for høj, så der kommer ikke divergens hvoraf
+- graf for loss function - tjek
+- landskab af loss funktion - tjek
+
+Man kan se at gradient descent tager små skridt og bruger mange iterationer på at nå til minimum. Men den når minimum. Hvis vi sætter $alpha = 2$ så kan vi se at steppene bliver alt for høje og gradient descent overshooter.
+
+
+
+- Undersøg hvordan algoritmens evne til at finde en optimal model påvirkes af forskellige startværdier, learning rates og antal iterationer. Learning rate er dog den der har mest direkte sammenhæng med matematikken.
 
 == Optimering uden støj
 - Vis hvordan algoritmen optimerer parametrene i en multivariabel model uden støj i datasættet.
@@ -21,6 +51,3 @@ For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om de
 - hav grafisk repræsentation af hvordan støj påvirker optimeringen.
 - gør det samme som under "optimeringen" men med forskellige støjniveauer, og undersøg hvordan algoritmen opfører sig.
 - kør flere gange med samme støjniveau, og undersøg om algoritmen finder det samme minimum hver gang. Så sætter jeg ikke alle penge på et støjdatasæt, men bliver mere videnskablig
-
-== Optimering med forskellige parametre af algoritmen
-- Undersøg hvordan algoritmens evne til at finde en optimal model påvirkes af forskellige startværdier, learning rates og antal iterationer. Learning rate er dog den der har mest direkte sammenhæng med matematikken.
