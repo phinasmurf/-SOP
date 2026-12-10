@@ -48,6 +48,7 @@ Man kan se at gradient descent tager små skridt og bruger mange iterationer på
 
 - Undersøg hvordan algoritmens evne til at finde en optimal model påvirkes af forskellige startværdier, learning rates og antal iterationer. Learning rate er dog den der har mest direkte sammenhæng med matematikken.
 FORVENTNING!!!
+
 == Optimering uden støj
 Hvis vi fjerner al støj i data, så bliver spørgsmålet egentlig bare om gradient decent kan se mønstret i dataen den får. Vi starter med at lave scatterplot af data uden støj:
 *Scatterplot af data*

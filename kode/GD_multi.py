@@ -64,13 +64,10 @@ w, a_history, b_history, cost_history = gradient_descent(
 )
 
 # Hold konstantleddet fast, og varier vægtene a og b
-#c_fixed = b
 
 span_a = max(1, abs(w[0]))
 span_b = max(1, abs(w[1]))
 
-#a_values = np.linspace(w[0] - span_a, w[0] + span_a, 100)
-#b_values = np.linspace(w[1] - span_b, w[1] + span_b, 100)
 a_values = np.linspace(-10, 10, 100)
 b_values = np.linspace(-10, 10, 100)
 A, B = np.meshgrid(a_values, b_values)
@@ -79,7 +76,6 @@ A, B = np.meshgrid(a_values, b_values)
 y_pred_grid = (
     X[:, 0, None, None] * A[None, :, :]
     + X[:, 1, None, None] * B[None, :, :]
-    #+ c_fixed
 )
 loss_grid = np.sum((y_pred_grid - y[:, None, None]) ** 2, axis=0)
 
@@ -93,6 +89,5 @@ ax.set_xlabel("a")
 ax.set_ylabel("b")
 ax.set_zlabel("Loss (kvadratsum)")
 ax.set_title(f"Loss-landskab")
-# {c_fixed:.2f}
 
 plt.show()
