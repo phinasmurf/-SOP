@@ -1,3 +1,9 @@
+DATA
+- Skriv om hvordan data genereres, og hvordan det kan bruges til at analysere algoritmen.
+- Henvis til bilag hvor koden til data generering er inkluderet.
+- Hvis hvordan jeg tilføjer støj til data
+
+
 INTRO
 Introduktion til hvordan og hvilke algoritmer jeg vil undersøge, hvordan jeg vil lægge vægt på forskellige parametre, og hvordan jeg vil analysere algoritmen.
 - Skrive om hvilken model som algoritmen skal optimere, andengrads og/eller flere?

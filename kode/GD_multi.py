@@ -11,8 +11,6 @@ def gradient_descent(X, y, learning_rate=0.002, iterations=200):
     #Sørger for dataene we NumPy-arrays
     X = np.array(X, dtype=float)
     y = np.array(y, dtype=float).flatten()
-
-    # Antal observationer og inputvariable
     m, n = X.shape
 
     # Startværdier
@@ -42,7 +40,7 @@ def gradient_descent(X, y, learning_rate=0.002, iterations=200):
         b_history.append(w[1])
         cost_history.append(sum_squared_errors)
 
-    print("Vægte:", w)
+    print("Vægte: a:", w[0], "b:", w[1])
     #print("Konstantled:", b)
     print("Kvadratsumsafvigelsen:", cost_history[-1])
     
