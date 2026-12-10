@@ -55,3 +55,24 @@ Regression er en analyse metode til at finde den bedste model og/eller funktion 
 4 == Adam 
 - Forklar hvordan Adam optimering fungerer og hvorfor det er en forbedring i forhold til Gradient Descent.
 (HVIS TID; MEN EN HEL ALGORITME SKAL LAVES???)
+
+4.4
+ Den er yderst sensitiv overfor learningrate, og den er ikke optimal til at finde globale minimum. Det er den ikke da gradienten kun peger direkte hvor den står nu, det første gæt er altså også et make og break for om gradient descent kan finde det globale minimum.
+Den er vigtigt i gradient descent at vælge  $alpha$ helt rigtig, da den kan ødelægge optimeringen. Hvis den er for stor divergerer(forklar) modellen, er den for lille går det alt for langsomt til at gradient descent er en fordel at bruge @medium_GD. 
+Yderligere, er gradient descent ikke garanteret at finde 
+- learning rate er vigtig (evt. med grafik)
+- local minimum er issue
+- differntiavle funktioner kun
+- Med god alpha, er spørgsmålet ikke om den når minimum, spørgsmålet er om det er det globale minimum
+
+
+
+https://www.khanacademy.org/math/multivariable-calculus/applications-of-multivariable-derivatives/optimizing-multivariable-functions/a/what-is-gradient-descent 
+
+
+Vi bruger mindste kvadraters metode som loss function til lineær regression da det er en meget let og anderkendt metode til netop lineær regression.
+- Inkluder f(x,y) = x^2 + y^2 som eksempel, og forklar hvordan gradienten bruges til at finde minimum.
+- Vis matematikken og kobl det på mindste kvadrats metode, og hvordan man kan bruge gradient descent til at finde minimum af kvadratsums afvigelsen. 
+- kvadratssums afvigelsen som loss funktion
+, så kan vi skrive den som: $ L(a) = sum_(i=1)^n (y_i - (a))^2 $
+Til at starte med, den nye funktion er med ord egentlig bare vores residual for det givne datapunkt. 

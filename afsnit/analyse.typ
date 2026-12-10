@@ -11,7 +11,7 @@ Den første og mest kritiske parameter er learningrate $alpha$. Det er netop den
   image("/img/data_alpha0.2_scatterplot.png", width: 70%),
   caption: [Scatterplot af data ved $alpha = 0.2$],
 ) <alpha_0.2>
-Gradient descent starter ud med at bruge en $alpha = 0.2$ som gæt. Den matematiske model som gradient descent skal finde er: 
+Gradient descent starter ud med at bruge en $alpha = 0.001$ som gæt. Den matematiske model som gradient descent skal finde er: 
 $ f(x,y) = 5x + 2y $ Se @loss_0.2 under:
 #figure(
   image("/img/loss_0.2.png", width: 70%),
@@ -26,7 +26,9 @@ Hvilket er indenfor den nøjagtighedsgrænse som er sat på $+ - 0.5$. Vi kan se
 ) <loss_landskab_0.2>
 Vi kan for det første se at der kun er et minima, så gradienten kommer altid til at stile efter det globale minima. For det andet, kan vi se at gradient descent rammer bunden, men på vejen når den at overshoot og glider altså ikke "pænt" ned ad bakken. $alpha$ er dog ikke for høj, så der kommer ikke divergens hvoraf gradient descent slet ikke kan finde minimum. \
 Sættes $alpha$ for højt, f.eks. $alpha = 2$, tager gradient descent for store skridt og kan simpelthen ikke komme ned i bakken og ramme minimum. Jeg har lavet nye data ud fra samme matematiske model og lader gradient descent konvergere:
+Her kan det ses at der sker divergens og gradient descent tager for store skridt, så den ikke kan nå minimum. Den vil altså fortsætte med at gå frem og tilbage over minimum indtil antal iterationer er noget.
 
+Yderligere, hvis ikke gradient descent får nok iterationer til at nå at konvergere mod minimum, kan den heller ikke nå det, se FIGUR X. 
 
 
 Man kan se at gradient descent tager små skridt og bruger mange iterationer på at nå til minimum. Men den når minimum. Hvis vi sætter $alpha = 2$ så kan vi se at steppene bliver alt for høje og gradient descent overshooter.

@@ -131,35 +131,15 @@ $ q(a_1, a_2) = sum_(i=1)^n (y_i - g(x_i))^2 $
 Dette bliver generelle formel for mindste kvadraters metode med to parametre som skal optimeres. N er datapunkter osv..
 
 == Matematikken bag Gradient Descent
-Gradient Descent er den mest basale og mest anvendte optimeringsalgortime, den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig en værdi.En af de forskel fra at finde lokale ekstrema analytisk og numerisk gennem gradient descent, er at gradient descent ikke bruger andenordens partielle afledte. Den bruger bare gradienten med førsteordens partielle afledte, hvilket gør den meget hurtigere og kræver mindre "regnekraft". Det er en simpel, effektiv og anerkendt metode til at fit lineære modeller. Gradient descent formlen ser således ud:
+Gradient Descent er den mest basale og mest anvendte optimeringsalgortime. Den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig en værdi. En af de forskelle fra at finde lokale ekstrema analytisk og numerisk gennem gradient descent, er at gradient descent ikke bruger andenordens partielle afledte. Den bruger bare gradienten med førsteordens partielle afledte, hvilket gør den meget hurtigere og kræver mindre "regnekraft". Det er en simpel, effektiv og anerkendt metode til at fit lineære modeller. Gradient descent formlen ser således ud:
 $ x_(n+1) = x_n - alpha gradient f(x_n) $
-Hvor $x_n$ er den nuværende værdi, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learning rate, og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. Gradient descent starter med en tilfældig værdi for $x_0$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at vi har fundet et minimum. 
+Hvor $x_n$ er den nuværende værdi, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learning rate, der tages hen mod minimum og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. \ 
+Gradient descent starter med en tilfældig værdi for $x_0$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at vi har fundet et minimum. 
 
 === Loss funktion
-er mindste kvadraters metodes funktion  
-"I maskinlæring bruges loss funktioner til at vurdere hvor godt en model passer til data. Loss funktioner måler forskellen mellem de forudsagte værdier og de faktiske værdier, og jo mindre forskellen er, jo bedre passer modellen til data. I lineær regression bruges mindste kvadraters metode som loss funktion, da det er en simpel og effektiv måde at minimere afvigelsen mellem de forudsagte og faktiske værdier." no trust andet citat"
+Loss funktionen bruges i maskinlæring til at vurdere hvor godt en model passer til data. Jo mindre loss funktionen er, desto tættere på minimum er man. Gradient descents mål er at minimere loss funktionen, da vi fra tidligere så at for at finde minimum kunne vi sætte kvadratsummen i anden lig med 0 og løse. Alt efter hvilken model man vil tilpasse sin data til, bruges forskellige loss funktioner. Men da vi arbejder med lineær modeller, bruges mindste kvadraters loss funktion. 
 
 === Begrænsninger med Gradient Descent
-Gradient descent har flere begrænsninger. Den er yderst sensitiv overfor learningrate, og den er ikke optimal til at finde globale minimum. Det er den ikke da gradienten kun peger direkte hvor den står nu, det første gæt er altså også et make og break for om gradient descent kan finde det globale minimum.
-Den er vigtigt i gradient descent at vælge  $alpha$ helt rigtig, da den kan ødelægge optimeringen. Hvis den er for stor divergerer(forklar) modellen, er den for lille går det alt for langsomt til at gradient descent er en fordel at bruge @medium_GD. 
-Yderligere, er gradient descent ikke garanteret at finde 
-- learning rate er vigtig (evt. med grafik)
-- local minimum er issue
-- differntiavle funktioner kun
-
-
-
-https://www.khanacademy.org/math/multivariable-calculus/applications-of-multivariable-derivatives/optimizing-multivariable-functions/a/what-is-gradient-descent 
-
-
-Vi bruger mindste kvadraters metode som loss function til lineær regression da det er en meget let og anderkendt metode til netop lineær regression.
-- Inkluder f(x,y) = x^2 + y^2 som eksempel, og forklar hvordan gradienten bruges til at finde minimum.
-- Vis matematikken og kobl det på mindste kvadrats metode, og hvordan man kan bruge gradient descent til at finde minimum af kvadratsums afvigelsen. 
-- kvadratssums afvigelsen som loss funktion
-, så kan vi skrive den som: $ L(a) = sum_(i=1)^n (y_i - (a))^2 $
-Til at starte med, den nye funktion er med ord egentlig bare vores residual for det givne datapunkt. 
-
-== Hvorfor er optimering vigtigt i machine learning
-- Forklar at optimering er vigtigt i machine learning, fordi det bruges til at finde de parametre, der giver den bedst mulige model ud fra store mængder data.
-- Det er ikke muligt med analytisk optimering, når der er mange variable, derfor er numerisk optimering nødvendig.
-
+Selvom Gradient descent er en effektiv metode til at minimere loss funktioner, så har den flere begrænsninger. En af de vigtigeste ting er at den er meget følsom overfor learningrate, $alpha$. Ved for lille learningrate konvergerer gradient descent rigtig langsomt, og bruger unødvendig tid og iterationer. Derimod ved en for stor learning rate risikerer man divergence, hvor gradient descent "hopper" over minimum. Gradient descent laver altså overshoot, og risikerer aldrig at ramme minimum. *Foto?*. @medium_alpha .  \
+Yderligere kan gradient descent ikke nødvendigvis finde det globale minimum. Den tager kun et skridt mod et minimum, uden at vide om det er lokalt eller globalt. Derfor findes der flere variationer af den basale gradient descent, som har fokus på f.eks. at lede efter globale minimum. På den måde kan startgættet for startværdien blive afgørende for algoritmens evne og mulighed for at finde globalt minimum.
+Til sidst, kan gradient descent kun bruges på differentiable funktioner, for hvis gradient rammer et punkt der ikke er defineret, bliver den nul og det er ikke muligt at komme videre derfra.

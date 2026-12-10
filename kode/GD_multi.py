@@ -4,10 +4,10 @@ import pandas as pd
 from pathlib import Path
 
 # Parametre jeg kan skrue på i gradient descent
-learning_rate = 0.01
-iterations = 200
+#learning_rate = 0.01
+#iterations = 200
 
-def gradient_descent(X, y, learning_rate=0.001, iterations=200):
+def gradient_descent(X, y, learning_rate=0.002, iterations=200):
     #Sørger for dataene we NumPy-arrays
     X = np.array(X, dtype=float)
     y = np.array(y, dtype=float).flatten()
@@ -61,7 +61,7 @@ y = data["y"].to_numpy(dtype=float)
 
 w, a_history, b_history, cost_history = gradient_descent(
     X, y, 
-    learning_rate = 0.001,
+    learning_rate = 0.00108,
     iterations=30
 )
 
@@ -71,8 +71,10 @@ w, a_history, b_history, cost_history = gradient_descent(
 span_a = max(1, abs(w[0]))
 span_b = max(1, abs(w[1]))
 
-a_values = np.linspace(w[0] - span_a, w[0] + span_a, 100)
-b_values = np.linspace(w[1] - span_b, w[1] + span_b, 100)
+#a_values = np.linspace(w[0] - span_a, w[0] + span_a, 100)
+#b_values = np.linspace(w[1] - span_b, w[1] + span_b, 100)
+a_values = np.linspace(-10, 10, 100)
+b_values = np.linspace(-10, 10, 100)
 A, B = np.meshgrid(a_values, b_values)
 
 # Beregn loss for alle kombinationer af a og b
