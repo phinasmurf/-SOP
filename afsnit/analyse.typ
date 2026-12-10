@@ -40,15 +40,22 @@ $ f(x,y) = -0.09x + -1.38y $
 Hvilket er mere end 0.5 fra nøjagtigheden der stiles efter. Det kan også ses på @lossland_0.00108 at der er sket divergence, hvor algoritmen simpelthen bare går mellem to punkter uden mulighed for at ramme minimum.
 
 Yderligere, hvis ikke gradient descent får nok iterationer til at nå at konvergere mod minimum, kan den heller ikke nå det, se FIGUR X. 
-*loss + losslandskab*
+*loss + losslandskab, men det giver vel sig selv?*
 
 Man kan se at gradient descent tager små skridt og bruger mange iterationer på at nå til minimum. Men den når minimum. Hvis vi sætter $alpha = 2$ så kan vi se at steppene bliver alt for høje og gradient descent overshooter.
 
 
 
 - Undersøg hvordan algoritmens evne til at finde en optimal model påvirkes af forskellige startværdier, learning rates og antal iterationer. Learning rate er dog den der har mest direkte sammenhæng med matematikken.
-
+FORVENTNING!!!
 == Optimering uden støj
+Hvis vi fjerner al støj i data, så bliver spørgsmålet egentlig bare om gradient decent kan se mønstret i dataen den får. Vi starter med at lave scatterplot af data uden støj:
+*Scatterplot af data*
+Lader vi gradient descent gå mod minimum ser vi:
+
+- hvor vigtig er koden, ift. hjælp med ai og helt selvlavet?
+- Giver dette mening at gøre i analyse rækkefølge?
+
 - Vis hvordan algoritmen optimerer parametrene i en multivariabel model uden støj i datasættet.
 - inkluder grafisk repræsentation af hvordan algoritmen optimerer parametrene.
 * optimeringen* 

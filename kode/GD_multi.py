@@ -31,7 +31,7 @@ def gradient_descent(X, y, learning_rate=0.002, iterations=200):
         # Beregn den partielle afledte af kvadratsum
         dw = 2 * (X.T @ error)
 
-        # Opdater parametrene
+        # Opdater parametrene / gradient descent
         w -= learning_rate * dw
 
         # Beregn tabsfunktion en efter opdateringen mht mindste kvadraters metode 
