@@ -4,39 +4,51 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 #Parametrene som jeg kan ændre på
-Iterations = 101
-alpha = 0.02
+Iterations = 30
+alpha = 0.002
 
-def theta_init(X):
-    theta = np.random.randn(len(X[0]), 1)
-    return theta
+def theta_init(X, low=-0, high=0):
+    #Theta er parametrene; theta[0]=a & theta[1]=b
+    return np.random.uniform(low, high, (X.shape[1], 1))
+    
+
+#a og b er de vægte som modellen skruer på, de ligger i X som X[0] og X[1], y er den sidste kolonne med y-værdierne
 
 def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
     # --Henter vektordataen og lægger dem i nye variable--
     X = np.array(X, dtype=float)
     y = np.array(y, dtype=float)
-    y_new = np.reshape(y,(len(y), 1))
+    #Ændrer fra en kolonne til 2D-matrix på formen (m,1)
+    y_new = y.reshape(-1, 1)
 
     # --Tager længden af X vektoren, til gennemsnitsbrug--
     m = len(X)
 
     # --Startgæt for startværdier--
     theta = theta_init(X)
+    print(theta[0], theta[1])
 
-    # --Gemmer data for lossfunktion, a & b til graf brug senere--
-    cost_list=[]
+    # --Gemmer data for loss-funktion, a & b til graf brug senere--
+    cost_list=[np.sum((X @ theta -y)**2)]
     a_his = [theta[0]]
     b_his = [theta[1]]
 
+
     for i in range(iterations):
-        gradients = 2/m * X.T.dot(X.dot(theta)-y_new)
+        #X.dot(theta) = modellens gæt, der ganges første kolonne med a/X.[0] og derefter anden kolonne med b/X.[1] 
+        gradients = (2/m) * (X.T.dot(X.dot(theta)-y_new))
         theta -= learningrate * gradients
-        y_pred = X.dot(theta)
-        cost_value = 1/(2*len(y))*((y_pred - y)**2)
+
+        sum_squared_errors = np.sum((X @ theta - y_new) ** 2)
+        cost_list.append(sum_squared_errors)
+        a_his.append(theta[0, 0])
+        b_his.append(theta[1, 0])
+        #y_pred = X.dot(theta)
+        #cost_value = 1/(2*len(y))*((y_pred - y)**2)
         #Calculate the loss for each training instance
         total = 0
-        for i in range(len(y)):
-            total += cost_value[i][0] 
+        for j in range(len(y)):
+            total += cost_value[j][0] 
             #Calculate the cost function for each iteration
         cost_list.append(total)
         a_his.append(theta[0])
