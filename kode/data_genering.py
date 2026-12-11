@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt 
 from pathlib import Path
 import pandas as pd
+from config import NOISE
 
 #Definerer de originale parametre 
 a = 5
@@ -9,7 +10,7 @@ b = 2
 
 #Indstillinger
 n = 100
-noise_std = 2
+#noise_std = 0
 
 #Generer inputdata for x værdierne 
 x_1 = np.random.uniform(-5, 5, n)
@@ -19,7 +20,7 @@ x_2 = np.random.uniform(-5, 5, n)
 y_ideal = a*x_1+b*x_2
 
 #-----------------Støj genering---------------
-noise =  np.random.normal(0, noise_std, n)
+noise =  np.random.normal(0, NOISE, n)
 y_data = y_ideal + noise
 
 # Pakker data til algoritmen
@@ -35,9 +36,11 @@ pd.DataFrame({
 #Visualiser data
 plt.scatter(range(n), y_ideal, label="Ideelle værdier")
 plt.scatter(range(n), y_data, label="Data med støj")
-plt.xlabel("Observation")
-plt.ylabel("y")
-plt.title(f"Støj = {noise_std}")
+
+plt.xlabel("x_1")
+plt.ylabel("x_2")
+plt.colorbar(punkter, label="Modeloutput y")
+plt.title(f"Støj = {NOISE}")
 plt.legend()
 plt.show()
 

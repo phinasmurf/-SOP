@@ -174,3 +174,11 @@ plt.show()
 #plt.show()
 
 ```
+
+Bilag X af loss pr. kvadratsum og loss-landskab med $alpha$ = 0.001
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 8pt,
+  image("img/6.1/lf_alpha0.001.png", width: 105%),
+  image("img/6.1/ll_alpha0.001.png", width: 100%),
+)

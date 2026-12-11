@@ -2,12 +2,13 @@ import numpy as np
 import pandas as pd
 from pathlib import Path
 import matplotlib.pyplot as plt
+from config import NOISE
 
 #----Parametrene som jeg kan ændre på----
 Iterations = 30
-alpha = 0.05
+alpha = 0.01
 
-def theta_init(X, low=-10, high=-5):
+def theta_init(X, low=-10, high=5):
     #Theta er parametrene; theta[0]=a & theta[1]=b
     return np.random.uniform(low, high, (X.shape[1], 1))
     
@@ -45,20 +46,20 @@ def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
         theta -= learningrate * gradients
 
         cost_list.append(compute_cost(X,y,theta))
-        print(cost_list)
+        #print(cost_list)
         a_his.append(theta[0])
         b_his.append(theta[1])
         #y_pred = X.dot(theta)
         #cost_value = 1/(2*len(y))*((y_pred - y)**2)
       
-
+    print(f"Kørsel ved støj = {NOISE}")
     print("Vægte: a:", theta[0], "b", theta[1])
 
     #Tegn tabsfunktionens udvikling
     plt.plot(cost_list)
     plt.xlabel("Iterationer")
     plt.ylabel("Kvadratsum")
-    plt.title(f"Loss pr. iteration ved alpha = {alpha}")
+    plt.title(f"Loss pr. iteration ved støj = {NOISE}")
 
     #Returnerer de nødvendige værdier
     return theta, a_his, b_his, cost_list
@@ -96,6 +97,6 @@ ax.plot(a_his, b_his, cost_list, "ro-", markersize=3)
 ax.set_xlabel("a")
 ax.set_ylabel("b")
 ax.set_zlabel("Loss (kvadratsum)")
-ax.set_title(f"Loss-landskab ved alpha = {alpha}")
+ax.set_title(f"Loss-landskab ved støj = {NOISE}")
 
 plt.show()

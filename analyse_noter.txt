@@ -12,3 +12,22 @@ Introduktion til hvordan og hvilke algoritmer jeg vil undersøge, hvordan jeg vi
 - Vurderingskriterier for algoritmens performance, f.eks. hvor hurtigt den konvergerer, og hvor tæt den kommer på det globale minimum.
 - vurdering af: hvor tæt på den originale model kommer algoritmen
 - vurdering af: hvor goft algoritmen finder minimum af tabsfunktionen, og forklar differencen
+
+6.1 ------
+- Undersøg hvordan algoritmens evne til at finde en optimal model påvirkes af forskellige startværdier, learning rates og antal iterationer. Learning rate er dog den der har mest direkte sammenhæng med matematikken.
+
+6.2 --------------
+- hvor vigtig er koden, ift. hjælp med ai og helt selvlavet?
+- Giver dette mening at gøre i analyse rækkefølge?
+
+- Vis hvordan algoritmen optimerer parametrene i en multivariabel model uden støj i datasættet.
+- inkluder grafisk repræsentation af hvordan algoritmen optimerer parametrene.
+* optimeringen* 
+- genering af data ud fra kendt matematisk model
+- startværdier, learning rate, antal iterationer
+- optimeringsprocess, hvordan tilpasser algoritmen sig?
+- undersøg om algoritmen nærmer sig minima og hvor hurtigt den konvergerer. Finder den de originale parametre?
+- Grafisk repræsentation "Vis både modellens tilpasning til datapunkterne og algoritmens bevægelse mod minimum i tabsfunktionen." - chatgpt
+- Vis, modellens tilpasning til datapunkterne og algoritmens bevægelse mod minimum i tabsfunktionen.
+
+6.3 ----------
