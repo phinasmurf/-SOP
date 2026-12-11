@@ -9,7 +9,7 @@ b = 2
 
 #Indstillinger
 n = 100
-noise_std = 0
+noise_std = 2
 
 #Generer inputdata for x værdierne 
 x_1 = np.random.uniform(-5, 5, n)
@@ -37,6 +37,7 @@ plt.scatter(range(n), y_ideal, label="Ideelle værdier")
 plt.scatter(range(n), y_data, label="Data med støj")
 plt.xlabel("Observation")
 plt.ylabel("y")
+plt.title(f"Støj = {noise_std}")
 plt.legend()
 plt.show()
 

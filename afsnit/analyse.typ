@@ -5,26 +5,26 @@ Gradient descent bliver først analyseret ud fra startværdier, iterationer og l
 For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om den kovergerer/divergerer, om nøjagtighed ligger inden for *+/- x* ud fra den originale model og om den finder det globale minimum.
 
 == Optimering med forskellige parametre af algoritmen
-Til at starte med kigger vi på et datasæt med minimal støj, det gør vi fordi det ikke giver mening at lade gradient descent finde minimere noget som er på minimum.\
+Til at starte med kigger vi på et datasæt med minimal støj, det gør vi fordi det ikke giver mening at lade gradient descent finde minimere noget som er på minimum.*uddyb* \
 Den første og mest kritiske parameter er learningrate $alpha$. Det er netop denne som kan gøre optimeringen god eller ødelægge gradient descents mulighed for at finde minimum. Som nævnt tidligere. Alle gennemgange har en noise på 2, det giver en smule variation således at gradient descent kan arbejde, men giver stadig mulighed for at finde og se fejl. Som visualiseret i @alpha_0.2 er data lidt væk fra den originale, uden at have outliers og lignende.
 #figure(
-  image("/img/data_alpha0.2_scatterplot.png", width: 70%),
-  caption: [Scatterplot af data ved $alpha = 0.2$],
+  image("/img/6.1/stoj2.png", width: 70%),
+  caption: [Scatterplot af data ved $"støj" = 0.2$],
 ) <alpha_0.2>
-Gradient descent starter ud med at bruge en $alpha = 0.001$ som gæt. Den matematiske model som gradient descent skal finde er: 
-$ f(x,y) = 5x + 2y $ Se @loss_0.2 under:
+\ Gradient descent starter ud med at bruge en $alpha = 0.01$ som gæt. Den matematiske model som gradient descent skal finde er: 
+$ f(x,y) = 5x + 2y $ Se @loss_0.2 under for kvadratsum pr. iteration, altså loss funktionens udvikling ved $alpha = 0.01$:
 #figure(
-  image("/img/loss_0.2.png", width: 70%),
+  image("/img/6.1/lf_alpha0.01.png", width: 70%),
   caption: [Scatterplot af data ved $alpha = 0.2$],
 ) <loss_0.2>
 Her kan vi se at loss funktionen rammer et minimum. Gradient descent finder frem til en matematisk model der er:
-$ f(x,y) = 4.94x + 2.00y $
-Hvilket er indenfor den nøjagtighedsgrænse som er sat på $+ - 0.5$. Vi kan se på losslandskabet med de indtegnede skridt:
+$ f(x,y) = 4.91x + 2.13y $
+Hvilket er indenfor den nøjagtighedsgrænse som er sat på $+ - 0.5$. Vi kan se på loss landskabet med de indtegnede skridt:
 #figure(
-  image("/img/loss_landskab_0.2.png", width: 60%),
+  image("/img/6.1/ll_alpha0.01.png", width: 60%),
   caption: [Scatterplot af data],
 ) <loss_landskab_0.2>
-Vi kan for det første se at der kun er et minima, så gradienten kommer altid til at stile efter det globale minima. For det andet, kan vi se at gradient descent rammer bunden, men på vejen når den at overshoot og glider altså ikke "pænt" ned ad bakken. $alpha$ er dog ikke for høj, så der kommer ikke divergens hvoraf gradient descent slet ikke kan finde minimum. \
+Vi kan for det første se at der kun er et minima, så gradienten kommer altid til at stile efter det globale minima. For det andet, kan vi se at gradient descent rammer bunden, med pæne skridt, den "glider" altså ned ad bakken og overshooter ikke i processen. $alpha$ er dog ikke for høj, så der kommer ikke divergens hvoraf gradient descent slet ikke kan finde minimum. \
 Sættes $alpha$ for højt, f.eks. $alpha = 0.00108$, tager gradient descent for store skridt og kan simpelthen ikke komme ned i bakken og ramme minimum. Jeg har lavet nye data ud fra samme matematiske model og lader gradient descent konvergere:
 #figure(
   image("/img/lossland_0.00108.png", width: 60%),
@@ -50,9 +50,20 @@ Man kan se at gradient descent tager små skridt og bruger mange iterationer på
 FORVENTNING!!!
 
 == Optimering uden støj
-Hvis vi fjerner al støj i data, så bliver spørgsmålet egentlig bare om gradient decent kan se mønstret i dataen den får. Vi starter med at lave scatterplot af data uden støj:
-*Scatterplot af data*
+Hvis vi fjerner al støj i data, så bliver spørgsmålet egentlig bare om gradient decent kan se mønstret i dataen den får. Vi kan forvente at gradient descent rammer den præcise matematiske model vi har givet data:
 Lader vi gradient descent gå mod minimum ser vi:
+
+#figure(
+  image("/img/ingen_støj_alpha_0.01.png", width: 60%),
+  caption: [Losslandskab, støj=0],
+) <llstoj_0>
+#figure(
+  image("/img/lstoj_0.png", width: 60%),
+  caption: [Losslandskab, støj=0],
+) <lstoj_0>
+her kan vi altså se at gradient descent rammer minimum rigtig hurtigt og effektivt, og ender med parametre som er 0.1 tæt på den matematiske model:
+$ f(x,y) = 4.99x + 1.99y $
+Gradient descent finder altså minimum effektiv og nøjagtigt, præcis som forventet. Den finder altså de originale parametre. 
 
 - hvor vigtig er koden, ift. hjælp med ai og helt selvlavet?
 - Giver dette mening at gøre i analyse rækkefølge?

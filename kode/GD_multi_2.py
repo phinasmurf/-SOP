@@ -3,16 +3,19 @@ import pandas as pd
 from pathlib import Path
 import matplotlib.pyplot as plt
 
-#Parametrene som jeg kan ændre på
+#----Parametrene som jeg kan ændre på----
 Iterations = 30
-alpha = 0.002
+alpha = 0.05
 
-def theta_init(X, low=-0, high=0):
+def theta_init(X, low=-10, high=-5):
     #Theta er parametrene; theta[0]=a & theta[1]=b
     return np.random.uniform(low, high, (X.shape[1], 1))
     
-
+def compute_cost(X, y, theta):
+    #Samlet kvadratsum; X matrixmultipliceret med vægte (theta) minus y-værdi
+    return float(np.sum((X @ theta-y)**2))
 #a og b er de vægte som modellen skruer på, de ligger i X som X[0] og X[1], y er den sidste kolonne med y-værdierne
+# cost bliver beregnet via. 
 
 def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
     # --Henter vektordataen og lægger dem i nye variable--
@@ -20,39 +23,34 @@ def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
     y = np.array(y, dtype=float)
     #Ændrer fra en kolonne til 2D-matrix på formen (m,1)
     y_new = y.reshape(-1, 1)
+    m,_ = X.shape
 
     # --Tager længden af X vektoren, til gennemsnitsbrug--
     m = len(X)
 
     # --Startgæt for startværdier--
-    theta = theta_init(X)
+    theta = theta_init(X).reshape(-1)
     print(theta[0], theta[1])
 
     # --Gemmer data for loss-funktion, a & b til graf brug senere--
-    cost_list=[np.sum((X @ theta -y)**2)]
-    a_his = [theta[0]]
-    b_his = [theta[1]]
+    cost_list=[compute_cost(X,y,theta)]
+    a_his = [float(theta[0])]
+    b_his = [float(theta[1])]
 
 
-    for i in range(iterations):
-        #X.dot(theta) = modellens gæt, der ganges første kolonne med a/X.[0] og derefter anden kolonne med b/X.[1] 
-        gradients = (2/m) * (X.T.dot(X.dot(theta)-y_new))
+    for _ in range(iterations):
+        #X.dot(theta) el. X @ theta = modellens gæt, der ganges første kolonne med a/X.[0] og derefter anden kolonne med b/X.[1] 
+        error = X @ theta - y
+        gradients = (2/m)*(X.T @ error)
         theta -= learningrate * gradients
 
-        sum_squared_errors = np.sum((X @ theta - y_new) ** 2)
-        cost_list.append(sum_squared_errors)
-        a_his.append(theta[0, 0])
-        b_his.append(theta[1, 0])
-        #y_pred = X.dot(theta)
-        #cost_value = 1/(2*len(y))*((y_pred - y)**2)
-        #Calculate the loss for each training instance
-        total = 0
-        for j in range(len(y)):
-            total += cost_value[j][0] 
-            #Calculate the cost function for each iteration
-        cost_list.append(total)
+        cost_list.append(compute_cost(X,y,theta))
+        print(cost_list)
         a_his.append(theta[0])
         b_his.append(theta[1])
+        #y_pred = X.dot(theta)
+        #cost_value = 1/(2*len(y))*((y_pred - y)**2)
+      
 
     print("Vægte: a:", theta[0], "b", theta[1])
 
@@ -60,7 +58,7 @@ def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
     plt.plot(cost_list)
     plt.xlabel("Iterationer")
     plt.ylabel("Kvadratsum")
-    plt.title("Gradient descent")
+    plt.title(f"Loss pr. iteration ved alpha = {alpha}")
 
     #Returnerer de nødvendige værdier
     return theta, a_his, b_his, cost_list
@@ -82,11 +80,11 @@ A, B = np.meshgrid(a_span, b_span)
 # https://numpy.org/doc/stable/reference/generated/numpy.meshgrid.html 
 #Beregning af loss for alle kombinationer af a og b
 #Tomt 100x100 array, til at gemme hvert vægtpar
-loss_grid = np.zeros_like(A)
-for j in range(len(b_span)):
-    for i in range(len(a_span)):
-        y_pred = X[:,0] * a_span[i] + X[:,1] * b_span[j]
-        loss_grid[j,i] = np.sum((y_pred-y)**2)
+y_pred_grid = (
+    X[:, 0, None, None] * A[None, :, :]
+    + X[:, 1, None, None] * B[None, :, :]
+)
+loss_grid = np.sum((y_pred_grid - y[:, None, None]) ** 2, axis=0)
 
 #Loss-landskabet tegnes
 fig = plt.figure()
@@ -98,6 +96,6 @@ ax.plot(a_his, b_his, cost_list, "ro-", markersize=3)
 ax.set_xlabel("a")
 ax.set_ylabel("b")
 ax.set_zlabel("Loss (kvadratsum)")
-ax.set_title(f"Loss-landskab")
+ax.set_title(f"Loss-landskab ved alpha = {alpha}")
 
 plt.show()
