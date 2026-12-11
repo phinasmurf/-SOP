@@ -6,11 +6,11 @@ For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om de
 
 == Optimering med forskellige parametre af algoritmen
 Til at starte med kigger vi på et datasæt med minimal støj, det gør vi fordi det ikke giver mening at lade gradient descent finde minimere noget som er på minimum.*uddyb* \
-Den første og mest kritiske parameter er learningrate $alpha$. Det er netop denne som kan gøre optimeringen god eller ødelægge gradient descents mulighed for at finde minimum. Som nævnt tidligere. Alle gennemgange har en noise på 2, det giver en smule variation således at gradient descent kan arbejde, men giver stadig mulighed for at finde og se fejl. Som visualiseret i @alpha_0.2 er data lidt væk fra den originale, uden at have outliers og lignende.
+Den første og mest kritiske parameter er learningrate $alpha$. Det er netop denne som kan gøre optimeringen god eller ødelægge gradient descents mulighed for at finde minimum. Som nævnt tidligere. Alle gennemgange har en noise på 2, det giver en smule variation således at gradient descent kan arbejde, men giver stadig mulighed for at finde og se fejl. Som visualiseret i @stoj2 er data lidt væk fra den originale, uden at have outliers og lignende.
 #figure(
   image("/img/6.1/stoj2.png", width: 70%),
   caption: [Scatterplot af data ved $"støj" = 2$],
-) <alpha_0.2>
+) <stoj2>
 \ Gradient descent starter ud med at bruge en $alpha = 0.01$ som gæt. Den matematiske model som gradient descent skal finde er: 
 $ f(x,y) = 5x + 2y $ Se @lf_0.01 under for kvadratsum pr. iteration, altså loss funktionens udvikling ved $alpha = 0.01$:
 #figure(
@@ -72,13 +72,109 @@ Gradient descent finder altså minimum effektiv og nøjagtigt, præcis som forve
 
 
 == Optimering med stigende støj
-Begynder vi at øge støjniveauet i dataen kan vi forvente at gradient descent stadig kan finde minimum af loss landskabet, men da data er så forskudt fra de originale, kan vi forvente at de parametre som gradient descent finder frem til ikke matcher de originale parametre. Vi kan forvente at et støjniveau på 10 ikke sætter gradient descent meget af kurs, da vi procentvis ikke ændrer meget på støjdata ift. de originale. Vi starter med at øge støj niveauet til 10 og lader gradient descent konvergere:
+Begynder vi at øge støjniveauet i dataen kan vi forvente at gradient descent stadig kan finde minimum af loss landskabet, men da data er så forskudt fra de originale, kan vi forvente at de parametre som gradient descent finder frem til ikke matcher de originale parametre. Vi kan forvente at et støjniveau på 10 ikke sætter gradient descent meget af kurs, da vi procentvis ikke ændrer meget på støjdata ift. de originale. På @scatter10 kan vi se at støjdata er længere væk fra de originale data end på @stoj2. 
+#figure(
+  image("/img/6.3/scatter_stoj10.png", width: 60%),
+  caption: [Kvadratsum pr. iteration, støj=10],
+) <scatter10>
+
+Det bliver også tydeligt at der er flere outliers ift. den originale data. Ydermere begynder man at kunne se at mønster med data'en ift. støjdata. Lader vi gradient descent konvergere ender vi med vægtgættene:
+$ f(x,y) = 4.92x + 1.99y $
+Hvilket er inden for nøjagtighedsgrænsen og vi kan se på kvadratsum pr. iteration grafen og loss-landskabet at gradient descent finder minimum:
+#figure(
+  image("/img/6.3/lf_stoj10.png", width: 60%),
+  caption: [Kvadratsum pr. iteration, støj=10],
+) <lf_stoj10>
+
+#figure(
+  image("/img/6.3/ll_stoj10.png", width: 60%),
+  caption: [Kvadratsum pr. iteration, støj=10],
+) <ll_stoj10>
+
+Det er altså præcis som forventet. Kører vi nye data ud fra samme støj niveau 4 gange mere får vi matematiske modeller på: 
+$ f(x,y) = 4.59x + 2.11y $
+$ f(x,y) = 5.07x + 2.62y $
+$ f(x,y) = 5.42x + 1.90y $
+$ f(x,y) = 5.33x + 2.23y $
+Hvilket tegner på at støj = 10 ikke gør at loss-funktionen afviger specielt meget fra det originale data.
+
+Dog hvis vi skruer op på fx 100 gange mere støj kan vi forvente at støjdata kommer til at rykke minimum for loss, fordi vi ændrer selve tabsfunktionen, og ved 100 gange kan vi forvente procentvis rykkelse:
+#figure(
+  image("/img/6.3/scatter_stoj100.png", width: 60%),
+  caption: [Kvadratsum pr. iteration, støj=100],
+) <scatter100>
+Her bliver det altså rigtig tydeligt at vores data fra den matematiske model følger et bestemt lineært mønster, men at den støjfyldte data ligger meget mere spredt uden rigtig mønster. Lader vi gradient descent køre får vi denne matematiske model:
+$ f(x,y) = 6.80x + 1.56y $
+a værdien har altså rykket sig væsentlig fra de originale, hvilket kan skyldes de mange outliers. Dog kan man se på kvadratsum pr. iterations grafen at loss rammer minimum, hvilket også er tydeligt på loss-landskabets grafen:
+#figure(
+  image("/img/6.3/lf_stoj100.png", width: 60%),
+  caption: [Kvadratsum pr. iteration, støj=100],
+) <lf_stoj100>
+
+#figure(
+  image("/img/6.3/ll_stoj100.png", width: 60%),
+  caption: [Kvadratsum pr. iteration, støj=100],
+) <ll_stoj100>
+Igen laver vi ny data fire gange mere og prøver gradient descent for at se at der faktisk er et mønster, og vi ikke har haft en heldig gang som afviger lidt mere end forventet:
+$ f(x,y) = 5.64x + 1.32y $
+$ f(x,y) = 4.63x + -0.36y $
+$ f(x,y) = 1.02x + -0.67y $
+$ f(x,y) = 10.54x + 4.35y $
+Her ser vi en generel tendens til at minimum er blevet forskydt, der er dog en outlier hvilket er den sidste kørsel. Her får vi nogle parametre der er langt fra det originale, det kan også ses at gradient descent ik finder minimum men kommer lidt længere:
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 8pt,
+  [
+  #figure(
+    image("/img/6.3/ll_stoj100test4.png", width: 100%),
+    caption: [Loss-landskab, støj=0],
+  ) <ll_stoj100test4>
+  ],
+
+  [
+  #figure(
+    image("/img/6.3/lf_stoj100test4.png", width: 100%),
+    caption: [Kvadratsum pr. iteration, støj=0],
+  ) <lf_stoj100test4>
+  ],
+)
+Den er tæt på minimum, men loss funktionen viser at der er fundet minimum. Minimum som gradient kan finde har altså bare rykket sig, og jo mere støj i data desto mere rykker den sig. 
+Fordobler vi støjen til 200, kan vi forvente at data nu har for meget støj til at finde de originale parametre eller nå tæt på. Selv ved flere kørsler kan vi forvente at vi ikke kan gætte på hvad de originale parametre er. Scatterplot af data med støj = 200 kan ses på @scatter200 
+#figure(
+  image("/img/6.3/scatter_stoj200.png", width: 60%),
+  caption: [Kvadratsum pr. iteration, støj=200],
+) <scatter200>
+Den første kørsel gav en matematisk model på: 
+$ f(x,y) = 4.17x + -1.97y $
+Hvilket er langt tættere på end forventningen, det kan ses at gradient descent selv finder minimum:
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 8pt,
+  [
+  #figure(
+    image("/img/6.3/ll_stoj200.png", width: 100%),
+    caption: [Loss-landskab, støj=200],
+  ) <ll_stoj200>
+  ],
+
+  [
+  #figure(
+    image("/img/6.3/lf_stoj200.png", width: 100%),
+    caption: [Kvadratsum pr. iteration, støj=200],
+  ) <lf_stoj200>
+  ],
+)
+Kører vi med nye data fire gange mere får vi disse matematiske modeller:
+$ f(x,y) = 8.78x + -1.44y $
+$ f(x,y) = 8.10x + 17.70y $
+$ f(x,y) = 8.45x + -3.84y $
+$ f(x,y) = 4.21x + 8.69y $
+
+På kørsel 2 kan det ses at b værdien ryger langt over det som den originale funktion var. På loss landskabet er der en begrænsning på [-10,10] for området hvor loss tegnes. Dette er fordi det er inden for dette rum at vi ved at parametre der ligger op ad den originale kommer til at være. Men i kørsel 2 ligger b lang udover denne begrænsning, hvilket kan ses på loss-landskabet, hvor landskabet stopper, stien for parametrene fortsætter, se @ll_stoj200test2.
+#figure(
+  image("/img/6.3/ll_stoj200test2.png", width: 60%),
+  caption: [Kvadratsum pr. iteration, støj=200],
+) <ll_stoj200test2>
 
 
-
-
-- Analyser hvordan algoritmen optimerer parametrene i en multivariabel model, og undersøg hvordan dens evne til at finde en optimal model påvirkes af stigende støj i datasættet.
-- Sammenlign med hvordan den opførte sig uden støj.
-- hav grafisk repræsentation af hvordan støj påvirker optimeringen.
-- gør det samme som under "optimeringen" men med forskellige støjniveauer, og undersøg hvordan algoritmen opfører sig.
-- kør flere gange med samme støjniveau, og undersøg om algoritmen finder det samme minimum hver gang. Så sætter jeg ikke alle penge på et støjdatasæt, men bliver mere videnskablig

@@ -31,3 +31,8 @@ Introduktion til hvordan og hvilke algoritmer jeg vil undersøge, hvordan jeg vi
 - Vis, modellens tilpasning til datapunkterne og algoritmens bevægelse mod minimum i tabsfunktionen.
 
 6.3 ----------
+- Analyser hvordan algoritmen optimerer parametrene i en multivariabel model, og undersøg hvordan dens evne til at finde en optimal model påvirkes af stigende støj i datasættet.
+- Sammenlign med hvordan den opførte sig uden støj.
+- hav grafisk repræsentation af hvordan støj påvirker optimeringen.
+- gør det samme som under "optimeringen" men med forskellige støjniveauer, og undersøg hvordan algoritmen opfører sig.
+- kør flere gange med samme støjniveau, og undersøg om algoritmen finder det samme minimum hver gang. Så sætter jeg ikke alle penge på et støjdatasæt, men bliver mere videnskablig

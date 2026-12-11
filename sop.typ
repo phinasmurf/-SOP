@@ -2,9 +2,6 @@
   title: [Optimering af multivariable funktioner],
 )
 
-#import "@preview/codly:2.0.0" as codly
-#show raw.where(block: true): codly.new
-
 #let bilag(body, caption: none) = {
   figure(
     body,
@@ -14,20 +11,87 @@
   )
 }
 
+#set page(
+  paper: "a4",
+  margin: (x: 2.5cm, y: 3cm),
+  numbering: "*",
+)
 
-#set heading(numbering:"1.")
+#set text(
+  size: 10.5pt,
+  lang: "da",
+  font: "Times New Roman"
+)
+
+#set par(
+  justify: true,
+  leading: 0.65em,
+)
+
+#import "@preview/numbly:0.1.0": numbly
+#set heading(
+  numbering: "1.1 "
+)
+
+// Heading styling
+#show heading.where(level: 1): it => {
+  pagebreak(weak: true)
+  set text(size: 22pt, weight: "bold")
+  block(
+    above: 1.5em,
+    below: 1em,
+    text(fill: rgb("#1e40af"), it)
+  )
+}
+
+#show heading.where(level: 2): it => {
+  set text(size: 16pt, weight: "semibold")
+  block(
+    above: 1.2em,
+    below: 0.8em,
+    text(fill: rgb("#2563eb"), it)
+  )
+}
+
+#show heading.where(level: 3): it => {
+  set text(size: 13pt, weight: "medium")
+  block(
+    above: 1em,
+    below: 0.6em,
+    it.body
+  )
+}
+
+// Link styling
+#show link: it => {
+  set text(fill: rgb("#2563eb"))
+  underline(it)
+}
+
+// Code styling
+#show raw.line: line => {
+  if line.count > 1 [
+    #box(stack(
+      dir: ltr,
+      box(width: 16pt)[
+        #line.number
+      ],
+      line.body,
+    ))
+  ] else [
+    #line.body
+  ]
+}
+
+
 #set text(lang: "da")
 
-Optimering spiller en central rolle i mange af de teknologier, der anvendes i dag, fra ruteplanlæg-
-ning og ressourcefordeling til moderne kunstig intelligens. Særligt inden for machine learning er
-det nødvendigt at finde de parametre, der giver den bedst mulige model ud fra store mængder
-data. Når antallet af variable bliver stort, bliver analytiske løsninger ofte upraktiske, og numeriske
-algoritmer bliver derfor nødvendige. I denne opgave skal der undersøges, hvordan optimerings-
-algoritmer kan finde løsninger til multivariable problemer, og hvordan de anvendes i machine
-learning. \ 
+#import "@preview/wordometer:0.1.6": word-count
 
-*Hvordan kan jeg minimere kvadratsums afvigelsen ved funktioner af to variable ved hjælp af
-partiel afledte?* \
+
+Optimering spiller en central rolle i mange af de teknologier, der anvendes i dag, fra ruteplanlægning og ressourcefordeling til moderne kunstig intelligens. Særligt inden for machine learning er det nødvendigt at finde de parametre, der giver den bedst mulige model ud fra store mængder data. Når antallet af variable bliver stort, bliver analytiske løsninger ofte upraktiske, og numeriske algoritmer bliver derfor nødvendige. I denne opgave skal der undersøges, hvordan optimeringsalgoritmer kan finde løsninger til multivariable problemer, og hvordan de anvendes i machine learning. \ 
+
+*Hvordan kan jeg minimere kvadratsums afvigelsen ved funktioner af to variable ved hjælp af partiel afledte?* \
 
   - Redegør for begreberne funktioner af flere variable og differentation af disse med henblik på bestemmelse af globale og lokale minima og maksima. 
   - Redegør for matematikken bag en optimeringsalgoritme (f.eks. gradient descent, Adam eller RMSprop) samt for brugen af optimering af multivariable funktioner i machine learning.
@@ -42,7 +106,8 @@ partiel afledte?* \
     Josephine Holmbo Brandt \
 Vejledere: Bo Larsen (bola) & Peter Snoer Jensen (psj) \
 H.C. Ørsted Gymnasium \
-Sidetal: 
+Sidetal: \
+Antal tegn:
 
 indsæt forsidebillede("forside.png", width: 0.8) \
 ]
@@ -61,7 +126,7 @@ Resumé \
     Side #counter(page).display("1") af #counter(page).final().first()
   ],
 )
-
+#word-count(total => [
 = Indledning \
 Optimering spiller en central rolle i mange af de teknologier, der anvendes i dag, fra ruteplanlæg-
 ning og ressourcefordeling til moderne kunstig intelligens. Særligt inden for machine learning er
@@ -106,7 +171,10 @@ learning. \
 #include "afsnit/perspektivering.typ"
 
 = Konklusion
+Tegn: #total.characters
 
+Ord: #total.words
+])
 
 
 

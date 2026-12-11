@@ -9,7 +9,7 @@ a = 5
 b = 2
 
 #Indstillinger
-n = 100
+n = 100000
 #noise_std = 0
 
 #Generer inputdata for x værdierne 
@@ -26,7 +26,7 @@ y_data = y_ideal + noise
 # Pakker data til algoritmen
 X = np.column_stack((x_1, x_2))
 
-#Gemmer data til csv fil som GD_milti kan læse
+#Gemmer data til csv fil som GD_multi kan læse
 pd.DataFrame({
     "x1":x_1,
     "x2":x_2,
@@ -37,9 +37,8 @@ pd.DataFrame({
 plt.scatter(range(n), y_ideal, label="Ideelle værdier")
 plt.scatter(range(n), y_data, label="Data med støj")
 
-plt.xlabel("x_1")
-plt.ylabel("x_2")
-plt.colorbar(punkter, label="Modeloutput y")
+plt.xlabel("Observation")
+plt.ylabel("y")
 plt.title(f"Støj = {NOISE}")
 plt.legend()
 plt.show()

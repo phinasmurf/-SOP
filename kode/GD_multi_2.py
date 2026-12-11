@@ -8,7 +8,7 @@ from config import NOISE
 Iterations = 30
 alpha = 0.01
 
-def theta_init(X, low=-10, high=5):
+def theta_init(X, low=-10, high=10):
     #Theta er parametrene; theta[0]=a & theta[1]=b
     return np.random.uniform(low, high, (X.shape[1], 1))
     
