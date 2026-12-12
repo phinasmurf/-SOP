@@ -72,7 +72,9 @@ Gradient descent finder altså minimum effektiv og nøjagtigt, præcis som forve
 
 
 == Optimering med stigende støj
-Begynder vi at øge støjniveauet i dataen kan vi forvente at gradient descent stadig kan finde minimum af loss landskabet, men da data er så forskudt fra de originale, kan vi forvente at de parametre som gradient descent finder frem til ikke matcher de originale parametre. Vi kan forvente at et støjniveau på 10 ikke sætter gradient descent meget af kurs, da vi procentvis ikke ændrer meget på støjdata ift. de originale. På @scatter10 kan vi se at støjdata er længere væk fra de originale data end på @stoj2. 
+Begynder vi at øge støjniveauet i dataen kan vi forvente at gradient descent stadig kan finde minimum af loss landskabet, men da data er så forskudt fra de originale, kan vi forvente at de parametre som gradient descent finder frem til ikke matcher de originale parametre. Hele loss-landskabet kommer til at rykke sig, da minimum rykker sig ift. støjdata. 
+=== Optimering med støj niveau på 10
+Vi kan forvente at et støjniveau på 10 ikke sætter gradient descent meget af kurs, da vi procentvis ikke ændrer meget på støjdata ift. de originale. På @scatter10 kan vi se at støjdata er længere væk fra de originale data end på @stoj2. 
 #figure(
   image("/img/6.3/scatter_stoj10.png", width: 60%),
   caption: [Kvadratsum pr. iteration, støj=10],
@@ -98,6 +100,7 @@ $ f(x,y) = 5.42x + 1.90y $
 $ f(x,y) = 5.33x + 2.23y $
 Hvilket tegner på at støj = 10 ikke gør at loss-funktionen afviger specielt meget fra det originale data.
 
+=== Optimering med støj niveau på 100
 Dog hvis vi skruer op på fx 100 gange mere støj kan vi forvente at støjdata kommer til at rykke minimum for loss, fordi vi ændrer selve tabsfunktionen, og ved 100 gange kan vi forvente procentvis rykkelse:
 #figure(
   image("/img/6.3/scatter_stoj100.png", width: 60%),
@@ -139,6 +142,7 @@ Her ser vi en generel tendens til at minimum er blevet forskydt, der er dog en o
   ],
 )
 Den er tæt på minimum, men loss funktionen viser at der er fundet minimum. Minimum som gradient kan finde har altså bare rykket sig, og jo mere støj i data desto mere rykker den sig. 
+=== Optimering med støj niveau på 200
 Fordobler vi støjen til 200, kan vi forvente at data nu har for meget støj til at finde de originale parametre eller nå tæt på. Selv ved flere kørsler kan vi forvente at vi ikke kan gætte på hvad de originale parametre er. Scatterplot af data med støj = 200 kan ses på @scatter200 
 #figure(
   image("/img/6.3/scatter_stoj200.png", width: 60%),

@@ -1,12 +1,30 @@
 = Perspektivering af
-Vi har undersøgt at algoritmer bygger på mindste kvadrats metoden, og hvorfor netop det er nemt og hurtigt at bruge. Men i virkeligheden er machine learning og optimeringsalgoritmer
-langt mere konplicerede end bare at minimere kvadratsummen på et generet datasæt, med eller uden støj.
-Optimering ved machine learning såsom billedgenkendelse, deep learning, sprogbehandling eller generativ AI, er langt mere kompliceret.
-Der er flere tusinde parametre som skal optimeres samtidig med at modellen skal være god til at tilpasse sig ny data. 
-Der skal altså være balance mellem optimering og generalisering.
+I opgaven har fokus primært været på optimering af en simpel lineær model med to parametre og variable ved at minimere kvadratsummen med gradient descent. I moderne machine learning, også kaldet ML, bruges det samme matematiske grundprincip med at optimere en multivariabel tabsfunktion vha. partielle afledte. Men skaleringen af machine learnings-modeller ændrer markant tilgangen til at optimere tabsfunktionen. Når man træner en ML-model, såsom vi gjorde ved at optimere parametre, handler det grundlæggende om at gøre modellen god til at generalisere. Derfor sker optimering typisk på træningsdatasæt hvorefter man tester modellen på ny data den aldrig har set, for at se hvor god den er til at genkende og generalisere. I store modeller indenfor deep learning er der mange millioner input der skal gennem mange lag af optimering før det endelige output, i modsætning til den lille tabsfunktion med 2 variable vi har arbejdet med.
+
 - * Hav fokus på at vende tilbage til multivariable funktioner, relevans*
 
-== Machine learning model
+== Fra to til milliarder af parametre i machine learning
+Helt konkret tager en ML-model input, fx pixels i en billedgenkendelses model, og laver en forudsigelse ud fra vægtene igennem flere lag som giver te outsput, i billedgenkenelses eksemplet vil dette output fx være ligner billedet en hund eller kat, som eksempel, se @deepMLmodel  som eksempel.
+#figure(
+  image("/img/deepMLmodel.webp", width: 60%),
+  caption: [Deep learning model],
+) <deepMLmodel>
+
+ https://medium.com/data-science/building-a-deep-learning-model-using-keras-1548ca149d37 
+Træningen af en ML-model går ud på at minimere en tabsfunktion $theta_1, theta_2 dots theta_n $. Ift. min model havde 2 parametre ($a "&" b$), så har moderne dybe ML-modeller millioner til milliarder af parametre. Der yderligere skal igennem de mange lag. Her bliver gradienten stadig udregnet vha. partielle afledte. Dog tager det for mange udregninger hvis man skulle udregne de partielle afledte for hvert lag, derfor bruges backpropagation. Dette er egentlig bare kædereglen fra normal differentiation. Backpropagation tager nuværende punkt og beregner en baglæns 
+
+== Optimeringsalgoritmer og skalerbarhed ved store \ datamængder
+Ved $2$ parametre er der $2^2 = 4$ andenordens partielle afledte. Ved $n$ parametre vokser det antal eksponentielt? $k^2$ (Hesse matricen). Ved f.eks. $1.000.000$ parametre får man alt for mange parametre der udregnes ved bare et lag. Derfor er det nødvendigt med en numerisk tilgang, hvor de første ordens partielle afledte bruges. \
+=== Variatoner af gradient descent
+Ved store datamængder, altså ikke ligesom de $100$ datapunkter der blev brugt tidligere, såsom $1.000.000$, kan man ikke bruge batch gradient descent som vi brugte tidligere. Batch gradient descent beregner gradienten for alle datapunkter i et sæt, men dette er ikke tilstrækkeligt ved store datamændger, da det bliver for lang processeringstid @IBM_GD. Der er rigtig mange udregninger hvert led skal igennem. Derfor bruger man variationer af batch gradient descent, to af disse er stokastisk og mini-batch gradient descent @IBM_GD. Essentielt handler det om kun at udregne gradienten for dele datasættet og evaluerer derfra, hvorefter man udregner næste del. I stokastisk GD tager man en tilfældig del af datasættet og udregner gradient før man går videre *Skriv om stokatisk og mini btahc GD og forskellen og hvad de hver især løser ift. batch GD og store datasæt, noget med sadelpunkter, global minimum og effektivitet*
+=== Learning rate
+- vigtigheden af learnign rate og problemet ved gradient descent som bare har samme learning rate hele vejen igennem
+- avancerede varianter af GD RMSprop og adam, der tilpasser learning rate individuelt for hver parameter
+
+== Machine learning model 
+I machine learning er der typisk mange millioner input, der skal igennem mange lag af optimering. Fra analysen kunne vi se at den simple algoritme af gradient descent havde svært ved at klare 10.000 input.
+Det er netop derfor en analytisk tilgang til optimering af parametre u maskinlæring ikke er en mulighed.
+Jo mere data man har, desto mindre effekt har støjen også.
 Kort forklaring af (muligvis ikke nødvendig):
 - Machine learning har mange parametre 
 - Modellen bruger parametre til at lave forudsigelser ud fra inputdata
