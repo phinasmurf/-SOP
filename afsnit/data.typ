@@ -6,3 +6,4 @@ Jeg starter med at generer inputdata, som derefter bliver forurenet med støjen.
 Støjen i data laves vha. denne linje: \
 `noise =  np.random.normal(0, noise_std, n)`
 Her bestemmer jeg hvor meget støj, noise_std. Den styrer området i hvor meget støjdata må variere fra det originale. Det beslutter altså også hvor meget en outlier må ligge væk fra normalen.
+

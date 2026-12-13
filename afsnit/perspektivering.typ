@@ -1,5 +1,5 @@
 = Perspektivering af
-I opgaven har fokus primært været på optimering af en simpel lineær model med to parametre og variable ved at minimere kvadratsummen med gradient descent. I moderne machine learning, også kaldet ML, bruges det samme matematiske grundprincip med at optimere en multivariabel tabsfunktion vha. partielle afledte. Men skaleringen af machine learnings-modeller ændrer markant tilgangen til at optimere tabsfunktionen. Når man træner en ML-model, såsom vi gjorde ved at optimere parametre, handler det grundlæggende om at gøre modellen god til at generalisere. Derfor sker optimering typisk på træningsdatasæt hvorefter man tester modellen på ny data den aldrig har set, for at se hvor god den er til at genkende og generalisere. I store modeller indenfor deep learning er der mange millioner input der skal gennem mange lag af optimering før det endelige output, i modsætning til den lille tabsfunktion med 2 variable vi har arbejdet med.
+I opgaven har fokus primært været på optimering af en simpel lineær model med to parametre og variable ved at minimere kvadratsummen med gradient descent. I moderne machine learning, også kaldet ML, bruges det samme matematiske grundprincip med at optimere en multivariabel tabsfunktion vha. partielle afledte. Men skaleringen af machine learnings-modeller ændrer markant tilgangen til at optimere tabsfunktionen. Når man træner en ML-model, såsom vi gjorde ved at optimere parametre, handler det grundlæggende om at gøre modellen god til at generalisere. Derfor sker optimering typisk på træningsdatasæt hvorefter man tester modellen på ny data den aldrig har set, for at se hvor god den er til at genkende og generalisere. I store modeller indenfor deep learning er der mange millioner input der skal gennem mange lag af optimering før det endelige output, i modsætning til den lille tabsfunktion med 2 variable vi har arbejdet med. *Men hvad er god optimering?*
 
 - * Hav fokus på at vende tilbage til multivariable funktioner, relevans*
 
@@ -18,47 +18,18 @@ Ved $2$ parametre er der $2^2 = 4$ andenordens partielle afledte. Ved $n$ parame
 === Variatoner af gradient descent
 Ved store datamængder, altså ikke ligesom de $100$ datapunkter der blev brugt tidligere, såsom $1.000.000$, kan man ikke bruge batch gradient descent som vi brugte tidligere. Batch gradient descent beregner gradienten for alle datapunkter i et sæt, men dette er ikke tilstrækkeligt ved store datamændger, da det bliver for lang processeringstid @IBM_GD. Der er rigtig mange udregninger hvert led skal igennem. Derfor bruger man variationer af batch gradient descent @IBM_GD. Den første er stokastisk gradient descent, hvor parametrene opdateres ud fra en tilfældig mængde data af datasættet indtil minimum er fundet. Dette kan gøre det nemmere at slippe ud af lokalt minimum, men det bliver støjende og svingende at komme til minimum. Derfor bruges en blanding af batch og stokastisk gradient descent, kaldet mini-batch gradient decsent. Denne variant inddeler datasættet i en fast mængde datapunkter (fx $32, 64$ eller $128$) hvorefter parameterne opdateres ud fra den gennemsnitlige gradient pr. batch. Dette giver god stabilitet mod minimum og beregningseffektivitet, og er også den foretrukne algoritme i moderne ML-modeller i deep learning. En datamængde på hundrede datapunkter er derfor håndgribeligt for en batch gradient descent men ikke til større modeller.  
 
-*lav en note eller brug min bog til ting jeg skal huske at kigge på og ændre :) *
 === Learning rate
 Ydermere bare ved brug af 100 datapunkter blev valget af learning rate kritisk for gradient descents mulighed for at lykkedes med optimeringen. I større og mere komplicerede modeller med mange flere parametre og dimensioner, er det ikke muligt bare at kigge på en 3d model af loss-landskabet. Det er heller ikke tilstrækkeligt i sådanne nogle modeller at have en konstant learningrate, da landskabet jo ændrer sig en del. Derfor bruger man mere avancerede algoritmer såsom Adam eller RMSProp til at optimere parametrene. De bygger på gradient descent men deres primære forskel er at de opdaterer learning rate igennem batchene. Adam bruger udover det også momentum til at udglatte støjen fra tidligere uden at huske for meget af tidligere. Begge bygger stadig på mini-batch konceptet og opdaterer paramtrene for hvert batch af datasættet. Momentum bruges også til at komme hurtigere og mere stabilt mod minimum. 
 
 == Tabsfunktioner og komplekse loss-landskaber
+Når man optimere en funktion er det jo på baggrund af parametrene som skal give det bedst mulige resultat. Til lineær regression brugte vi mindste kvadraters metode, da det var en effektiv tabsfunktion at bruge. Men til mere komplekse opgaver fx billedklassifikation, bruges cross-entropy tabsfunktionen. Det har nemlig stor betydning om vi kigger på hvor tæt er algoritmens svar er fra det rigtige eller om vi vil vide hvor sikker algoritmen var på sit svar. Ydermere kan det ses i analysen at outliers vægtede meget højt og blev straffet hårdt ved mindste kvadraters metode, specielt da der kom meget støj. Det er derfor virkelig forskelligt hvad man ønsker at optimere, og dermed hvilken tabsfunktion der er ideel at bruge. På den måde anvendes optimeringen af multivariable funktioner i ML-modeller til at mindre forskellige og specificerede tabsfunktioner.
 
-== Machine learning model 
-I machine learning er der typisk mange millioner input, der skal igennem mange lag af optimering. Fra analysen kunne vi se at den simple algoritme af gradient descent havde svært ved at klare 10.000 input.
-Det er netop derfor en analytisk tilgang til optimering af parametre u maskinlæring ikke er en mulighed.
-Jo mere data man har, desto mindre effekt har støjen også.
-Kort forklaring af (muligvis ikke nødvendig):
-- Machine learning har mange parametre 
-- Modellen bruger parametre til at lave forudsigelser ud fra inputdata
-- Hvad tabsfunktion gør
-- Bruger partielle afledte til at justere parametrene 
+I analysen var landskabet konvekst da det kun havde et minimum, på den måde var startværdien underordnet da alle gradienter ville pege mod det samme minimum. Men i dybe neurale netværk er der et langt mere komplekst landskab med mange lokale minima og saddelpunkter. Dette gør startværdien bliver langt mere værdifuld (siger jeg bare for at sige?). Men som nævnt i introduktion til perspektiveringen handler træning af ML-modeller om at de skal være gode til at generalisere, og ikke bare være være gode til kendt data. Derfor er handler det ikke nødvendigvis om at finde globalt minimum, hvis der findes et lokalt minimum som også kan generalisere godt. Derfor er Adam og RMSProp rigtig gode algoritmer da de kan undersøge langt "flere steder" og dermed finde et godt lokalt minimum til at generalisere.  Man ønsker selvfølgelig stadig en lille loss, men den er ikke nødvendigvis det mest vigtige. Man kan altså godt have en god model med lidt højere loss.
 
-== Datamængder og kompleksitet
-- Forskellen  på mit forsøg og store modeller mere konkret. Giv den røde tråd; store datamængder
-til store modeller såsom deep learning der er mindste kvadrat metoden ikke tilstrækkelig.
-- Hvorfor er det på nogle modeller bedre at finde godt lokalt minimum fremfor globalt?
-- Kom ind på at mange parametre med begrænset eller støjende data  fører til dårligere model på ny data
-samt hvorfor det et issue, mht at den skal være god til at generalisere hvis den får ny data.
-Store og variede datasæt reducerer faktisk risiko for overfitting da det er sværere at generalisere
-- Mindste kvadraters metode er ikke utilstrækkelig på store datamængder, men til mere komplekse machine learning modeller kræver andre og mere fleksible tabsfunktioner end kvadratsummen.
+== Støj, overfitting og generalisering - hvorfor optimering ikke er nok
+Så det er altså muligt at have en god model som har en højere los. Når vi snakker om optimering i ML-modeller handler det alså ikke nødvendigvis om at få den mindst mulige lossværdi, men om modellen kan genkende det underliggende mønster i dataen. Dette koncept afspejles i vores gradient descent algoritme, da der undersøges om den kan finde den lineære sammenhæng og deraf bestemme nogle gode parametre. En model kan altså godt finde en lossværdi som er rigtig tæt på nul, men som betyder at den er rigtig overfitted. Overfitting er når en model genkender de bestemte data fremfor det underliggende mønster. Hvilket gør den til en værre model end en som har højere loss men er god til at se mønsteret i nye data. Det er ret svært at overfit med to parametre, men med mange parametre er det lang nemmere for modellen at overfit. Det er fordi det er nememre at udenadslære en masse parametre på noget data, end at udenadslære kun to parametre. Men det handler rigtig meget om datamængden. Jo større og mere varierede data man har i et datasæt, jo sværere bliver det for algoritmen at udenadslære fremfor se det underliggende mønster.
+Ved definitionen af at god optimering betyder at modellen kan genkende det underliggende mønster gennem parametrene, så kan man altså godt have en lav tabsværdi uden at have en god model. Den er optimeret og (matematisk) den er godt optimeret til lige præcis det datasæt den har fået. Den er bare ikke en brugbar model til ny data, og dermed ikke specielt godt optimeret generelt. 
+Men uden en numerisk optimering af multivariable funktioner kan modellen slet ikke lære fra data. Derfor er partielle afledte, gradienter og optimeringsalgoritmer selve motoren bag moderne machine learning.
 
-== Overfitting og generalisering 
-- Hvordan er dette (ikke) et problem ved få parametre sammen ift. større modeller til fx billedgenkendelse?
--  Hvad er forskellen og vigtigheden af balancen?
-- Hvorfor er generalisering afgørende i machine learning?
 
-== Lokale og globale minima
-- Hvorfor kan tabsfunktioner være i ml være komplekse?
-- Saddelpunkter ift. lokalt/golbalt minima
 
-== Undgåelse af overfitting
-- Hvordan undgås det?
--"Regularisering som en ændring af tabsfunktionen. Eventuelt early stopping." - chatGPT forslag, mmeh?
-
-== Hvorfor er optimering så egentlig vigitg?
-- Opsummering af hvorfor optimering ik er ens betydende med god model 
-- Forklaring hvorfor det stadig er vigtigt og "the backbone" af machine learning
-- Optimering er nødvendig, typsik første skridt med god model
-- Optimering $eq.not != $ god model
-- Optimering er grundlaget for læring

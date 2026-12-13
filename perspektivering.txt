@@ -11,3 +11,54 @@ Der skal altså være balance mellem optimering og generalisering.
 
 - vigtigheden af learnign rate og problemet ved gradient descent som bare har samme learning rate hele vejen igennem
 - avancerede varianter af GD RMSprop og adam, der tilpasser learning rate individuelt for hver parameter
+
+7.3 -------
+Andre tabsfunktioner end mindste kvadraters, fx cross-entropy til billedgenkendelse, der er MKM ik nok, MKM følsom for outliers -> analsye - derfor er valg af tabsfunktion betydeligt for træning af ML modeller 
+mit loss landskab var konvekst, start værdi underordnet, dybe neurale netvræk langt mere kompleks med mange lokalo minima og saddelpunkter  redegørelse
+man jagter ik nødvnedigvis globalt minimum men godt loaklt da målet er at generalisere fremfor lille loss, her er Adam og RMSProp gode
+
+== Machine learning model 
+I machine learning er der typisk mange millioner input, der skal igennem mange lag af optimering. Fra analysen kunne vi se at den simple algoritme af gradient descent havde svært ved at klare 10.000 input.
+Det er netop derfor en analytisk tilgang til optimering af parametre u maskinlæring ikke er en mulighed.
+Jo mere data man har, desto mindre effekt har støjen også.
+Kort forklaring af (muligvis ikke nødvendig):
+- Machine learning har mange parametre 
+- Modellen bruger parametre til at lave forudsigelser ud fra inputdata
+- Hvad tabsfunktion gør
+- Bruger partielle afledte til at justere parametrene 
+
+== Datamængder og kompleksitet
+- Forskellen  på mit forsøg og store modeller mere konkret. Giv den røde tråd; store datamængder
+til store modeller såsom deep learning der er mindste kvadrat metoden ikke tilstrækkelig.
+- Hvorfor er det på nogle modeller bedre at finde godt lokalt minimum fremfor globalt?
+- Kom ind på at mange parametre med begrænset eller støjende data  fører til dårligere model på ny data
+samt hvorfor det et issue, mht at den skal være god til at generalisere hvis den får ny data.
+Store og variede datasæt reducerer faktisk risiko for overfitting da det er sværere at generalisere
+- Mindste kvadraters metode er ikke utilstrækkelig på store datamængder, men til mere komplekse machine learning modeller kræver andre og mere fleksible tabsfunktioner end kvadratsummen.
+
+== Overfitting og generalisering 
+- Hvordan er dette (ikke) et problem ved få parametre sammen ift. større modeller til fx billedgenkendelse?
+-  Hvad er forskellen og vigtigheden af balancen?
+- Hvorfor er generalisering afgørende i machine learning?
+
+== Lokale og globale minima
+- Hvorfor kan tabsfunktioner være i ml være komplekse?
+- Saddelpunkter ift. lokalt/golbalt minima
+
+== Undgåelse af overfitting
+- Hvordan undgås det?
+-"Regularisering som en ændring af tabsfunktionen. Eventuelt early stopping." - chatGPT forslag, mmeh?
+
+== Hvorfor er optimering så egentlig vigitg?
+- Opsummering af hvorfor optimering ik er ens betydende med god model 
+- Forklaring hvorfor det stadig er vigtigt og "the backbone" af machine learning
+- Optimering er nødvendig, typsik første skridt med god model
+- Optimering $eq.not != $ god model
+- Optimering er grundlaget for læring
+GODT UNDER -------------
+En tabsværdi på nul er ikke nødvendigvis en god optimering
+definer optimering
+
+to paramtre / millioner dtaa
+
+handler om at se mønster

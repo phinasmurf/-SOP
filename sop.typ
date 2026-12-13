@@ -127,7 +127,7 @@ Resumé \
   ],
 )
 #word-count(total => [
-= Indledning \
+= Indledning
 Optimering spiller en central rolle i mange af de teknologier, der anvendes i dag, fra ruteplanlæg-
 ning og ressourcefordeling til moderne kunstig intelligens. Særligt inden for machine learning er
 det nødvendigt at finde de parametre, der giver den bedst mulige model ud fra store mængder
@@ -175,7 +175,6 @@ Tegn: #total.characters
 
 Ord: #total.words
 ])
-
 
 
 = Litteraturliste
