@@ -4,3 +4,10 @@ langt mere konplicerede end bare at minimere kvadratsummen på et generet datas�
 Optimering ved machine learning såsom billedgenkendelse, deep learning, sprogbehandling eller generativ AI, er langt mere kompliceret.
 Der er flere tusinde parametre som skal optimeres samtidig med at modellen skal være god til at tilpasse sig ny data. 
 Der skal altså være balance mellem optimering og generalisering.
+
+
+7.2 --------
+\ Essentielt handler det om kun at udregne gradienten for dele datasættet og evaluerer derfra, hvorefter man udregner næste del. I stokastisk GD tager man en tilfældig del af datasættet og udregner gradient før man går videre *Skriv om stokatisk og mini btahc GD og forskellen og hvad de hver især løser ift. batch GD og store datasæt, noget med sadelpunkter, global minimum og effektivitet*
+
+- vigtigheden af learnign rate og problemet ved gradient descent som bare har samme learning rate hele vejen igennem
+- avancerede varianter af GD RMSprop og adam, der tilpasser learning rate individuelt for hver parameter
