@@ -22,3 +22,8 @@ Skriv om støjen i seperat fil og om fordelingerne, mere mindre outliers
 #plt.legend()
 #plt.grid()
 #plt.show()
+
+----- BRUG TIL ANALYSE -------
+
+Variablene bliver pakket vha. numPy som 2D-matrix på formen $(n, 2)$, som skal bruges af gradient descent: \
+`X = np.column_stack((x, y))` \

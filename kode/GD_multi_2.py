@@ -66,8 +66,8 @@ def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
 
 #Henter data fra csv filen, kører hver iteration så det hele tiden er opdateret
 data = pd.read_csv(Path(__file__).with_name("data.csv"))
-X = data[["x1", "x2"]].to_numpy(dtype=float)
-y = data["y"].to_numpy(dtype=float)
+X = data[["x", "y"]].to_numpy(dtype=float)
+y = data["z"].to_numpy(dtype=float)
 
 #Kør gradient descent og modtag givne værdier fra funktionen
 theta, a_his, b_his, cost_list = gradient_descent(X,y)

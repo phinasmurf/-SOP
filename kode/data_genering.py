@@ -23,7 +23,7 @@ noise =  np.random.normal(0, NOISE, n)
 z_data = z_ideal + noise
 
 # Pakker data til algoritmen
-X = np.column_stack((x, y))
+#X = np.column_stack((x, y))
 
 #Gemmer data til csv fil som GD_multi kan læse
 pd.DataFrame({
