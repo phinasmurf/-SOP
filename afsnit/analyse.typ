@@ -6,7 +6,7 @@ For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om de
 
 == Implementering af Gradient Descent
 Gradient descent algoritmen der bliver brugt er en modificeret version af XXX's algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet en del som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. Se bilag X for programkode for hele gradient descent. \
-Programmet er delt op i 4 moduler, `theta_init`, `compute_cost` og `gradient_descent` for at gøre koden letlæselig og overskuelig. Datasættet fra `data.csv`-filen bliver indlæst vha. pandas biblioteket. Her bliver variablene, $(x,y)$, lavet til en 2D-matrix på formen $(m,2)$ og $z$ bliver til en output vektor kaldet $y$. Variabel navne skiftene sker for at holde variablene samlet under et overskueligt navn, hvilket føret til at programmet bliver mere letlæseligt hvis $z$ output skifer variabel navn. Data bliver indlæst som 1D- og 2D-matrixformer fremfor Python arrays, fordi det gør beregninger for alle $n$-datapunkter hurtigere, da de kan beregnes som matrix multiplikation. \
+Programmet er delt op i 3 moduler, `theta_init`, `compute_cost` og `gradient_descent` for at gøre koden letlæselig og overskuelig. Datasættet fra `data.csv`-filen bliver indlæst vha. pandas biblioteket. Her bliver variablene, $(x,y)$, lavet til en 2D-matrix på formen $(m,2)$ og $z$ bliver til en output vektor kaldet $y$. Variabel navne skiftene sker for at holde variablene samlet under et overskueligt navn, hvilket føret til at programmet bliver mere letlæseligt hvis $z$ output skifer variabel navn. Data bliver indlæst som 1D- og 2D-matrixformer fremfor Python arrays, fordi det gør beregninger for alle $n$-datapunkter hurtigere, da de kan beregnes som matrix multiplikation. \
 Funktionen `theta_init` genererer tilfældige startgæt til $a$ og $b$ i intervallet $[-10, 10]$. Dette interval er bestemt ud fra modellens originale parametre på $a=5, b=2$, for at startgættet ikke er for langt væk. \
 
 ```python 
@@ -14,7 +14,7 @@ def theta_init(X, low=-10, high=10):
     #Theta er parametrene; theta[0]=a & theta[1]=b
     return np.random.uniform(low, high, (X.shape[1], 1))
 ``` \
-`(X.shape[1],1)` laver en søjle med lige så mange rækker som der er datapunkter, $n$.
+`(X.shape[1],1)` giver en søjle med lige så mange rækker som antal kolonner.
 \
 Parametrene `iterations`, `alpha` og `NOISE` styres i `config.py`-filen og i starten af programmet. \
 
@@ -29,11 +29,57 @@ Dette gøres seperat for at nemt og overskueligt at gemme første loss-værdi, o
 Gradient descent funktionen starter med at hente værdierne for startgæt, datasættet som X- og y matrix. Inden optimeringsloopet begynder gemmes startværdierne for $a, b$ og tabsværdien, da det skal bruges til at plotte loss-landskabet senere.
 
 === Optimeringsloopet
-Optimeringen starter med at beregne residualet mellem forudsigelserne og det faktiske output. \
-```python error = X @ theta - y ``` \ 
-Residualet beregnes i starten af loopet, da det primære formål er at mindste denne værdi. Derefter beregnes gradienten. \
+Optimeringensloopet består af tre hovedkomponenter:
+```python 
+error = X @ theta - y
+gradients = (2/m)*(X.T @ error
+theta -= learningrate * gradients
+``` 
+Linje 1 starter med at beregne residualet mellem forudsigelserne af output og det faktiske output. Dette beregnes i starten af loopet, da det primære formål er at mindske kvadratsummen af residualet, og have styr på mindskelsen for hver iteration. Matematisk skrives `error` som: 
+$ e_i = (a x_i + b y_i - z_i) $
+Herefter beregnes gradienten, som vektoren med de to partielle afledte af $a$ og $b$. Det er tabsfunktionen af kvadratsummens afvigelse der differentieres, hvor de partielle afledte mht. $a$ og $b$ skal findes. Tabsfunktionen er:
+$ L(a,b) = 1/m sum_(i=1)^m (a dot x_i + b dot y_i - z_i)^2 $
+Ved brug af kædereglen, ($f(u)=2u dot u'$), for opløftede funktioner fås af tabsfunktionen partielt afledt mht. $a$:
+$ partial / (partial a) (a dot x_i + b dot y_i - z_i)^2 = 2(a x_i + b y_i - z_i) dot (a x_i) $
+$ =2 e_i dot x_i $
+X matrixen (x_i, y_i data) multipliceret med error matrixen giver altså de partielle afledte som vektor, heraf gradienten. Inden X matrixen og error matrixen kan matrixmultipliceret, transformeres X matrixen fra (m, 2) til (2, m) som kan matrixmultipliceres med error der er på formen (1,m), visuelt sker dette:
+$ X = mat(x_1, y_1; x_2, y_2; dots.v, dots.v; x_m, y_m) $ 
+$ X.T = mat(x_1, x_2, dots.h x_m; y_1, y_2, dots.h y_m) $
+$ e_i = mat(e_1; e_2; dots.v; e_m) $
+$ X.T dot e_i = mat(x_1 e_1+, x_2e_2 +, dots.h + x_m e_m; y_1 e_1+, y_2e_2+, dots.h + y_m e_m) $
+Heraf bliver `X.T @ error` til en $(2,1)$-vektor, 
+\
+\
+\
+\
+ Derefter beregnes gradienten. \
 ```python gradients = (2/m)*(X.T @ error) ``` \ 
-Her svarer `X.T @ error` til beregningen af de partielle afledte med hensyn til $a$ og $b$ samlet i en samlet vektor 
+Her svarer `X.T @ error` til beregningen af de partielle afledte med hensyn til $a$ og $b$ samlet i en samlet vektor. Hvis vi starter med at kigge på differentiationen. Tabsfunktionen ser således ud:
+* $ L(a,b) = 1/m sum_(i=1)^m (a dot x_i + b dot y_i - z_i)^2 $
+Det er netop denne vi som nævnt vil minimere, det derfor også denne som skal differentieres. Her kommer $1/m$ ind da gradienten beregnes ud fra den gennemsnitlige kvadratsum, som  har præcis samme minimum som den samlede kvadratsum, men sikrer at learningrate ikke vokser med antallet af datapunkter. Ifølge kædereglen differentieres en funktion i anden således:
+$ 2u dot u' $
+I denne situation svarer u i førnævnte tabsfunktion til: 
+$ a dot x_i + b dot y_i - z_i $ 
+Som netop svarer til residualet i `error` variablen. $u$ er altså lig med `error`, som vi nu beskriver $e_i$ for at gøre de næste udregner mere overskuelige. Partielt afledes $a$ hvor $b$ er konstant får vi: 
+$ partial / (partial a) (a dot x_i + b dot y_i - z_i)^2 $
+Ydre afledt: 
+$ 2(a dot x_i + b dot y_i - z_i) = 2 e_i $
+Indre afledt: *
+$ partial/(partial a) (a dot  x_i) = x_i $
+Da $(b dot y_i)$ og $z_i$ er konstanter hvis afledte bliver lig $0$.
+Ganges det sammen får vi:
+$ 2 e_i dot x_i $
+Partielt afledes $b$ hvor $a$ er konstant får vi:
+$ 2 e_i dot y_i $
+Skrevet med sumtegnet bliver de:
+$ (partial L )/(partial a) = (2/m) dot sum_(i=1)^m (x_i dot e_i) $
+$ (partial L )/(partial b) = (2/m) dot sum_(i=1)^m (y_i dot e_i) $
+X matrixen er sat op på formen $(m,2)$, altså:
+$ X = mat(x_1, y_1; x_2, y_2; dots.v, dots.v; x_m, y_m)  $
+Hvor `X.T` transponerer matrixen til at (2, m) som netop ganges på med `error` der er på formen (m,1). Heraf bliver matrixmultiplikationen:
+$ (2,m) dot (m,1) = (2,1) $
+Og der udregnes netop $(2/m) dot sum(y_i dot e_i)$, som netop udregner begge partielle afledte samtidig i en vektor. 
+
 
 Til sidst bliver parametrene opdateret ud fra learningraten og gradienterne. \
 ```python theta -= learningrate * gradients ``` \ 
@@ -55,7 +101,8 @@ Først visualiseres der en 2D-loss graf af tabsværdien, `cost_list`, over itera
 Her bruges den fælles variabel `NOISE` til at vise hvad støjen er på ved programmets kørsel. Dette udskiftes med det givne analyseelement, fx alpha eller antal iterationer.
 
 Der plottes også et 3D loss-landskab vha. numPy's meshgrid som viser hele tabsfunktionen for det givne datasæt i et gitter af $100 x 100$ af algoritmens 
-`a_his`, `b_his` og `cost_history` 
+`a_his`, `b_his` og `cost_history` . Gitteret er afgrænset til at være i intervallet $[-10, 10]$ fordi parametrene ligger indenfor dette interval. Dette gør at det bliver visuelt synligt i landskabet hvis algoritmen rammer langt væk fra de originale parametre.
+Yderligere er et $100 dot 100 dot m$ gitter kun praktisk for få parametre og en moderat datamængde, da det ellers bliver rigtig mange beregninger for hele loss-funktionen at illustrere. Det bliver yderligere også kun sværere at vise flere end 3 dimensioner visuelt. Derfor arbejdes der i analysen kun med 100 datapunkter pr. analyse af en bestemt funktion- 
 
 ``
 == Optimering med forskellige parametre af algoritmen
