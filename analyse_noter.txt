@@ -13,8 +13,43 @@ Introduktion til hvordan og hvilke algoritmer jeg vil undersøge, hvordan jeg vi
 - vurdering af: hvor tæt på den originale model kommer algoritmen
 - vurdering af: hvor goft algoritmen finder minimum af tabsfunktionen, og forklar differencen
 
+---- Implementering af GD - OPTIMERINGSLOOPET -------
+\
+\
+\
+\
+ Derefter beregnes gradienten. \
+```python gradients = (2/m)*(X.T @ error) ``` \ 
+Her svarer `X.T @ error` til beregningen af de partielle afledte med hensyn til $a$ og $b$ samlet i en samlet vektor. Hvis vi starter med at kigge på differentiationen. Tabsfunktionen ser således ud:
+* $ L(a,b) = 1/m sum_(i=1)^m (a dot x_i + b dot y_i - z_i)^2 $
+Det er netop denne vi som nævnt vil minimere, det derfor også denne som skal differentieres. Her kommer $1/m$ ind da gradienten beregnes ud fra den gennemsnitlige kvadratsum, som  har præcis samme minimum som den samlede kvadratsum, men sikrer at learningrate ikke vokser med antallet af datapunkter. Ifølge kædereglen differentieres en funktion i anden således:
+$ 2u dot u' $
+I denne situation svarer u i førnævnte tabsfunktion til: 
+$ a dot x_i + b dot y_i - z_i $ 
+Som netop svarer til residualet i `error` variablen. $u$ er altså lig med `error`, som vi nu beskriver $e_i$ for at gøre de næste udregner mere overskuelige. Partielt afledes $a$ hvor $b$ er konstant får vi: 
+$ partial / (partial a) (a dot x_i + b dot y_i - z_i)^2 $
+Ydre afledt: 
+$ 2(a dot x_i + b dot y_i - z_i) = 2 e_i $
+Indre afledt: *
+$ partial/(partial a) (a dot  x_i) = x_i $
+Da $(b dot y_i)$ og $z_i$ er konstanter hvis afledte bliver lig $0$.
+Ganges det sammen får vi:
+$ 2 e_i dot x_i $
+Partielt afledes $b$ hvor $a$ er konstant får vi:
+$ 2 e_i dot y_i $
+Skrevet med sumtegnet bliver de:
+$ (partial L )/(partial a) = (2/m) dot sum_(i=1)^m (x_i dot e_i) $
+$ (partial L )/(partial b) = (2/m) dot sum_(i=1)^m (y_i dot e_i) $
+X matrixen er sat op på formen $(m,2)$, altså:
+$ X = mat(x_1, y_1; x_2, y_2; dots.v, dots.v; x_m, y_m)  $
+Hvor `X.T` transponerer matrixen til at (2, m) som netop ganges på med `error` der er på formen (m,1). Heraf bliver matrixmultiplikationen:
+$ (2,m) dot (m,1) = (2,1) $
+Og der udregnes netop $(2/m) dot sum(y_i dot e_i)$, som netop udregner begge partielle afledte samtidig i en vektor. 
 6.1 ------
 - Undersøg hvordan algoritmens evne til at finde en optimal model påvirkes af forskellige startværdier, learning rates og antal iterationer. Learning rate er dog den der har mest direkte sammenhæng med matematikken.
+
+Vi kan for det første se at der kun er et minima, så gradienten kommer altid til at stile efter det globale minima. For det andet, kan vi se at gradient descent rammer bunden, med pæne skridt, den "glider" altså ned ad bakken og overshooter ikke i processen. $alpha$ er dog ikke for høj, så der kommer ikke divergens hvoraf gradient descent slet ikke kan finde minimum. \
+Det kan også ses på @ll_alpha0.12 at der er sket divergence, hvor algoritmen simpelthen bare går mellem to punkter uden mulighed for at ramme minimum.
 
 6.2 --------------
 - hvor vigtig er koden, ift. hjælp med ai og helt selvlavet?
@@ -29,6 +64,13 @@ Introduktion til hvordan og hvilke algoritmer jeg vil undersøge, hvordan jeg vi
 - undersøg om algoritmen nærmer sig minima og hvor hurtigt den konvergerer. Finder den de originale parametre?
 - Grafisk repræsentation "Vis både modellens tilpasning til datapunkterne og algoritmens bevægelse mod minimum i tabsfunktionen." - chatgpt
 - Vis, modellens tilpasning til datapunkterne og algoritmens bevægelse mod minimum i tabsfunktionen.
+
+Den første og mest kritiske parameter er learningrate $alpha$. Det er netop denne som kan gøre optimeringen god eller ødelægge gradient descents mulighed for at finde minimum. Som nævnt tidligere. Alle gennemgange har en noise på 2, det giver en smule variation således at gradient descent kan arbejde, men giver stadig mulighed for at finde og se fejl. Som visualiseret i @stoj2 er data lidt væk fra den originale, uden at have outliers og lignende.
+
+er at minimere tabsfunktionen, kvadratsummen af afvigelserne, da den repræsenterer hvor godt modellen passer til data. Før algoritmen analyseres ud fra tabsfunktionen, så sættes der fokus på hvilken effekt startværdier, iterationer og learningrate har for gradient descents evne til at minimere tabsfunktionen. Herefter vil fokus være på hvor hurtigt algoritmen minimere tabsfunktionen med en stigende grad af støj i datasættet. Tabsfunktionen bliver repræsenteret som et tre dimensionel landskab, for at vise grafisk hvordan gradient descent finder rundt i loss landskabet. \
+
+Gradient descent bliver først analyseret ud fra startværdier, iterationer og learningrate for at etablere de bedst mulige forhold til at undersøge dens evne til at navigere i et loss-landskab. Heraf ved vi med større sikkerhed også at det ikke er andre parametre der spiller ind i en dårligere performet gradient descent.
+For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om den kovergerer/divergerer, om nøjagtighed ligger inden for *+/- x* ud fra den originale model og om den finder det globale minimum. \
 
 6.3 ----------
 - Analyser hvordan algoritmen optimerer parametrene i en multivariabel model, og undersøg hvordan dens evne til at finde en optimal model påvirkes af stigende støj i datasættet.

@@ -1,1 +1,1 @@
-NOISE = 200
+NOISE = 2

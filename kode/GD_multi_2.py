@@ -6,9 +6,9 @@ from config import NOISE
 
 #----Parametrene som jeg kan ændre på----
 Iterations = 30
-alpha = 0.01
+alpha = 0.001
 
-def theta_init(X, low=-10, high=10):
+def theta_init(X, low=-10, high=-5):
     #Theta er parametrene; theta[0]=a & theta[1]=b
     return np.random.uniform(low, high, (X.shape[1], 1))
     
@@ -57,7 +57,7 @@ def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
     plt.plot(cost_list)
     plt.xlabel("Iterationer")
     plt.ylabel("Kvadratsum")
-    plt.title(f"Loss pr. iteration ved støj = {NOISE}")
+    plt.title(f"Loss pr. iteration ved alpha = {alpha}")
 
     #Returnerer de nødvendige værdier
     return theta, a_his, b_his, cost_list
@@ -95,6 +95,6 @@ ax.plot(a_his, b_his, cost_list, "ro-", markersize=3)
 ax.set_xlabel("a")
 ax.set_ylabel("b")
 ax.set_zlabel("Loss (kvadratsum)")
-ax.set_title(f"Loss-landskab ved støj = {NOISE}")
+ax.set_title(f"Loss-landskab ved alpha = {alpha}")
 
 plt.show()

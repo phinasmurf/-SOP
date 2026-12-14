@@ -1,11 +1,12 @@
 = Analysering af algoritmen
-Gradient descent algoritmen kommer til at blive analyseret ud fra den kendte lineære matematiske model, $f(x,y) = 5x+2y$, som al data generes ud fra. Målet er at minimere tabsfunktionen, da den repræsenterer hvor godt modellen passer til data. Før algoritmen analyseres ud fra tabsfunktionen, så sættes der fokus på hvilken effekt startværdier, iterationer og learningrate har for gradient descents evne til at minimere tabsfunktionen. Herefter vil fokus være på hvor hurtigt algoritmen minimere tabsfunktionen med en stigende grad af støj i datasættet. Tabsfunktionen bliver repræsenteret som et tre dimensionel landskab, for at vise grafisk hvordan gradient descent finder rundt i loss landskabet. \
+Gradient descent algoritmen bliver analyseret ud fra den kendte lineære matematiske model; 
+$ f(x,y) = 5x+2y $ 
+Det er ud fra denne model at al data genereres. Målet med algoritmen er at optimere parameterne $a$ og $b$. Der er i den forbindelse to kriterier som algoritmen bliver analyseret ud fra. Et optimeringskriterium og modelkriterium. Det er en vigtig adskillelse da optimeringen af det givne datasæt kan være god, men det underliggende mønster i data er ikke blevet genkendt, og modellen er dermed ikke god. Så algoritmen bliver for det første analyseret ud fra om den konvergerer stabilt mod tabsfunktionens minimum og når det. Det andet punkt den bliver analyseret ud fra er om de estimerede parametre ligger inden for $plus.minus$ 0.5 af den oprindelige model. Dette giver et indblik i om algoritmen har fundet det underliggende mønster, som dataen er generet ud fra. \
+Før algoritmen analyseres ud fra effekten af stigende støj i datasættet, så bliver den analyseret ud fra effekten af forskellige værdier af learningrate. Ydermere bliver der kort beskrevet effekten af startværdier og iterationer for algoritmens evne til at finde den oprindelige model. Ved hver del af analysen bliver der vist loss-værdiens graf samt et 3 dimensionel landskab af loss-funktionen, for visuelt at se hvordan gradient descent bevæger sig.
 
-Gradient descent bliver først analyseret ud fra startværdier, iterationer og learningrate for at etablere de bedst mulige forhold til at undersøge dens evne til at navigere i et loss-landskab. Heraf ved vi med større sikkerhed også at det ikke er andre parametre der spiller ind i en dårligere performet gradient descent.
-For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om den kovergerer/divergerer, om nøjagtighed ligger inden for *+/- x* ud fra den originale model og om den finder det globale minimum. \
 
 == Implementering af Gradient Descent
-Gradient descent algoritmen der bliver brugt er en modificeret version af XXX's algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet en del som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. Se bilag X for programkode for hele gradient descent. \
+Gradient descent algoritmen der bliver brugt er en modificeret version af Hoang Phong's algoritme @GD_algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet et afsnit som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. Se bilag X af programkode for hele gradient descent. \
 Programmet er delt op i 3 moduler, `theta_init`, `compute_cost` og `gradient_descent` for at gøre koden letlæselig og overskuelig. Datasættet fra `data.csv`-filen bliver indlæst vha. pandas biblioteket. Her bliver variablene, $(x,y)$, lavet til en 2D-matrix på formen $(m,2)$ og $z$ bliver til en output vektor kaldet $y$. Variabel navne skiftene sker for at holde variablene samlet under et overskueligt navn, hvilket føret til at programmet bliver mere letlæseligt hvis $z$ output skifer variabel navn. Data bliver indlæst som 1D- og 2D-matrixformer fremfor Python arrays, fordi det gør beregninger for alle $n$-datapunkter hurtigere, da de kan beregnes som matrix multiplikation. \
 Funktionen `theta_init` genererer tilfældige startgæt til $a$ og $b$ i intervallet $[-10, 10]$. Dette interval er bestemt ud fra modellens originale parametre på $a=5, b=2$, for at startgættet ikke er for langt væk. \
 
@@ -32,60 +33,32 @@ Gradient descent funktionen starter med at hente værdierne for startgæt, datas
 Optimeringensloopet består af tre hovedkomponenter:
 ```python 
 error = X @ theta - y
-gradients = (2/m)*(X.T @ error
+gradients = (2/m)*(X.T @ error)
 theta -= learningrate * gradients
 ``` 
 Linje 1 starter med at beregne residualet mellem forudsigelserne af output og det faktiske output. Dette beregnes i starten af loopet, da det primære formål er at mindske kvadratsummen af residualet, og have styr på mindskelsen for hver iteration. Matematisk skrives `error` som: 
 $ e_i = (a x_i + b y_i - z_i) $
 Herefter beregnes gradienten, som vektoren med de to partielle afledte af $a$ og $b$. Det er tabsfunktionen af kvadratsummens afvigelse der differentieres, hvor de partielle afledte mht. $a$ og $b$ skal findes. Tabsfunktionen er:
 $ L(a,b) = 1/m sum_(i=1)^m (a dot x_i + b dot y_i - z_i)^2 $
-Ved brug af kædereglen, ($f(u)=2u dot u'$), for opløftede funktioner fås af tabsfunktionen partielt afledt mht. $a$:
-$ partial / (partial a) (a dot x_i + b dot y_i - z_i)^2 = 2(a x_i + b y_i - z_i) dot (a x_i) $
+Ved brug af kædereglen, ($u^2=2u dot u'$), for sammensatte funktioner fås af tabsfunktionen partielt afledt mht. $a$:
+$ partial / (partial a) (a dot x_i + b dot y_i - z_i)^2 = 2(a x_i + b y_i - z_i) dot x_i $
 $ =2 e_i dot x_i $
-X matrixen (x_i, y_i data) multipliceret med error matrixen giver altså de partielle afledte som vektor, heraf gradienten. Inden X matrixen og error matrixen kan matrixmultipliceret, transformeres X matrixen fra (m, 2) til (2, m) som kan matrixmultipliceres med error der er på formen (1,m), visuelt sker dette:
+Tilsvarende fås ved den partielle afledte mht. b:
+$ 2 e_i dot y_i $
+Ved summen over alle $m$ datapunkter og ganget med $1/m$ bliver de to partielle afledte:
+$ (partial L )/(partial a) = (2/m) dot sum_(i=1)^m (x_i dot e_i) $
+$ (partial L )/(partial b) =  (2/m) dot sum_(i=1)^m (y_i dot e_i) $
+X matrixen (x_i, y_i data) multipliceret med error matrixen giver altså de partielle afledte som vektor, heraf gradienten. Inden X matrixen og error matrixen kan matrixmultipliceret, transponeres X matrixen fra (m, 2) til (2, m) som kan matrixmultipliceres med error der er på formen (m,1), visuelt sker dette:
 $ X = mat(x_1, y_1; x_2, y_2; dots.v, dots.v; x_m, y_m) $ 
 $ X.T = mat(x_1, x_2, dots.h x_m; y_1, y_2, dots.h y_m) $
-$ e_i = mat(e_1; e_2; dots.v; e_m) $
-$ X.T dot e_i = mat(x_1 e_1+, x_2e_2 +, dots.h + x_m e_m; y_1 e_1+, y_2e_2+, dots.h + y_m e_m) $
-Heraf bliver `X.T @ error` til en $(2,1)$-vektor, 
-\
-\
-\
-\
- Derefter beregnes gradienten. \
-```python gradients = (2/m)*(X.T @ error) ``` \ 
-Her svarer `X.T @ error` til beregningen af de partielle afledte med hensyn til $a$ og $b$ samlet i en samlet vektor. Hvis vi starter med at kigge på differentiationen. Tabsfunktionen ser således ud:
-* $ L(a,b) = 1/m sum_(i=1)^m (a dot x_i + b dot y_i - z_i)^2 $
-Det er netop denne vi som nævnt vil minimere, det derfor også denne som skal differentieres. Her kommer $1/m$ ind da gradienten beregnes ud fra den gennemsnitlige kvadratsum, som  har præcis samme minimum som den samlede kvadratsum, men sikrer at learningrate ikke vokser med antallet af datapunkter. Ifølge kædereglen differentieres en funktion i anden således:
-$ 2u dot u' $
-I denne situation svarer u i førnævnte tabsfunktion til: 
-$ a dot x_i + b dot y_i - z_i $ 
-Som netop svarer til residualet i `error` variablen. $u$ er altså lig med `error`, som vi nu beskriver $e_i$ for at gøre de næste udregner mere overskuelige. Partielt afledes $a$ hvor $b$ er konstant får vi: 
-$ partial / (partial a) (a dot x_i + b dot y_i - z_i)^2 $
-Ydre afledt: 
-$ 2(a dot x_i + b dot y_i - z_i) = 2 e_i $
-Indre afledt: *
-$ partial/(partial a) (a dot  x_i) = x_i $
-Da $(b dot y_i)$ og $z_i$ er konstanter hvis afledte bliver lig $0$.
-Ganges det sammen får vi:
-$ 2 e_i dot x_i $
-Partielt afledes $b$ hvor $a$ er konstant får vi:
-$ 2 e_i dot y_i $
-Skrevet med sumtegnet bliver de:
-$ (partial L )/(partial a) = (2/m) dot sum_(i=1)^m (x_i dot e_i) $
-$ (partial L )/(partial b) = (2/m) dot sum_(i=1)^m (y_i dot e_i) $
-X matrixen er sat op på formen $(m,2)$, altså:
-$ X = mat(x_1, y_1; x_2, y_2; dots.v, dots.v; x_m, y_m)  $
-Hvor `X.T` transponerer matrixen til at (2, m) som netop ganges på med `error` der er på formen (m,1). Heraf bliver matrixmultiplikationen:
-$ (2,m) dot (m,1) = (2,1) $
-Og der udregnes netop $(2/m) dot sum(y_i dot e_i)$, som netop udregner begge partielle afledte samtidig i en vektor. 
+$ "error" = mat(e_1; e_2; dots.v; e_m) $
+$ X.T dot "error" = mat(x_1 e_1+, x_2e_2 +, dots.h + x_m e_m; y_1 e_1+, y_2e_2+, dots.h + y_m e_m) $
 
+* $ 2/m (X^T dot e) = mat(2/m (x_1 e_1 + x_2 e_2 + dots.h + x_m e_m); 2/m (y_1 e_1 + y_2 e_2 + dots.h + y_m e_m)) = vec((partial L)/(partial a), (partial L)/(partial b)) $ Usikker på om jeg vil have med ift. forklaringer*
 
-Til sidst bliver parametrene opdateret ud fra learningraten og gradienterne. \
-```python theta -= learningrate * gradients ``` \ 
-Netop denne linje er den som svarer til:
+Heraf bliver `X.T @ error` til en $(2,1)$-vektor, $vec((partial L)/(partial a), (partial L)/(partial b))$ ,som kan ganges med `learningrate`som kan ses i linje 3. Lige præcis linje 3 svarer til:
 $ x_(n+1) = x_n - alpha gradient f(x_n) $
-I gradient descents formelle formel. Her bliver theta opdateret så det nye residual kan udregnes, og loopet kører det givne antal iterationer. I loopet bliver parametrene $a$, $b$ og tabsværdien gemt for hver iteration, så algoritmens bevægelse kan følges i loss-landskabet.
+Altså gradient descents formelle formel. Herefter bliver theta opdateret så det nye residual kan udregnes, og loopet kører det givne antal iterationer. Til slut i loopet bliver parametrene $a$, $b$ og tabsværdien gemt for hver iteration, så algoritmens bevægelse kan følges i loss-landskabet senere.
 Til sidst returneres parametrene, deres historik og tabsværdiens historik. \
 ```python  return theta, a_his, b_his, cost_list ``` \ 
 
@@ -104,64 +77,93 @@ Der plottes også et 3D loss-landskab vha. numPy's meshgrid som viser hele tabsf
 `a_his`, `b_his` og `cost_history` . Gitteret er afgrænset til at være i intervallet $[-10, 10]$ fordi parametrene ligger indenfor dette interval. Dette gør at det bliver visuelt synligt i landskabet hvis algoritmen rammer langt væk fra de originale parametre.
 Yderligere er et $100 dot 100 dot m$ gitter kun praktisk for få parametre og en moderat datamængde, da det ellers bliver rigtig mange beregninger for hele loss-funktionen at illustrere. Det bliver yderligere også kun sværere at vise flere end 3 dimensioner visuelt. Derfor arbejdes der i analysen kun med 100 datapunkter pr. analyse af en bestemt funktion- 
 
-``
 == Optimering med forskellige parametre af algoritmen
-Til at starte med kigger vi på et datasæt med minimal støj, det gør vi fordi det ikke giver mening at lade gradient descent finde minimere noget som er på minimum.*uddyb* \
-Den første og mest kritiske parameter er learningrate $alpha$. Det er netop denne som kan gøre optimeringen god eller ødelægge gradient descents mulighed for at finde minimum. Som nævnt tidligere. Alle gennemgange har en noise på 2, det giver en smule variation således at gradient descent kan arbejde, men giver stadig mulighed for at finde og se fejl. Som visualiseret i @stoj2 er data lidt væk fra den originale, uden at have outliers og lignende.
+Til at starte med har startværdien ikke en betydning i denne analyse, da funktionen kun har et minimum. Gradient descent kommer altså altid til at pege mod det ene globale minimum. I funktioner hvor der er flere lokale minima, kan startværdien være afgørende for om gradient descent når at pege mod det globale minimum. Yderligere har antallet af iterationer effekt for om gradient descent når minimum. Der bliver dog analyseret for den optimale learningrate, som gør at gradient descent med sikkerhed kan finde minimum inden for det givne antal iterationer.
+
+Til analysen af learningrate generes der et datasæt hvor støj sættes til 2. Dette giver gradient descent mulighed for at undersøge den underliggende sammenhæng uden væsentlig påvirkning af støjen i datasættet. \ Learningrate er en kritisk parameter i gradient descent, da en for høj learningrate kan gøre det umuligt for gradient descent at finde minimum. I modsætning til en for lav learning rate som tager for mange iterationer om at nå minimum. Et datasæt med `NOISE = 2` kan ses i @stoj2. Her er det tydeligt at det støjfyldte datasæt ligger lidt væk fra den oprindelig model, uden at have outliers der kan påvirke analysen.
+
 #figure(
-  image("/img/6.1/stoj2.png", width: 70%),
-  caption: [Scatterplot af data ved $"støj" = 2$],
+  image("/img/6.1/stoj2.png", width: 47%),
+  caption: [Scatterplot af data ved $"NOISE" = 2$],
 ) <stoj2>
-\ Gradient descent starter ud med at bruge en $alpha = 0.01$ som gæt. Den matematiske model som gradient descent skal finde er: 
-$ f(x,y) = 5x + 2y $ Se @lf_0.01 under for kvadratsum pr. iteration, altså loss funktionens udvikling ved $alpha = 0.01$:
+
+\ Gradient descent starter med at blive analyseret ud fra $alpha = 0.01$. Valget af 0.01 er baseret på at det er et klassisk valg når der arbejdes med små machine learning modeller, samtidig med at algoritmen er programmeret til ikke at vokse med datasættet. Det er stort nok til at kunne nå minimum inden for 30 steps uden at være så stor at den divergerer. Den kan altså forventes at algoritmen konvergere stabilt og når minimum inden for 30 iterationer. Se @lf_0.01 for loss-værdiens graf af kvadratsum. pr. iteration:
 #figure(
-  image("/img/6.1/lf_alpha0.01.png", width: 70%),
-  caption: [Loss pr. iteration ved $alpha$=0.01],
+  image("/img/6.1/lf_alpha0.01.png", width: 50%),
+  caption: [Lossværdi pr. iteration ved $alpha$=0.01],
 ) <lf_0.01>
-Her kan vi se at loss funktionen rammer et minimum. Gradient descent finder frem til en matematisk model der er:
+Her kan vi se at loss funktionen rammer minimum som forventet. Gradient descent finder frem til en matematisk model der er:
 $ f(x,y) = 4.91x + 2.13y $
-Hvilket er indenfor den nøjagtighedsgrænse som er sat på $+ - 0.5$. Vi kan se på loss landskabet med de indtegnede skridt:
+Hvilket er indenfor den nøjagtighedsgrænse og betyder at algoritmen har fundet det underliggende mønster. Det kan yderligere ses på @ll_0.01 af loss-landskabet at algoritmen konvergere pænt og roligt ned af bakken:
 #figure(
   image("/img/6.1/ll_alpha0.01.png", width: 60%),
   caption: [Loss-landskab ved $alpha$=0.01],
 ) <ll_0.01>
-Vi kan for det første se at der kun er et minima, så gradienten kommer altid til at stile efter det globale minima. For det andet, kan vi se at gradient descent rammer bunden, med pæne skridt, den "glider" altså ned ad bakken og overshooter ikke i processen. $alpha$ er dog ikke for høj, så der kommer ikke divergens hvoraf gradient descent slet ikke kan finde minimum. \
-Sættes $alpha$ for højt, f.eks. $alpha = 0.12$, tager gradient descent for store skridt og kan simpelthen ikke komme ned i bakken og ramme minimum. Jeg har lavet nye data ud fra samme matematiske model og lader gradient descent konvergere:
-#figure(
-  image("/img/6.1/ll_alpha0.12.png", width: 60%),
-  caption: [Loss-landskab ved $alpha$=0.12],
-) <ll_alpha0.12>
 
-#figure(
-  image("/img/6.1/lf_alpha0.12.png", width: 60%),
-  caption: [Scatterplot af data],
-) <loss_0.00108>
-Gradient descent tager altså for lange skridt og kan ikke nå minimum. Gradient descent rammer et punkt hvor gradienten peger ned ad, men bakken er for lille ift. skridtet der bliver taget, og gradient descent rammer højere oppe ad bakken. Det kan også ses på algoritmens estimerede vægtegæt: 
+\
+\
+\
+
+Sættes learningrate for højt, f.eks. $alpha = 0.12$, kan det forventes at gradient descent divergerer. Skridtene er altså for store til at ramme ned i bakkens minimum. Der er generet nye data ud fra samme matematiske model og gradient descent får lov til at køre.
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 8pt,
+  [
+  #figure(
+    image("/img/6.1/ll_alpha0.12.png", width: 95%),
+    caption: [Loss-landskab ved $alpha$=0.12],
+  ) <ll_alpha0.12>
+  ],
+  [
+  #figure(
+    image("/img/6.1/lf_alpha0.12.png", width: 120%),
+    caption: [SLossværdi pr. iteration ved $alpha$=0.12],
+  ) <lf_0.12>
+  ]
+)
+Det kan ses på @lf_0.12 at kvadratsumsafvigelsen falder indtil omkring 7 iterationer hvorfra den kun stiger. På @ll_alpha0.12 kan det også ses at gradient descent har divergeret. Den glider ikke længere ned af bakken, men springer fra side til side indtil den rammer et punkt hvor skridtet går forbi det minimum som gradienten peger mod. Det er altså som forventet ved en for høj learningrate.
+Det kan også ses på algoritmens estimerede parametergæt: 
 $ f(x,y) = -1.98x + -1.40y $
-Hvilket er mere end 0.5 fra nøjagtigheden der stiles efter. Det kan også ses på @ll_alpha0.12 at der er sket divergence, hvor algoritmen simpelthen bare går mellem to punkter uden mulighed for at ramme minimum.
-Til sidst, hvis $alpha$ er for lille, går det meget langsomt med at finde minimum. Se Bilag X for loss pr. iteration ved $alpha$ = 0.001.
+Hvilket er langt over de $ plus.minus 0.5$ parametrerne måtte ligge fra den oprindelige model. 
+Til sidst, hvis $alpha$ er for lille, går det meget langsomt med at finde minimum. Det kan forventes at gradient descent ved en $alpha = 0.001$ konvergerer stabilt mod minimum, men tager for små skridt til at nå minimum på 30 iterationer. 
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 8pt,
+  [
+  #figure(
+    image("/img/6.1/ll_alpha0.001.png", width: 95%),
+    caption: [Loss-landskab ved $alpha$=0.001],
+  ) <ll_alpha0.001>
+  ],
+  [
+  #figure(
+    image("/img/6.1/lf_alpha0.001.png", width: 117%),
+    caption: [Lossværdi pr. iteration ved $alpha$=0.001],
+  ) <lf_0.001>
+  ]
+)
+\
 
-Yderligere, hvis ikke gradient descent får nok iterationer til at nå at konvergere mod minimum, kan den heller ikke nå det, se FIGUR X. 
-*loss + losslandskab, men det giver vel sig selv?*
-
-FORVENTNING!!!
+Der sker præcis det forventede, gradient descent når ikke til minimum på det givne antal iterationer. Gradient descents estimerede parametergær bliver på:
+$ f(x,y) = -2.53x + -2.42y $
+Som igen er langt over den nøjagtighedsgrænse der er sat. Det vil altså sige hverken modellen eller optimeringen er gået godt. Kun ved den rette learningrate blev optimeringen og modellen god. 
 
 == Optimering uden støj
-Vi bruger $alpha$ = 0.01, da det var den mest effektive og brugbare learningrate. Gradient descent får 30 iterationer da det har været nok i tidligere prøver. Hvis vi fjerner al støj i data, så bliver spørgsmålet egentlig bare om gradient decent kan se mønstret i dataen den får. Vi kan forvente at gradient descent rammer den præcise matematiske model vi har givet data:
+Vi bruger $alpha$ = 0.01, da det var den mest effektive og brugbare learningrate. Det vides derfor med sikkerhed at gradient descent har mulighed for at ramme minimum, hvilket også er derfor at gradient descent får 30 iterationer. Hvis al støjen fjernes i datasættet kan vi forvente at gradient descent kan se det underliggende mønster i dataen. Gradient descent lykkedes med at se det underliggende mønster i et datasæt med `NOISE = 2`. Derfor må vi antage at uden støj er det s vi fjerner al støj i data, så bliver spørgsmålet egentlig bare om gradient decent kan se mønstret i dataen den får. Vi kan forvente at gradient descent rammer den præcise matematiske model vi har givet data:
 Lader vi gradient descent gå mod minimum ser vi:
 #grid(
   columns: (1fr, 1fr),
   gutter: 8pt,
   [
   #figure(
-    image("/img/6.2/ll_stoj0.png", width: 100%),
+    image("/img/6.2/ll_stoj0.png", width: 95%),
     caption: [Loss-landskab, støj=0],
   ) <ll_stoj0>
   ],
 
   [
   #figure(
-    image("/img/6.2/lf_stoj0.png", width: 100%),
+    image("/img/6.2/lf_stoj0.png", width: 107%),
     caption: [Kvadratsum pr. iteration, støj=0],
   ) <lf_stoj0>
   ],
