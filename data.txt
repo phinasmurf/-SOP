@@ -1,0 +1,24 @@
+
+Her bestemmer jeg hvor meget støj, noise_std. Den styrer området i hvor meget støjdata må variere fra det originale. Det beslutter altså også hvor meget en outlier må ligge væk fra normalen.
+
+I datagenereringsprogrammet er det muligt at styre de forudsatte parametre, støj niveauet og antal datapunkter. Se koden i bilag 1.
+Jeg starter med at generer inputdata, som derefter bliver forurenet med støjen. Til sidst plottes data i et scatterplot, sådan at forskellen mellem originale data og data med støj bliver synligt, se @stoj2.
+
+
+Skriv om støjen i seperat fil og om fordelingerne, mere mindre outliers
+
+``
+
+
+
+
+#Visualiser den oprindelige funktion
+#plt.plot(X, y_ideal, label="Oprindelig funktion")
+#plt.scatter(X, y_data, color="red", label="Generede data")
+#
+#plt.xlabel("x")
+#plt.ylabel("y")
+#plt.title("Generede data ud fra andengradspolynomie")
+#plt.legend()
+#plt.grid()
+#plt.show()
