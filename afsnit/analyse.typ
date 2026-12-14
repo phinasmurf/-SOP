@@ -5,21 +5,30 @@ Gradient descent bliver først analyseret ud fra startværdier, iterationer og l
 For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om den kovergerer/divergerer, om nøjagtighed ligger inden for *+/- x* ud fra den originale model og om den finder det globale minimum. \
 
 == Implementering af Gradient Descent
-Gradient descent algoritmen der bliver brugt er en modificeret version af XXX's algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet en del som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. \
+Gradient descent algoritmen der bliver brugt er en modificeret version af XXX's algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet en del som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. Se bilag X for programkode for hele gradient descent. \
 Programmet er delt op i 4 moduler, `theta_init`, `compute_cost` og `gradient_descent` for at gøre koden letlæselig og overskuelig. Datasættet fra `data.csv`-filen bliver indlæst vha. pandas biblioteket. Her bliver variablene, $(x,y)$, lavet til en 2D-matrix på formen $(m,2)$ og $z$ bliver til en output vektor kaldet $y$. Variabel navne skiftene sker for at holde variablene samlet under et overskueligt navn, hvilket føret til at programmet bliver mere letlæseligt hvis $z$ output skifer variabel navn. Data bliver indlæst som 1D- og 2D-matrixformer fremfor Python arrays, fordi det gør beregninger for alle $n$-datapunkter hurtigere, da de kan beregnes som matrix multiplikation. \
-Funktionen `theta_init` genererer tilfældige startgæt til $a$ og $b$ i intervallet $[-10, 10]$. Dette interval er bestemt ud fra modellens originale parametre på $a=5, b=2$.  \
+Funktionen `theta_init` genererer tilfældige startgæt til $a$ og $b$ i intervallet $[-10, 10]$. Dette interval er bestemt ud fra modellens originale parametre på $a=5, b=2$, for at startgættet ikke er for langt væk. \
 
 ```python 
 def theta_init(X, low=-10, high=10):
     #Theta er parametrene; theta[0]=a & theta[1]=b
     return np.random.uniform(low, high, (X.shape[1], 1))
-
 ``` \
-
+`(X.shape[1],1)` laver en søjle med lige så mange rækker som der er datapunkter, $n$.
 \
+Parametrene `iterations`, `alpha` og `NOISE` styres i `config.py`-filen og i starten af programmet. \
+
+Funktionen `compute_cost` beregner mindste kvadraters sum.
+```python 
+def compute_cost(X, y, theta):
+    #Samlet kvadratsum; X matrixmultipliceret med vægte (theta) minus y-værdi
+    return float(np.sum((X @ theta-y)**2))
+``` \ 
+Dette gøres seperat for at nemt og overskueligt at gemme første loss-værdi, og resten af loss-værdierne til en liste. `X @ theta` er en matrixmultiplikation som beregner alle forudsigelser for $a dot x_i + b dot y_i$ på en gang for alle $m$-datapunkter. Matrixregning er renere og hurtigere end et for-loop, da det kræver mindre kode og er hurtigere at processere end et loop der skal køre for $m$ gange. Forudsigelserne fjernes fra det rigtige output værdi, $y/z$. Summen kommer i anden da der arbejdes med mindste kvadraters metoden.
 
 
 
+``
 == Optimering med forskellige parametre af algoritmen
 Til at starte med kigger vi på et datasæt med minimal støj, det gør vi fordi det ikke giver mening at lade gradient descent finde minimere noget som er på minimum.*uddyb* \
 Den første og mest kritiske parameter er learningrate $alpha$. Det er netop denne som kan gøre optimeringen god eller ødelægge gradient descents mulighed for at finde minimum. Som nævnt tidligere. Alle gennemgange har en noise på 2, det giver en smule variation således at gradient descent kan arbejde, men giver stadig mulighed for at finde og se fejl. Som visualiseret i @stoj2 er data lidt væk fra den originale, uden at have outliers og lignende.
