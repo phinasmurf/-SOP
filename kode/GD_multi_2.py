@@ -22,8 +22,6 @@ def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
     # --Henter vektordataen og lægger dem i nye variable--
     X = np.array(X, dtype=float)
     y = np.array(y, dtype=float)
-    #Ændrer fra en kolonne til 2D-matrix på formen (m,1)
-    y_new = y.reshape(-1, 1)
     m,_ = X.shape
 
     # --Tager længden af X vektoren, til gennemsnitsbrug--

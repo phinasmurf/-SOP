@@ -26,7 +26,36 @@ def compute_cost(X, y, theta):
 ``` \ 
 Dette gøres seperat for at nemt og overskueligt at gemme første loss-værdi, og resten af loss-værdierne til en liste. `X @ theta` er en matrixmultiplikation som beregner alle forudsigelser for $a dot x_i + b dot y_i$ på en gang for alle $m$-datapunkter. Matrixregning er renere og hurtigere end et for-loop, da det kræver mindre kode og er hurtigere at processere end et loop der skal køre for $m$ gange. Forudsigelserne fjernes fra det rigtige output værdi, $y/z$. Summen kommer i anden da der arbejdes med mindste kvadraters metoden.
 
+Gradient descent funktionen starter med at hente værdierne for startgæt, datasættet som X- og y matrix. Inden optimeringsloopet begynder gemmes startværdierne for $a, b$ og tabsværdien, da det skal bruges til at plotte loss-landskabet senere.
 
+=== Optimeringsloopet
+Optimeringen starter med at beregne residualet mellem forudsigelserne og det faktiske output. \
+```python error = X @ theta - y ``` \ 
+Residualet beregnes i starten af loopet, da det primære formål er at mindste denne værdi. Derefter beregnes gradienten. \
+```python gradients = (2/m)*(X.T @ error) ``` \ 
+Her svarer `X.T @ error` til beregningen af de partielle afledte med hensyn til $a$ og $b$ samlet i en samlet vektor 
+
+Til sidst bliver parametrene opdateret ud fra learningraten og gradienterne. \
+```python theta -= learningrate * gradients ``` \ 
+Netop denne linje er den som svarer til:
+$ x_(n+1) = x_n - alpha gradient f(x_n) $
+I gradient descents formelle formel. Her bliver theta opdateret så det nye residual kan udregnes, og loopet kører det givne antal iterationer. I loopet bliver parametrene $a$, $b$ og tabsværdien gemt for hver iteration, så algoritmens bevægelse kan følges i loss-landskabet.
+Til sidst returneres parametrene, deres historik og tabsværdiens historik. \
+```python  return theta, a_his, b_his, cost_list ``` \ 
+
+=== Visualisering af optimeringen
+Først visualiseres der en 2D-loss graf af tabsværdien, `cost_list`, over iterationerne, se @lf_0.01. Her kan konvergenshastigheden ses for lossværdien gennem iterationerne. Det er muligt at se om algoritmen konvergerer eller divergerer vha. denne graf.
+```python  
+#Tegn tabsfunktionens udvikling
+    plt.plot(cost_list)
+    plt.xlabel("Iterationer")
+    plt.ylabel("Kvadratsum")
+    plt.title(f"Loss pr. iteration ved støj = {NOISE}")
+``` \ 
+Her bruges den fælles variabel `NOISE` til at vise hvad støjen er på ved programmets kørsel. Dette udskiftes med det givne analyseelement, fx alpha eller antal iterationer.
+
+Der plottes også et 3D loss-landskab vha. numPy's meshgrid som viser hele tabsfunktionen for det givne datasæt i et gitter af $100 x 100$ af algoritmens 
+`a_his`, `b_his` og `cost_history` 
 
 ``
 == Optimering med forskellige parametre af algoritmen
