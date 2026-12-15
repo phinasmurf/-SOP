@@ -3,10 +3,11 @@ Gradient descent algoritmen bliver analyseret ud fra den kendte lineære matemat
 $ f(x,y) = 5x+2y $ 
 Det er ud fra denne model at al data genereres. Målet med algoritmen er at optimere parameterne $a$ og $b$. Der er i den forbindelse to kriterier som algoritmen bliver analyseret ud fra. Et optimeringskriterium og modelkriterium. Det er en vigtig adskillelse da optimeringen af det givne datasæt kan være god, men det underliggende mønster i data er ikke blevet genkendt, og modellen er dermed ikke god. Så algoritmen bliver for det første analyseret ud fra om den konvergerer stabilt mod tabsfunktionens minimum og når det. Det andet punkt den bliver analyseret ud fra er om de estimerede parametre ligger inden for $plus.minus$ 0.5 af den oprindelige model. Dette giver et indblik i om algoritmen har fundet det underliggende mønster, som dataen er generet ud fra. \
 Før algoritmen analyseres ud fra effekten af stigende støj i datasættet, så bliver den analyseret ud fra effekten af forskellige værdier af learningrate. Ydermere bliver der kort beskrevet effekten af startværdier og iterationer for algoritmens evne til at finde den oprindelige model. Ved hver del af analysen bliver der vist loss-værdiens graf samt et 3 dimensionel landskab af loss-funktionen, for visuelt at se hvordan gradient descent bevæger sig. Til sidst, bruges der i alle kørsler af gradient descent $100$ datapunkter, da det en mængde stor nok til at det bliver muligt at se det underliggende mønster, uden at være for stort.
+Målet er at minimere de kvadrerede afvigelsers sum så tæt på som overhoved muligt. I alle grafer ligger kvadratsummen fra $250.000$, se @lf_0.01 til $1.30 "le" 6$, se @lf_stoj100test4 . Det høje værdier skyldes det og det. Så selvom kvadratsummen er høj, betyder det ikke at loss-funktioen noget.
 
 
 == Implementering af Gradient Descent
-Gradient descent algoritmen der bliver brugt er en modificeret version af Hoang Phong's algoritme @GD_algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet et afsnit som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. Se bilag X af programkode for hele gradient descent. \
+Gradient descent algoritmen der bliver brugt er en modificeret version af Hoang Phong's algoritme @GD_algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet et afsnit som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. Se bilag @GD_py_algoritme af programkode for hele gradient descent. \
 Programmet er delt op i 3 moduler, `theta_init`, `compute_cost` og `gradient_descent` for at gøre koden letlæselig og overskuelig. Datasættet fra `data.csv`-filen bliver indlæst vha. pandas biblioteket. Her bliver variablene, $(x,y)$, lavet til en 2D-matrix på formen $(m,2)$ og $z$ bliver til en output vektor kaldet $y$. Variabel navne skiftene sker for at holde variablene samlet under et overskueligt navn, hvilket fører til at programmet bliver mere letlæseligt hvis $z$ output skifter variabel navn. Data bliver indlæst som 1D- og 2D-matrixformer fremfor Python lister, fordi det gør beregninger for alle $n$-datapunkter hurtigere, da de kan beregnes som matrix multiplikation. \
 Funktionen `theta_init` genererer tilfældige startgæt til $a$ og $b$ i intervallet $[-10, 10]$. Dette interval er bestemt ud fra modellens originale parametre på $a=5, b=2$, for at startgættet ikke er for langt væk. \
 
@@ -230,7 +231,7 @@ Hvilket er inden for nøjagtighedsgrænsen, præcis som forventet. Yderligere se
   ) <lf_stoj10>
   ]
 )
-
+#pagebreak()
 Køres der 4 gange mere ud fra nye data og samme støjniveau fås: 
 #figure(
   table(
@@ -245,7 +246,7 @@ Køres der 4 gange mere ud fra nye data og samme støjniveau fås:
     [Kørsel 2], [4,59], [2,11],
     [Kørsel 3], [5,07], [2,62],
     [Kørsel 4], [5,42], [1,90],
-    [Kørsel 5], [5,3], [2,23],
+    [Kørsel 5], [5,30], [2,23],
   ),
   caption: [Estimerede værdier for $a$ og $b$, ved støj = 10],
 ) <tabel-stoj10>

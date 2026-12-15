@@ -12,9 +12,10 @@
   )
 }
 
-// Gør det muligt for lange kodebilag at skifte side, sætter titlen øverst og venstrestiller kodeblokke
+// Gør det muligt for lange kodebilag at skifte side, sætter titlen øverst og venstrestiller indholdet
 #show figure.where(kind: "bilag"): set block(breakable: true)
 #show figure.where(kind: "bilag"): set figure.caption(position: top)
+#show figure.where(kind: "bilag"): set align(left)
 #show raw.where(block: true): set align(left)
 
 #set page(
@@ -152,7 +153,7 @@ Optimering er et vigtigt redskab i vores samfund. Det anvendes til mange forskel
 - Der vil blive perspektiveret til, hvordan optimering af multivariable funktioner anvendes til at træne modeller inden for machine learning.
 
 = Metoder
-
+Denne opgaver tager udgangspunkt i hvordan man optimerer en funktion af to variable.
 
 == Matematik 
 
@@ -194,7 +195,7 @@ Ord: #total.words
 #bilag(
   caption: [Datagenereringsscript i Python (`data_genering.py`)],
 )[
-```python
+```
 import numpy as np
 import matplotlib.pyplot as plt 
 from pathlib import Path
@@ -237,7 +238,6 @@ plt.ylabel("y")
 plt.legend()
 plt.show()
 
-
 #Visualiser den oprindelige funktion
 #plt.plot(X, y_ideal, label="Oprindelig funktion")
 #plt.scatter(X, y_data, color="red", label="Generede data")
@@ -248,13 +248,118 @@ plt.show()
 #plt.legend()
 #plt.grid()
 #plt.show()
+```]<bilag_datagen>
+\
+#bilag(
+  caption: ["Config fil til fælles variabel"],
+)[
 ```
-] <bilag_datagen>
+1 NOISE = 0
+```
+] <bilag_config>
 
-Bilag X af loss pr. kvadratsum og loss-landskab med $alpha$ = 0.001
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 8pt,
-  image("img/6.1/lf_alpha0.001.png", width: 105%),
-  image("img/6.1/ll_alpha0.001.png", width: 100%),
+#bilag(
+  caption: [Gradient descent algoritme i Python (`GD_multi.py`) @GD_algoritme],
+)[
+```
+import numpy as np
+import pandas as pd
+from pathlib import Path
+import matplotlib.pyplot as plt
+from config import NOISE
+
+#----Parametrene som jeg kan ændre på----
+Iterations = 30
+alpha = 0.01
+
+def theta_init(X, low=-10, high=-5):
+    #Theta er parametrene; theta[0]=a & theta[1]=b
+    return np.random.uniform(low, high, (X.shape[1], 1))
+    
+def compute_cost(X, y, theta):
+    #Samlet kvadratsum; X matrixmultipliceret med vægte (theta) minus y-værdi
+    return float(np.sum((X @ theta-y)**2))
+#a og b er de vægte som modellen skruer på, de ligger i X som X[0] og X[1], y er den sidste kolonne med y-værdierne
+# cost bliver beregnet via. 
+
+def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
+    # --Henter vektordataen og lægger dem i nye variable--
+    X = np.array(X, dtype=float)
+    y = np.array(y, dtype=float)
+
+    # --Tager længden af X vektoren, til gennemsnitsbrug--
+    m = len(X)
+
+    # --Startgæt for startværdier--
+    theta = theta_init(X).reshape(-1)
+    print(theta[0], theta[1])
+
+    # --Gemmer data for loss-funktion, a & b til graf brug senere--
+    cost_list=[compute_cost(X,y,theta)]
+    a_his = [float(theta[0])]
+    b_his = [float(theta[1])]
+
+
+    for _ in range(iterations):
+        #X.dot(theta) el. X @ theta = modellens gæt, der ganges første kolonne med a/X.[0] og derefter anden kolonne med b/X.[1] 
+        error = X @ theta - y
+        gradients = (2/m)*(X.T @ error)
+        theta -= learningrate * gradients
+
+        cost_list.append(compute_cost(X,y,theta))
+        #print(cost_list)
+        a_his.append(theta[0])
+        b_his.append(theta[1])
+        #y_pred = X.dot(theta)
+        #cost_value = 1/(2*len(y))*((y_pred - y)**2)
+      
+    print(f"Kørsel ved støj = {NOISE}")
+    print("Vægte: a:", theta[0], "b", theta[1])
+
+    #Tegn tabsfunktionens udvikling
+    plt.plot(cost_list)
+    plt.xlabel("Iterationer")
+    plt.ylabel("Kvadratsum")
+    plt.title(f"Loss pr. iteration ved alpha = {alpha}")
+
+    #Returnerer de nødvendige værdier
+    return theta, a_his, b_his, cost_list
+
+#Henter data fra csv filen, kører hver iteration så det hele tiden er opdateret
+data = pd.read_csv(Path(__file__).with_name("data.csv"))
+X = data[["x", "y"]].to_numpy(dtype=float)
+y = data["z"].to_numpy(dtype=float)
+
+#Kør gradient descent og modtag givne værdier fra funktionen
+theta, a_his, b_his, cost_list = gradient_descent(X,y)
+
+# --Tegn loss landskab --
+
+#Sætter faste grænser for det 3 dimensionelle rum
+a_span = np.linspace(-10, 10, 100)
+b_span = np.linspace(-10, 10, 100)
+A, B = np.meshgrid(a_span, b_span)
+# https://numpy.org/doc/stable/reference/generated/numpy.meshgrid.html 
+#Beregning af loss for alle kombinationer af a og b
+#Tomt 100x100 array, til at gemme hvert vægtpar
+y_pred_grid = (
+    X[:, 0, None, None] * A[None, :, :]
+    + X[:, 1, None, None] * B[None, :, :]
 )
+loss_grid = np.sum((y_pred_grid - y[:, None, None]) ** 2, axis=0)
+
+#Loss-landskabet tegnes
+fig = plt.figure()
+ax = fig.add_subplot(111, projection="3d")
+ax.plot_surface(A, B, loss_grid, cmap="viridis", alpha=0.8)
+ax.plot(a_his, b_his, cost_list, "ro-", markersize=3)
+
+#Navngiver akserne
+ax.set_xlabel("a")
+ax.set_ylabel("b")
+ax.set_zlabel("Loss (kvadratsum)")
+ax.set_title(f"Loss-landskab ved alpha = {alpha}")
+
+plt.show()
+```
+]<GD_py_algoritme>

@@ -23,7 +23,7 @@ Støjen i datasættet laves vha. disse to linjer: \
 noise =  np.random.normal(0, NOISE, n) 
  z_data = z_ideal + noise 
  ``` 
-NOISE variablen ligger i en `config.py`-fil, se bilag X, for at gøre den fælles tilgængelig i både datagenering og gradient descent algoritmen. Støjen bliver genereret ud fra en normalfordeling sådan at værdier tæt på middelværdien forekommer oftere end outliers. Dette efterligner hvad man kan forvente i generelle datasæt hvor der er et underliggende mønster, hvor det kan forventes at ekstreme værdier forekommer sjældent. `NOISE` angiver standardafvigelsen som styrer spredningen omkring middelværdien $0$. Jo højere `NOISE` bliver, jo større bliver sandsynligheden for markante afvigelser. Støjen lægges til den ideelle z-værdi med samme vektoriseringstilgang som `z_ideal`. 
+NOISE variablen ligger i en `config.py`-fil, se @bilag_config, for at gøre den fælles tilgængelig i både datagenering og gradient descent algoritmen. Støjen bliver genereret ud fra en normalfordeling sådan at værdier tæt på middelværdien forekommer oftere end outliers. Dette efterligner hvad man kan forvente i generelle datasæt hvor der er et underliggende mønster, hvor det kan forventes at ekstreme værdier forekommer sjældent. `NOISE` angiver standardafvigelsen som styrer spredningen omkring middelværdien $0$. Jo højere `NOISE` bliver, jo større bliver sandsynligheden for markante afvigelser. Støjen lægges til den ideelle z-værdi med samme vektoriseringstilgang som `z_ideal`. 
 
 == Eksport og visualisering
 
