@@ -5,11 +5,17 @@
 #let bilag(body, caption: none) = {
   figure(
     body,
-    caption: caption,
+    kind: "bilag",
     supplement: [Bilag],
+    caption: caption,
     numbering: "1",
   )
 }
+
+// Gør det muligt for lange kodebilag at skifte side, sætter titlen øverst og venstrestiller kodeblokke
+#show figure.where(kind: "bilag"): set block(breakable: true)
+#show figure.where(kind: "bilag"): set figure.caption(position: top)
+#show raw.where(block: true): set align(left)
 
 #set page(
   paper: "a4",
@@ -146,7 +152,10 @@ Optimering er et vigtigt redskab i vores samfund. Det anvendes til mange forskel
 - Der vil blive perspektiveret til, hvordan optimering af multivariable funktioner anvendes til at træne modeller inden for machine learning.
 
 = Metoder
+
+
 == Matematik 
+
 - Gør brug af (funktions)modeller
 - Differentation
 - Er der parameteranalyse?
@@ -182,10 +191,10 @@ Ord: #total.words
 
 #pagebreak()
 = Bilag
-
-Bilag 1
-Data generings script i python.
-``` 
+#bilag(
+  caption: [Datagenereringsscript i Python (`data_genering.py`)],
+)[
+```python
 import numpy as np
 import matplotlib.pyplot as plt 
 from pathlib import Path
@@ -239,8 +248,8 @@ plt.show()
 #plt.legend()
 #plt.grid()
 #plt.show()
-
 ```
+] <bilag_datagen>
 
 Bilag X af loss pr. kvadratsum og loss-landskab med $alpha$ = 0.001
 #grid(

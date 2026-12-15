@@ -1,5 +1,5 @@
 = Data
-For at teste gradient descent algoritmen, blev der lavet et program som kunne lave  data ud fra en given matematisk model, se bilag X. Ved selv at producere data var det muligt at kontrollere støjniveauet præcist og analysere effekten af stigende støj i datasættet. Ydermere gjorde det det muligt at se med sikkerhed hvor tæt på den originale model som gradient descent kommer. 
+For at teste gradient descent algoritmen, blev der lavet et program som kunne lave  data ud fra en given matematisk model, se @bilag_datagen. Ved selv at producere data var det muligt at kontrollere støjniveauet præcist og analysere effekten af stigende støj i datasættet. Ydermere gjorde det det muligt at se med sikkerhed hvor tæt på den originale model som gradient descent kommer. 
 Hovedformålet var altså at generere og gemme data som kunne bruges i gradient descent. Der blev brugt fire biblioteker; NumPy som bliver brugt til at generere tilfældig data og støj ud fra bestemte parametre og til at lave data til vektorer. Pandas til datastruktur således data bliver gemt i en CSV fil som gradient descent kan læse fra. Matplotlib bliver brugt til visualisering af data, se @stoj2. Sidst bliver pathlib brugt til at lave en uafhængig fil-sti. \
 Programmet genererer inputdata til $x "og" y$ ved brug af: \
 
