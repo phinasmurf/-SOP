@@ -297,7 +297,7 @@ Igen laves der nye datasæt fire gange mere og kører gradient descent for at se
   ),
   caption: [Estimerede værdier for $a$ og $b$, ved støj = 100],
 ) <tabel-stoj100>
-Her ser vi en generel tendens til at minimum er blevet forskydt, der er dog en outlier hvilket er den sidste kørsel. Her får vi nogle parametre der er langt fra det originale, det kan også ses at gradient descent ik finder minimum men kommer lidt længere:
+Her ses en generel tendens til at loss funktionen er blevet forskudt, ligesom det sås i den første kørsel. Kørsel nummer 4 skiller sig dog ud fra resten, ved at parameter $a$ er blevet dobbelt så stor. Det kan ses på loss landskabet at gradient descent rammer udover den givne afgrænsning på $[-10,10]$. Denne afgrænsning er der fordi det er inden for dette rum at det vides at parametergæt der ligger op ad den originale kommer til at være. Ud fra parameterværdien a i kørsel 4 kan det konkludres ud fra @ll_stoj100test4 at minimum er blevet skubbet for loss funktion til netop en parameterværdi ($a = 10.54$) som er udenfor afgrænsningen. Ud fra loss funktionen kan det dog konkluderes at algoritmen finder et stabilt minimum uden at divergere, se @lf_stoj100test4.:
 #grid(
   columns: (1fr, 1fr),
   gutter: 8pt,
@@ -315,17 +315,17 @@ Her ser vi en generel tendens til at minimum er blevet forskydt, der er dog en o
   ) <lf_stoj100test4>
   ],
 )
-Den er tæt på minimum, men loss funktionen viser at der er fundet minimum. Minimum som gradient kan finde har altså bare rykket sig, og jo mere støj i data desto mere rykker den sig. 
+Generelt er det som forventet, der har bare været et datasæt med liget nogle kraftige positive eller negative x-værdier, som mindste kvadraters metoden straffer endnu kraftigere hvilket har resulteret i et ryk i tabsfunktionens minimum.  
 
 === Optimering med støj niveau på 200
-Fordobler vi støjen til 200, kan vi forvente at data nu har for meget støj til at finde de originale parametre eller nå tæt på. Selv ved flere kørsler kan vi forvente at vi ikke kan gætte på hvad de originale parametre er. Scatterplot af data med støj = 200 kan ses på @scatter200 
+Fordobles støjen til 200, kan det forventes at datasættet nu har for meget støj til at gradient descent finde de oprindelige parametre. Det forventes altså ikke at gradient descent kan finde det underliggende mønster i det givne støjfyldte datasæt, hvilket illustreres i @scatter200. Her ses det ses at der er et tydeligt mønster i den oprindelige data, men at det støjfyldte data ligger spredt meget mere tilfældigt. Selv ved flere kørsler kan det forventes at gradient descent ikke kan finde de oprindelige parametre.
 #figure(
   image("/img/6.3/scatter_stoj200.png", width: 60%),
   caption: [Kvadratsum pr. iteration, støj=200],
 ) <scatter200>
 Den første kørsel gav en matematisk model på: 
 $ f(x,y) = 4.17x + -1.97y $
-Hvilket er langt tættere på end forventningen, det kan ses at gradient descent selv finder minimum:
+Hvilket er langt tættere på end forventningen. Parameteren $a$ er kun $-0.83$ fra den oprindelige værdi. Hvoraf paramteren $b$ ligger lidt mere forventeligt længere væk. Det kan forventes at denne kørsel tilfældigt har ramt tæt på $a$, men at det ikke fortsætter i de næste kørsler. Det kan ses at gradient descent finder et minimum som også ligger inden for den givne afgrænsning på @ll_stoj200 og @lf_stoj200:
 
 #grid(
   columns: (1fr, 1fr),
@@ -344,11 +344,7 @@ Hvilket er langt tættere på end forventningen, det kan ses at gradient descent
   ) <lf_stoj200>
   ],
 )
-Kører vi med nye data fire gange mere får vi disse matematiske modeller:
-$ f(x,y) = 8.78x + -1.44y $
-$ f(x,y) = 8.10x + 17.70y $
-$ f(x,y) = 8.45x + -3.84y $
-$ f(x,y) = 4.21x + 8.69y $
+For at være sikker på at der ikke tegner sig et lignende mønster som i første kørsel, men at den lavede forventning stadig holder og vil danne det sande mønster så kører gradient descent fire gange mere på fire forskellige datasæt, se @tabel-stoj200:
 
 #figure(
   table(
@@ -360,18 +356,19 @@ $ f(x,y) = 4.21x + 8.69y $
     table.header(
       [*Kørsel*], [*$a$-værdi*], [*$b$-værdi*],
     ),
-    [Kørsel 1], [], [],
-    [Kørsel 2], [], [],
-    [Kørsel 3], [], [],
-    [Kørsel 4], [], [],
+    [Kørsel 1], [8.78], [-1.44],
+    [Kørsel 2], [8.10], [17.70],
+    [Kørsel 3], [8.45], [-3.84],
+    [Kørsel 4], [4.21], [8.69],
   ),
-  caption: [Estimerede værdier for $a$ og $b$, ved støj = 10],
+  caption: [Estimerede værdier for $a$ og $b$, ved støj = 200],
 ) <tabel-stoj200>
-
-På kørsel 2 kan det ses at b værdien ryger langt over det som den originale funktion var. På loss landskabet er der en begrænsning på [-10,10] for området hvor loss tegnes. Dette er fordi det er inden for dette rum at vi ved at parametre der ligger op ad den originale kommer til at være. Men i kørsel 2 ligger b lang udover denne begrænsning, hvilket kan ses på loss-landskabet, hvor landskabet stopper, stien for parametrene fortsætter, se @ll_stoj200test2.
+Det kan ses at der tegnes et mønster i at begge parameterværdierne ligger $plus.minus 3$ fra de oprindelige. Det er som forventet at det afviger så meget fra de oprindelige.
+På kørsel 2 kan det ses at $b$ værdien, på $b = 17.70$, ryger langt over det som den originale parameterværdi er på. På loss landskabet er der stadig en begrænsning på [-10,10] for området hvor loss tegnes. Men i kørsel 2 ligger b lang udover denne begrænsning, hvilket kan ses på loss-landskabet, hvor landskabet stopper, stien for parametrene fortsætter, se @ll_stoj200test2. Det ligner dog stadig at gradient konvergere og rammer sit forskudte minimum. 
 #figure(
   image("/img/6.3/ll_stoj200test2.png", width: 60%),
   caption: [Kvadratsum pr. iteration, støj=200],
 ) <ll_stoj200test2>
 
+Det viser sig at tegne det mønster som var forventet, hvilket netop er derfor deres bliver kørt samme algoritme på nye datasæt fire gange yderligere.
 

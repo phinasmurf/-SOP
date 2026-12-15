@@ -88,3 +88,21 @@ Begynder vi at øge støjniveauet i datasættet kan vi forvente at gradient desc
 
 ---------- HUSK -----------
 Ydermere begynder man at kunne se at mønster med data'en ift. støjdata. 
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr),
+    align: (left, center, center),
+    inset: 8pt,
+    stroke: 0.5pt + luma(180),
+    fill: (_, y) => if y == 0 { rgb("#dbeafe") },
+    table.header(
+      [*Kørsel*], [*$a$-værdi*], [*$b$-værdi*],
+    ),
+    [Kørsel 1], [], [],
+    [Kørsel 2], [], [],
+    [Kørsel 3], [], [],
+    [Kørsel 4], [], [],
+  ),
+  caption: [Estimerede værdier for $a$ og $b$, ved støj = 10],
+) <tabel-stoj200>
