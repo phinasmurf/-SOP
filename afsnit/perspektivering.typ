@@ -2,11 +2,12 @@
 I opgaven har fokus primært været på optimering af en simpel lineær model med to parametre og variable ved at minimere kvadratsummen i anden med gradient descent. I moderne machine learning, også kaldet ML, bruges det samme matematiske grundprincip med at optimere en multivariabel tabsfunktion vha. partielle afledte. Men skaleringen af machine learnings-modeller ændrer markant tilgangen til at optimere tabsfunktionen. Når man træner en ML-model, såsom vi gjorde ved at optimere parametre, handler det grundlæggende om at gøre modellen god til at generalisere.Det er altså med flere variable ikke lige nemt at lave et 3 dimensionelt rum for at afbidle om optimeringsalgoritmen rammer minimum, derfor lægges der vægt på i større machine learning modeller at de skal lave en god model, som skal være god til at se det underliggende mønster i data. Et datasæt bliver derfor delt op i 2 dele ved optimering af en model. Selve optimeringen sker typisk på et træningsdatasæt hvorefter man tester modellen på testdata, altså data fra samme datasæt som algoritmen aldrig har set, for at se hvor god den er til at genkende og generalisere. I store modeller indenfor deep learning er der mange millioner input der skal gennem mange lag af optimering før det endelige output, i modsætning til den lille tabsfunktion med 2 variable vi har arbejdet med. 
 
 *Men hvad er god optimering?*
+hvilket er derfor modeller testes på uset data
 
 - * Hav fokus på at vende tilbage til multivariable funktioner, relevans*
 Ud fra redegørelsen vides det også at gradienter kan være lige så store som man har parametre, på det punkt er der ikke forskel på 2 til tusinde parametre-
 
-== Fra to til milliarder af parametre i machine learning
+== Fra to til millioner af parametre i machine learning
 Helt konkret tager en ML-model input, fx pixels i en billedgenkendelses model, og laver en forudsigelse ud fra vægtene igennem flere lag som giver te outsput, i billedgenkenelses eksemplet vil dette output fx være ligner billedet en hund eller kat, som eksempel, se @deepMLmodel  som eksempel.
 #figure(
   image("/img/deepMLmodel.webp", width: 60%),
@@ -14,7 +15,7 @@ Helt konkret tager en ML-model input, fx pixels i en billedgenkendelses model, o
 ) <deepMLmodel>
 
  https://medium.com/data-science/building-a-deep-learning-model-using-keras-1548ca149d37 
-Træningen af en ML-model går ud på at minimere en tabsfunktion $theta_1, theta_2 dots theta_n $. Ift. min model havde 2 parametre ($a "&" b$), så har moderne dybe ML-modeller millioner til milliarder af parametre. Der yderligere skal igennem de mange lag. Her bliver gradienten stadig udregnet vha. partielle afledte. Dog tager det for mange udregninger hvis man skulle udregne de partielle afledte for hvert lag, derfor bruges backpropagation. Dette er egentlig bare kædereglen fra normal differentiation. Backpropagation tager nuværende punkt og beregner en baglæns 
+Træningen af en ML-model går ud på at minimere en tabsfunktion $theta_1, theta_2 dots theta_n $. Ift. min model havde 2 parametre ($a "&" b$), så har moderne dybe ML-modeller tusinde til milliarder af parametre. Dyb er en måde at sige der er mange lag i en model. Der yderligere skal igennem de mange lag. Her bliver gradienten stadig udregnet vha. partielle afledte. Dog tager det for mange udregninger hvis man skulle udregne de partielle afledte for hvert lag, derfor bruges backpropagation. Dette er egentlig bare kædereglen fra normal differentiation. Backpropagation tager nuværende punkt og beregner en baglæns 
 
 == Optimeringsalgoritmer og skalerbarhed ved store \ datamængder
 Ved $2$ parametre er der $2^2 = 4$ andenordens partielle afledte. Ved $n$ parametre vokser det antal eksponentielt? $k^2$ (Hesse matricen). Ved f.eks. $1.000.000$ parametre får man alt for mange parametre der udregnes ved bare et lag. Derfor er det nødvendigt med en numerisk tilgang, hvor de første ordens partielle afledte bruges. \
