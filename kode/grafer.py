@@ -5,7 +5,7 @@ from mpl_toolkits.mplot3d.axes3d import Axes3D
 #plot af funktion af to variable i 3d rum
 # ---Definerer funktionen f(x,y)---
 def f(x,y):    
-    return x**2 + y**2
+    return x**2 - y**2
 
 # --- Definerer x og y værdierne ---
 x = np.linspace(-10, 10, 100)
