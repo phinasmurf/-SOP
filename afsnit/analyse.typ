@@ -2,7 +2,7 @@
 Gradient descent algoritmen bliver analyseret ud fra den kendte lineære matematiske model; 
 $ f(x,y) = 5x+2y $ 
 Det er ud fra denne model at al data genereres. Målet med algoritmen er at optimere parameterne $a$ og $b$. Der er i den forbindelse to kriterier som algoritmen bliver analyseret ud fra. Et optimeringskriterium og modelkriterium. Det er en vigtig adskillelse da optimeringen af det givne datasæt kan være god, men det underliggende mønster i data er ikke blevet genkendt, og modellen er dermed ikke god. Så algoritmen bliver for det første analyseret ud fra om den konvergerer stabilt mod tabsfunktionens minimum og når det. Det andet punkt den bliver analyseret ud fra er om de estimerede parametre ligger inden for $plus.minus$ 0.5 af den oprindelige model. Dette giver et indblik i om algoritmen har fundet det underliggende mønster, som dataen er generet ud fra. \
-Før algoritmen analyseres ud fra effekten af stigende støj i datasættet, så bliver den analyseret ud fra effekten af forskellige værdier af learningrate. Ydermere bliver der kort beskrevet effekten af startværdier og iterationer for algoritmens evne til at finde den oprindelige model. Ved hver del af analysen bliver der vist loss-værdiens graf samt et 3 dimensionel landskab af loss-funktionen, for visuelt at se hvordan gradient descent bevæger sig.
+Før algoritmen analyseres ud fra effekten af stigende støj i datasættet, så bliver den analyseret ud fra effekten af forskellige værdier af learningrate. Ydermere bliver der kort beskrevet effekten af startværdier og iterationer for algoritmens evne til at finde den oprindelige model. Ved hver del af analysen bliver der vist loss-værdiens graf samt et 3 dimensionel landskab af loss-funktionen, for visuelt at se hvordan gradient descent bevæger sig. Til sidst, bruges der i alle kørsler af gradient descent $100$ datapunkter, da det en mængde stor nok til at det bliver muligt at se det underliggende mønster, uden at være for stort.
 
 
 == Implementering af Gradient Descent
@@ -149,8 +149,13 @@ $ f(x,y) = -2.53x + -2.42y $
 Som igen er langt over den nøjagtighedsgrænse der er sat. Det vil altså sige hverken modellen eller optimeringen er gået godt. Kun ved den rette learningrate blev optimeringen og modellen god. 
 
 == Optimering uden støj
-Vi bruger $alpha$ = 0.01, da det var den mest effektive og brugbare learningrate. Det vides derfor med sikkerhed at gradient descent har mulighed for at ramme minimum, hvilket også er derfor at gradient descent får 30 iterationer. Hvis al støjen fjernes i datasættet kan vi forvente at gradient descent kan se det underliggende mønster i dataen. Gradient descent lykkedes med at se det underliggende mønster i et datasæt med `NOISE = 2`. Derfor må vi antage at uden støj er det s vi fjerner al støj i data, så bliver spørgsmålet egentlig bare om gradient decent kan se mønstret i dataen den får. Vi kan forvente at gradient descent rammer den præcise matematiske model vi har givet data:
-Lader vi gradient descent gå mod minimum ser vi:
+Vi bruger $alpha$ = 0.01, da det var den mest effektive learningrate. Det vides derfor med sikkerhed også at gradient descent har mulighed for at ramme minimum, hvilket også er derfor at gradient descent får 30 iterationer. Gradient descent kunne se det underliggende mønster i et datasætte med en `NOISE = 2`. Deraf kan det forventes at ved ingen støj, så finder gradient descent minimum og forventeligt endnu tættere på den oprindelige model end da datasættet havde støj. Scatterplottet for datasæt uden støj er udelukkende prikker der ligger oven i hinanden, se @scatter0 . 
+#figure(
+    image("/img/6.2/scatter_stoj0.png", width: 60%),
+    caption: [Scatterplot ved støj = 0],
+  ) <scatter0>
+
+Lader vi gradient descent køre, ser vi:
 #grid(
   columns: (1fr, 1fr),
   gutter: 8pt,
@@ -169,63 +174,129 @@ Lader vi gradient descent gå mod minimum ser vi:
   ],
 )
 
-Her kan vi altså se at gradient descent rammer minimum rigtig hurtigt og effektivt, og ender med parametre som er 0.1 tæt på den matematiske model:
+Her kan vi altså se at gradient descent rammer minimum og ender med parametre som er $0.1$ tæt på den oprindelige model:
 $ f(x,y) = 4.91x + 1.99y $
-Gradient descent finder altså minimum effektiv og nøjagtigt, præcis som forventet. Den finder altså de originale parametre. 
+Gradient descent finder altså minimum og kommer endnu tættere på den oprindelige funktion end ved `NOISE = 2` præcis som forventet. Køres algoritmen yderligere 4 gange med nye datasæt pr. kørsel, sikres det at det ikke udelukkende var én heldig kørsel, men at der tegner sig et mønster:
 
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr),
+    align: (left, center, center),
+    inset: 8pt,
+    stroke: 0.5pt + luma(180),
+    fill: (_, y) => if y == 0 { rgb("#dbeafe") },
+    table.header(
+      [*Kørsel*], [*$a$-værdi*], [*$b$-værdi*],
+    ),
+    [Kørsel 2], [4.93], [1.92],
+    [Kørsel 3], [4.96], [1.97],
+    [Kørsel 4], [4.96], [1.94],
+    [Kørsel 5], [4.91], [1.94],
+  ),
+  caption: [Estimerede værdier for $a$ og $b$, ved støj = 0],
+) <tabel-stoj0>
+
+Der tegner sig altså et mønster af at gradient descent kan se det underliggende mønster og finder frem til den oprindelige model med en forskel på $-0.1$ for alle kørslers værdier.
 
 == Optimering med stigende støj
-Begynder vi at øge støjniveauet i dataen kan vi forvente at gradient descent stadig kan finde minimum af loss landskabet, men da data er så forskudt fra de originale, kan vi forvente at de parametre som gradient descent finder frem til ikke matcher de originale parametre. Hele loss-landskabet kommer til at rykke sig, da minimum rykker sig ift. støjdata. 
-=== Optimering med støj niveau på 10
-Vi kan forvente at et støjniveau på 10 ikke sætter gradient descent meget af kurs, da vi procentvis ikke ændrer meget på støjdata ift. de originale. På @scatter10 kan vi se at støjdata er længere væk fra de originale data end på @stoj2. 
+Når støjniveauet stiger, kan det forventes at jo mere støj der kommer, desto dårligere end model finder gradient descent. Det kan forventes at selve optimeringen stadig går godt, altså at gradient descent fortsætter med at kunne finde minimum for tabsfunktionen. Jo mere støj og jo flere outliers der kommer i datasættet, desto mere forskudt bliver det fra det oprindelige datasæt. Derfor rykkes det underliggende mønster og bliver sværere for gradient descent at finde frem til.
+
+=== Optimering med støjniveau på 10
+Det kan forvente at et støjniveau på 10 ikke sætter gradient descent meget af kurs. Det er for det første grundet at de ideelle $z$-værdier spænder mellem $[-35,35]$, hvilket betyder at det lineære mønster stadig er tydeligt ift. støjen. Ydermere fordi støjen er normalfordelt omkring $0$, så vil positive og negative afvigelser i høj grad udligne sig selv henover $100$ datapunkter. På @scatter10 kan vi se at støjdata er længere væk fra de originale data end på @stoj2. 
+
 #figure(
   image("/img/6.3/scatter_stoj10.png", width: 60%),
-  caption: [Kvadratsum pr. iteration, støj=10],
+  caption: [Scatterplot ved støj=10],
 ) <scatter10>
 
-Det bliver også tydeligt at der er flere outliers ift. den originale data. Ydermere begynder man at kunne se at mønster med data'en ift. støjdata. Lader vi gradient descent konvergere ender vi med vægtgættene:
+Det bliver også tydeligt på scatterplottet at der er flere outliers ift. den oprindelige data. Køres gradient descent ender vi med parametergættene:
 $ f(x,y) = 4.92x + 1.99y $
-Hvilket er inden for nøjagtighedsgrænsen og vi kan se på kvadratsum pr. iteration grafen og loss-landskabet at gradient descent finder minimum:
+Hvilket er inden for nøjagtighedsgrænsen, præcis som forventet. Yderligere ses det på kvadratsum pr. iteration grafen og loss-landskabet at gradient descent finder minimum:
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 8pt,
+  [
+  #figure(
+      image("/img/6.3/ll_stoj10.png", width: 101%),
+      caption: [loss-landskab ved støj=10],
+    ) <ll_stoj10>
+  ],
+  [
+  #figure(
+    image("/img/6.3/lf_stoj10.png", width: 114%),
+    caption: [Kvadratsum pr. iteration, støj=10],
+  ) <lf_stoj10>
+  ]
+)
+
+Køres der 4 gange mere ud fra nye data og samme støjniveau fås: 
 #figure(
-  image("/img/6.3/lf_stoj10.png", width: 60%),
-  caption: [Kvadratsum pr. iteration, støj=10],
-) <lf_stoj10>
+  table(
+    columns: (auto, 1fr, 1fr),
+    align: (left, center, center),
+    inset: 8pt,
+    stroke: 0.5pt + luma(180),
+    fill: (_, y) => if y == 0 { rgb("#dbeafe") },
+    table.header(
+      [*Kørsel*], [*$a$-værdi*], [*$b$-værdi*],
+    ),
+    [Kørsel 1], [4.59], [2.11],
+    [Kørsel 2], [5.07], [2.62],
+    [Kørsel 3], [5.42], [1.90],
+    [Kørsel 4], [5.33], [2.23],
+  ),
+  caption: [Estimerede værdier for $a$ og $b$, ved støj = 10],
+) <tabel-stoj10>
+Hvilket tegner på at `NOISE = 10` ikke gør at loss-funktionen afviger specielt meget fra den oprindelige data.
 
-#figure(
-  image("/img/6.3/ll_stoj10.png", width: 60%),
-  caption: [Kvadratsum pr. iteration, støj=10],
-) <ll_stoj10>
+=== Optimering med støjniveau på 100
+Hvis støjniveauet skrues op på `NOISE = 100`, kan det forventes at rykkes. *Det er fordi signal-til-støj rationen begynder at blive markant forskellige. Afstanden til ydrepunkter bliver endnu længere og outliers vil blive straffet endnu hårdere.* Netop fordi det, så rykkes hele det underliggende mønster sig længere væk fra den oprindelige funktion, og dermed rykkes selve loss-funktionen også. I @scatter100 nedenunder kan det tydeligt ses at data fra den matematiske model følger et *lineært?* mønster, men at den støjfyldte data ligger meget mere spredt og afviger fra det mønster. 
 
-Det er altså præcis som forventet. Kører vi nye data ud fra samme støj niveau 4 gange mere får vi matematiske modeller på: 
-$ f(x,y) = 4.59x + 2.11y $
-$ f(x,y) = 5.07x + 2.62y $
-$ f(x,y) = 5.42x + 1.90y $
-$ f(x,y) = 5.33x + 2.23y $
-Hvilket tegner på at støj = 10 ikke gør at loss-funktionen afviger specielt meget fra det originale data.
-
-=== Optimering med støj niveau på 100
-Dog hvis vi skruer op på fx 100 gange mere støj kan vi forvente at støjdata kommer til at rykke minimum for loss, fordi vi ændrer selve tabsfunktionen, og ved 100 gange kan vi forvente procentvis rykkelse:
 #figure(
   image("/img/6.3/scatter_stoj100.png", width: 60%),
-  caption: [Kvadratsum pr. iteration, støj=100],
+  caption: [Scatterplot ved  støj = 100],
 ) <scatter100>
-Her bliver det altså rigtig tydeligt at vores data fra den matematiske model følger et bestemt lineært mønster, men at den støjfyldte data ligger meget mere spredt uden rigtig mønster. Lader vi gradient descent køre får vi denne matematiske model:
-$ f(x,y) = 6.80x + 1.56y $
-a værdien har altså rykket sig væsentlig fra de originale, hvilket kan skyldes de mange outliers. Dog kan man se på kvadratsum pr. iterations grafen at loss rammer minimum, hvilket også er tydeligt på loss-landskabets grafen:
-#figure(
-  image("/img/6.3/lf_stoj100.png", width: 60%),
-  caption: [Kvadratsum pr. iteration, støj=100],
-) <lf_stoj100>
 
-#figure(
-  image("/img/6.3/ll_stoj100.png", width: 60%),
+Lader vi gradient descent køre får vi denne matematiske model:
+$ f(x,y) = 6.80x + 1.56y $
+Parameterne $a$ og $b$ har rykket sig fra de oprindelige parameterværdier på $a = 5, b=2$. Det er præcis som forventet. Nøjagtigheden er oversteget grænsen, hvilket betyder modellen altså ikke beskriver det underliggende mønster specielt godt. Det er dog stadig til at gætte på hvad de originale parameter kunne være. På den anden side kan man se på kvadratsum pr. iterationer grafen at loss rammer minimum, hvilket også er tydeligt i loss-landskabet, se @lf_stoj100 og @ll_stoj100:
+
+#grid(
+  columns: (1fr, 1fr),
+  gutter: 8pt,
+  [
+  #figure(
+    image("/img/6.3/ll_stoj100.png", width: 96%),
+    caption: [Kvadratsum pr. iteration, støj=100],
+  ) <ll_stoj100>
+  ],
+  [
+  #figure(
+  image("/img/6.3/lf_stoj100.png", width: 118%),
   caption: [Kvadratsum pr. iteration, støj=100],
-) <ll_stoj100>
-Igen laver vi ny data fire gange mere og prøver gradient descent for at se at der faktisk er et mønster, og vi ikke har haft en heldig gang som afviger lidt mere end forventet:
-$ f(x,y) = 5.64x + 1.32y $
-$ f(x,y) = 4.63x + -0.36y $
-$ f(x,y) = 1.02x + -0.67y $
-$ f(x,y) = 10.54x + 4.35y $
+  ) <lf_stoj100>
+  ]
+)
+
+Igen laves der nye datasæt fire gange mere og kører gradient descent for at se at der faktisk er et mønster, se @tabel-stoj100 for værdierne af parameterne $a$ og $b$ gennem fire kørsler:
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr),
+    align: (left, center, center),
+    inset: 8pt,
+    stroke: 0.5pt + luma(180),
+    fill: (_, y) => if y == 0 { rgb("#dbeafe") },
+    table.header(
+      [*Kørsel*], [*$a$-værdi*], [*$b$-værdi*],
+    ),
+    [Kørsel 1], [5.64], [1.32],
+    [Kørsel 2], [4.63], [-0.36],
+    [Kørsel 3], [1.02], [-0.67],
+    [Kørsel 4], [10.54], [4.35],
+  ),
+  caption: [Estimerede værdier for $a$ og $b$, ved støj = 100],
+) <tabel-stoj100>
 Her ser vi en generel tendens til at minimum er blevet forskydt, der er dog en outlier hvilket er den sidste kørsel. Her får vi nogle parametre der er langt fra det originale, det kan også ses at gradient descent ik finder minimum men kommer lidt længere:
 #grid(
   columns: (1fr, 1fr),
@@ -245,6 +316,7 @@ Her ser vi en generel tendens til at minimum er blevet forskydt, der er dog en o
   ],
 )
 Den er tæt på minimum, men loss funktionen viser at der er fundet minimum. Minimum som gradient kan finde har altså bare rykket sig, og jo mere støj i data desto mere rykker den sig. 
+
 === Optimering med støj niveau på 200
 Fordobler vi støjen til 200, kan vi forvente at data nu har for meget støj til at finde de originale parametre eller nå tæt på. Selv ved flere kørsler kan vi forvente at vi ikke kan gætte på hvad de originale parametre er. Scatterplot af data med støj = 200 kan ses på @scatter200 
 #figure(
@@ -277,6 +349,24 @@ $ f(x,y) = 8.78x + -1.44y $
 $ f(x,y) = 8.10x + 17.70y $
 $ f(x,y) = 8.45x + -3.84y $
 $ f(x,y) = 4.21x + 8.69y $
+
+#figure(
+  table(
+    columns: (auto, 1fr, 1fr),
+    align: (left, center, center),
+    inset: 8pt,
+    stroke: 0.5pt + luma(180),
+    fill: (_, y) => if y == 0 { rgb("#dbeafe") },
+    table.header(
+      [*Kørsel*], [*$a$-værdi*], [*$b$-værdi*],
+    ),
+    [Kørsel 1], [], [],
+    [Kørsel 2], [], [],
+    [Kørsel 3], [], [],
+    [Kørsel 4], [], [],
+  ),
+  caption: [Estimerede værdier for $a$ og $b$, ved støj = 10],
+) <tabel-stoj200>
 
 På kørsel 2 kan det ses at b værdien ryger langt over det som den originale funktion var. På loss landskabet er der en begrænsning på [-10,10] for området hvor loss tegnes. Dette er fordi det er inden for dette rum at vi ved at parametre der ligger op ad den originale kommer til at være. Men i kørsel 2 ligger b lang udover denne begrænsning, hvilket kan ses på loss-landskabet, hvor landskabet stopper, stien for parametrene fortsætter, se @ll_stoj200test2.
 #figure(

@@ -51,6 +51,7 @@ Og der udregnes netop $(2/m) dot sum(y_i dot e_i)$, som netop udregner begge par
 Vi kan for det første se at der kun er et minima, så gradienten kommer altid til at stile efter det globale minima. For det andet, kan vi se at gradient descent rammer bunden, med pæne skridt, den "glider" altså ned ad bakken og overshooter ikke i processen. $alpha$ er dog ikke for høj, så der kommer ikke divergens hvoraf gradient descent slet ikke kan finde minimum. \
 Det kan også ses på @ll_alpha0.12 at der er sket divergence, hvor algoritmen simpelthen bare går mellem to punkter uden mulighed for at ramme minimum.
 
+
 6.2 --------------
 - hvor vigtig er koden, ift. hjælp med ai og helt selvlavet?
 - Giver dette mening at gøre i analyse rækkefølge?
@@ -72,9 +73,18 @@ er at minimere tabsfunktionen, kvadratsummen af afvigelserne, da den repræsente
 Gradient descent bliver først analyseret ud fra startværdier, iterationer og learningrate for at etablere de bedst mulige forhold til at undersøge dens evne til at navigere i et loss-landskab. Heraf ved vi med større sikkerhed også at det ikke er andre parametre der spiller ind i en dårligere performet gradient descent.
 For at opsummere bliver gradient descent algoritmen altså vurderet ud fra om den kovergerer/divergerer, om nøjagtighed ligger inden for *+/- x* ud fra den originale model og om den finder det globale minimum. \
 
+har gradient descent stadig mulighed for at finde minimum, og da der ingen støj er, forventes 
+
+Hvis al støjen fjernes i datasættet kan vi forvente at gradient descent kan se det underliggende mønster i dataen. Gradient descent lykkedes med at se det underliggende mønster i et datasæt med `NOISE = 2`. Derfor må vi antage at uden støj er det s vi fjerner al støj i data, så bliver spørgsmålet egentlig bare om gradient decent kan se mønstret i dataen den får. Vi kan forvente at gradient descent rammer den præcise matematiske model vi har givet data:
+
 6.3 ----------
 - Analyser hvordan algoritmen optimerer parametrene i en multivariabel model, og undersøg hvordan dens evne til at finde en optimal model påvirkes af stigende støj i datasættet.
 - Sammenlign med hvordan den opførte sig uden støj.
 - hav grafisk repræsentation af hvordan støj påvirker optimeringen.
 - gør det samme som under "optimeringen" men med forskellige støjniveauer, og undersøg hvordan algoritmen opfører sig.
 - kør flere gange med samme støjniveau, og undersøg om algoritmen finder det samme minimum hver gang. Så sætter jeg ikke alle penge på et støjdatasæt, men bliver mere videnskablig
+
+Begynder vi at øge støjniveauet i datasættet kan vi forvente at gradient descent stadig kan finde minimum af loss landskabet, men da data er så forskudt fra de originale, kan vi forvente at de parametre som gradient descent finder frem til ikke matcher de originale parametre. Hele loss-landskabet kommer til at rykke sig, da minimum rykker sig ift. støjdata. 
+
+---------- HUSK -----------
+Ydermere begynder man at kunne se at mønster med data'en ift. støjdata. 

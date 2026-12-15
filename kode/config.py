@@ -1,1 +1,1 @@
-NOISE = 2
+NOISE = 0

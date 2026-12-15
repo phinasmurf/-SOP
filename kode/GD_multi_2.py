@@ -6,7 +6,7 @@ from config import NOISE
 
 #----Parametrene som jeg kan ændre på----
 Iterations = 30
-alpha = 0.001
+alpha = 0.01
 
 def theta_init(X, low=-10, high=-5):
     #Theta er parametrene; theta[0]=a & theta[1]=b
