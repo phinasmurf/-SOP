@@ -42,7 +42,7 @@ Linje 1 starter med at beregne residualet mellem forudsigelserne af output og de
 $ e_i = (a x_i + b y_i - z_i) $
 Herefter beregnes gradienten, som vektoren med de to partielle afledte af $a$ og $b$. Det er tabsfunktionen af kvadratsummens afvigelse der differentieres, hvor de partielle afledte mht. $a$ og $b$ skal findes. Tabsfunktionen er:
 $ L(a,b) = 1/m sum_(i=1)^m (a dot x_i + b dot y_i - z_i)^2 $
-Ved brug af kædereglen, ($(u^2)'=2u dot u'$), for sammensatte funktioner fås af tabsfunktionen partielt afledt mht. $a$:
+$1/m$ dukker op i denne tabsfunktion for mindste kvadraters afvigelse fordi divisionen med $m$ giver den gennemsnitlige kvadratsum som har præcis samme minimum som kvadratsummen. Men i algoritmen sikrer den at gradienten og skridtstørrelsen ikke vokser med antallet af datapunkter $m$ Ved brug af kædereglen, ($(u^2)'=2u dot u'$), for sammensatte funktioner fås af tabsfunktionen partielt afledt mht. $a$:
 $ partial / (partial a) (a dot x_i + b dot y_i - z_i)^2 = 2(a x_i + b y_i - z_i) dot x_i $
 $ =2 e_i dot x_i $
 Tilsvarende fås ved den partielle afledte mht. b:

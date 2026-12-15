@@ -66,7 +66,7 @@ $ nabla f(x, y) =  (partial/(partial x), partial/(partial y)) f(x,y) = (partial/
 Heraf får vi så at det første koordinat er funktionen partiel afledt med hensyn til x, og det andet koordinat er funktionen partiel afledt med hensyn til y. Nabla-operatoren findes i flere dimensioner end to. Ligeså mange variable man har til en funktion, så mange koordinater har gradienten @khan_gradient. Skrevet matematisk betyder det for en funktion: 
 $ f(x_1, x_2, ... , x_n) $ 
 At gradienten er:
-$ gradient f_n = ((partial f)/(partial x_1), (partial f)/(partial x_2), ... , (partial f)/(partial x_n) ) $
+$ gradient f_(x_1, x_2 dots x_n) = ((partial f)/(partial x_1), (partial f)/(partial x_2), ... , (partial f)/(partial x_n) ) $
 Forskellen på nabla-operatoren og gradienten er at gradienten er resultatet af at bruge nabla-operatoren på en funktion af flere variable @webmat_gradient. \
 Gradienten er en vektorer der viser hvilken vej funktionen vokser mest. Dette kan illustreres med et vektor felt, se @gradient_vektorfelt, hvor hver vektor svarer til gradienten forskellige punkter. Vektorerne er farvekoordineret således; jo mere rød, desto længere en vektor; jo mere blå, desto mindre vektor. Jo længere fra origo man kommer, desto stejlere bliver grafen hvilket afspejles i vektorerne.
 
@@ -83,7 +83,7 @@ Vi får altså en vektor der peger væk fra origo. Det er også relativt let at 
 Længden af gradienten er defineret som normen af vektoren, og gradienten er nulvektoren i stationære punkter @baeldung_gradient. Dette skrives matematisk som:
 
 #math.equation(block: true, numbering: "(1)")[
-  $ nabla f(x,y) = 0  $
+  $ nabla f(x,y) = (0,0)  $
 ] <nulvektor_gradient>
 
 
@@ -105,7 +105,7 @@ For at finde ud af analytisk om der er lokalt maksimum, minimum eller et saddelp
 
 Man udregner for sin funktion af andens ordens partielle afledte denne formel:
 $ H = f_"xx" (x_0, y_0)f_"yy" (x_0, y_0) - (f_"xy" (x_0, y_0))^2 $
-Her samles $f_"xy" (x,y) $ og $ f_"yx" (x,y)$ til $(f_"xy" (x_0, y_0))^2$ som fortalt i differentiation af funktioner af flere variable. Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere @khan_partial_test. Hvilket jo ligner metoden til at finde ud af hvordan en hældning hælder ved en variabel. \
+Her samles $f_"xy" (x,y) $ og $ f_"yx" (x,y)$ til $(f_"xy" (x_0, y_0))^2$ som fortalt i differentiation af funktioner af flere variable. $(x_0,y_0)$ er det stationære punkt. Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere @khan_partial_test. Hvilket jo ligner metoden til at finde ud af hvordan en hældning hælder ved en variabel. \
 
 === Globale ekstrema
 Målet med optimering er at finde et globalt ekstrema, men dette kan være svært at finde da der opstår lokale ekstrema. På en funktions hele mængde er det ikke garanteret at finde et globalt ekstrema, da funktionen kan uendelig mange bakker og dale. Metoden til at finde et globalt ekstrema er at finde alle lokale ekstrema og sammenligne dem, men det kan være svært og nogle gange umulig med komplicerede funktioner at gøre. Derfor bruges der i stedet optimeringsalgoritmer til at finde et globalt ekstrema, som er en numerisk tilgang til at finde et minimum eller maksimum.
@@ -116,14 +116,14 @@ I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der gi
 == Lineær regression
 Regression er den måde man modellerer og undersøger sammenhænge mellem input og output på baggrund af data, for at forudsige nye værdier. Når vi specifikt arbejder med lineær regression, betyder det at vi bruger en lineær model som tolkning/forventning af det mønster vi kommer til at se i dataene. En linear model ser således ud:
 $ y = a x+b $
-I regressionen er det så a og b som parametre som vi skruer på for at få x og y til at have den bedste sammenhæng. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? Vi kan vurdere om modellens parametre er gode vha. mindste kvadraters metode, som snakkes mere om i næste afsnit. For at vurdere funktionen er god, ser man på afvigelsen mellem vores forventede output og det faktiske output. Dette kaldes residualer og betegnes: $ r_i = y_i - hat(y)_i $ Her er $r_i$ afvigelsen mellem forventet output og faktiske output, $y_i$ er den observerede y-værdi ud fra datasættet og $hat(y)_i$ er den estimerede y-værdi ud fra modellen. Målet er altså at finde den model, herefter "indstille" parametrene ud fra dataen for at få det mindste residual.
+I regressionen er det så a og b som parametre som vi skruer på for at få x og y til at have den bedste sammenhæng. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? Vi kan vurdere om modellens parametre er gode vha. mindste kvadraters metode, som snakkes mere om i næste afsnit. For at vurdere funktionen er god, ser man på afvigelsen mellem vores forventede output og det faktiske output. Dette kaldes residualer og betegnes: $ r_i = y_i - hat(y)_i $ Her er $r_i$ afvigelsen mellem forventet output og faktiske output, $y_i$ er den observerede y-værdi ud fra datasættet og $hat(y)_i$ er den estimerede y-værdi ud fra modellen. Målet er altså at finde den model der beskriver et datasæt bedst. 
 
 == Mindste kvadrats metode
 residualet mellem hver x & y, i anden (kvadrat) og summen af dem alle giver en funktion, den diff. og diff = 0
 Formålet med mindste kvadraters metode er at mindske residualet for hvert datapunkt. Vi ønsker altså at gøre afstanden mellem vores datapunkter og regressionslinje mindst mulig på flest mulige datapunkter @fb2013. Der findes mange måder at mindske afstanden og finde paramatrene. Vi bruger mindste kvadraters metode da det er en simpel og effektiv måde. Den tager højde for at datapunkter kan have forskellige fortegn og dermed udligne hinanden, dette gøres ved at tage kvadratet. Herefter gør kvadratet også at større fejl spiller en større rolle en små fejl.
-Ved mindste kvadraters metode opstilles en anden funktion end den vi arbejder med, da det nu er parametrene som er i fokus. Hvis vi f.eks. ønsker at finde værdien for en funktion af en paramter, $f(x)=a$, så er fremgangsmåden følgende. Vi starter med at finde summen af alle kvadrerede afvigelser mellem de målte data og funktionen, f.eks g(x)=a, her er det så kun a vi kan ændre på for at gøre funktionen mindre:
+Ved mindste kvadraters metode opstilles en anden funktion end den vi arbejder med, da det nu er parametrene som er i fokus. Hvis vi f.eks. ønsker at finde værdien for en funktion af en paramter, $g(x)=a$, så er fremgangsmåden følgende; vi starter med at finde summen af alle kvadrerede afvigelser mellem de målte data og funktionen, her er det så kun a vi kan ændre på for at gøre funktionen mindre:
 $ q(a) = (g(1)-"data"_1)^2 + (g(2)-"data"_2)^2 + (g(3)-"data"_3)^2 $
-Heraf kan $g(1), g(2) "&" g(3)$ skrives som a, hvilket er defineret ovenover ved $g(x)=a$. Så vil vi gerne differentiere funktionen, fordi vi ønsker at minimere funktionen da det er det som giver den bedst mulige funktion @fb2013. Vi differentiere funktionen og sætter den lig nul, ligesom da vi skulle finde minima af en funktion af flere variable. Nu gør vi det så kun med en variabel og med en førsteordens differentiation, men tanken bag er lidt det samme. Ved at løse: $ q'(a) = 0 $
+Heraf kan $g(1), g(2) "&" g(3)$ skrives som a, hvilket er defineret ovenover ved $g(x)=a$. $1,2,3$ er tre eksempel datapunkter med tilhørende målte værdier; $"data"_1, "data"_2, "data"_3$. Så vil vi gerne differentiere funktionen, fordi vi ønsker at minimere funktionen da det er det som giver den bedst mulige funktion @fb2013. Vi differentiere funktionen og sætter den lig nul, ligesom da vi skulle finde minima af en funktion af flere variable. Nu gør vi det så kun med en variabel og med en førsteordens differentiation, men tanken bag er lidt det samme. Ved at løse: $ q'(a) = 0 $
 Finder man der hvor funktionen er mindst og heraf hvad a som parameter bør være for at få mindst mulige kvadrater @fb2013.
 
 == Mindste kvadrats metode med flere variable
@@ -142,16 +142,17 @@ Hvorefter vi finder:
 $ (partial q)/(partial a_1) = 0 \ (partial q)/(partial a_2)=0 $
 Dette kan også skrives som en mere generel formel:
 #math.equation(block: true, numbering: "(1)")[
-  $ q(a_1, a_2) = sum_(i=1)^n (y_i - g(x_i))^2 $
+  $ q(a_1, a_2) = sum_(i=1)^n (g(x_i)-y_i)^2 $
 ] <MK_LF>
 
-Dette bliver generelle formel for mindste kvadraters metode med to parametre som skal optimeres. Her er $q(a_1, a_2)$ funktionen, n er antal datapunkter, $i = 1$ betyder at summationen starter ved datapunkt 1, altså $y_1 "og" x_1$ og til sidst er $(y_i - g(x_i))^2$ kvadrerede afvigelse for det i'te punkt @sum_kvadrat_afvigelser.
+Dette bliver generelle formel for mindste kvadraters metode med to parametre som skal optimeres. $q$ bliver til en funktion af parametrene $a_1, a_2$ fordi datapunkterne $x_1, y_1$ er faste konstanter. Her er $q(a_1, a_2)$ funktionen, n er antal datapunkter, $i = 1$ betyder at summationen starter ved datapunkt 1, altså $y_1 "og" x_1$ og til sidst er $(y_i - g(x_i))^2$ kvadrerede afvigelse for det i'te punkt @sum_kvadrat_afvigelser. 
 
 == Matematikken bag Gradient Descent
 Gradient Descent er den mest basale og mest anvendte optimeringsalgortime. Den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig en værdi. En af de forskelle fra at finde lokale ekstrema analytisk og numerisk gennem gradient descent, er at gradient descent ikke bruger andenordens partielle afledte. Den bruger bare gradienten med førsteordens partielle afledte, hvilket gør den meget hurtigere og kræver mindre "regnekraft". Det er en simpel, effektiv og anerkendt metode til at fit lineære modeller. Gradient descent formlen ser således ud:
 $ x_(n+1) = x_n - alpha gradient f(x_n) $
-Hvor $x_n$ er den nuværende værdi, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learning rate, der tages hen mod minimum og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. \ 
-Gradient descent starter med en tilfældig værdi for $x_0$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at vi har fundet et minimum. 
+Hvor $x_n$ er den nuværende værdi, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learningrate, der tages hen mod minimum og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. Der står minus i formlen da gradienten peger i den retning hvor funktionen vokser mest, ved at trække den fra bevæger algoritmen sig modsat, altså i den retning hvor funktionen aftager mest hvilket er vejen til minimum.  \ 
+
+Gradient descent starter med en tilfældig værdi for $x$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at vi har fundet et minimum. 
 
 === Loss funktion
 Loss funktionen bruges i maskinlæring til at vurdere hvor godt en model passer til data. Jo mindre loss funktionen er, desto tættere på minimum er den. Gradient descents mål er at minimere loss funktionen, man vil altså gerne komme så tæt på at alle kvadrater for hvert datapunkt er lig 0. Alt efter hvilken model man vil tilpasse sin data til, bruges forskellige loss funktioner. Men da der i denne opgave arbejdes med lineær modeller, bruges mindste kvadraters loss funktion, se @MK_LF. 
