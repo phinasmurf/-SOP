@@ -15,18 +15,18 @@ Man har kun et input og et output, hvilket kan visualiseres i et koordinatsystem
 ) <graf-xyz>
 Det er let at se på grafen her hvor minimummet for funktionen ligger, men det er ikke lige så let, når funktionen har flere variable eller når vi skal undersøge hvordan den ændrer sig i forskellige retninger. Derfor bruges differentiation af flere variable til at bestemme hældninger og steder hvor der potentielt er et minimum eller maksimum.
 
-
-
-
 == Differentiation af funktioner af flere variable
-Når vi differentiere en funktion af en variable, vil vi finde hældningen i et bestemt punkt. For en funktion af en variabel kræver det at differentialkvotienten har en entydig og endelig grænseværdi når vi lader skridtene gå mod nul: $ f'(x_0) = display(lim_(h->0)) (f(x_0 + h)-f(x_0))/h $ Hvilket også kan beskrives som en glat graf, uden knæk, når funktionen plottes, se @graf-xy. 
+Når vi differentiere en funktion af en variable, vil vi finde hældningen i et bestemt punkt. For en funktion af en variabel kræver det at differentialkvotienten har en entydig og endelig grænseværdi når vi lader skridtene gå mod nul: 
+$ f'(x_0) = display(lim_(h->0)) (f(x_0 + h)-f(x_0))/h $ 
+Her er $x_0$ det valgte punkt at differentiere og $h$ er skridtlængden langs x-aksen. Dette kan også beskrives som en glat graf, uden knæk, når funktionen plottes, se @graf-xy. 
 
-Når vi har en funktion af flere variable, vil vi stadig undersøge hældningen. Men i stedet for hældningen i et bestemt punkt, vil vi undersøge den i én bestemt retning ad gangen. Det gør vi ved brug af partielle afledte, hvor vi lader en variabel ændrer sig og holder de andre konstante. Det kan visualiseres gennem en snitkurve, som er skæringskurven mellem grafen for funktionen og et plan, hvor $x$ eller $y$ holdes konstant, se @snitkurve. En snitfunktion til snitkurven for konstant $y_0$ er den funktion hvor og vi lader x-variere. Altså $g(x)=f(x,y_0)$ @aimat_snit. Tilsvarende ved konstant $x_0$ og vi lader y variere får man snitfunktionen $h(y)=f(x_0,y)$. Hvis vi derefter vil finde hældningen langs snitkurven differentieres snitfunktionen.
+Når der arbejdes med en funktion af flere variable, er målet stadig at undersøge hældningen. Men i stedet for hældningen i et bestemt punkt, undersøges den i én bestemt retning ad gangen. Det gøres ved brug af partielle afledte, hvor man lader en variabel ændrer sig og holder de andre konstante. Det kan visualiseres gennem en snitkurve, som er skæringskurven mellem grafen for funktionen og et plan, hvor $x$ eller $y$ holdes konstant, se @snitkurve. En snitfunktion til snitkurven for konstant $y_0$ er den funktion hvor og vi lader x-variere. Altså $g(x)=f(x,y_0)$ @aimat_snit. Tilsvarende ved konstant $x_0$ og vi lader y variere får man snitfunktionen $h(y)=f(x_0,y)$. Hvis vi derefter vil finde hældningen langs snitkurven differentieres snitfunktionen.
 
 #figure(
   image("../img/snitkurve.png", width: 80%),
-  caption: [Snitkurve af funktionen $f(x,y)= 2⁢x^2−6⁢𝑥−3$, @aimat_snit]
+  caption: [Snitkurve af funktionen $f(x,-2) = 2⁢x^2−6⁢𝑥−3$, @aimat_snit]
 ) <snitkurve>
+På figuren ses en funktion af flere variable afbidlet i rummet med en lyserød flade. Den blå 2 dimensionelle plan er snittet i grafen ved en konstant $y = -2$, den sorte kurve er selve snitkurven, hvor det sorte punkt er der man kan finde hældningen langs kurven.
 
 Notationen for første ordens partielle afledede af $f(x,y)$ med hensyn til henholdsvis $x$ og $y$ skrives som: 
 $ frac(partial , partial x) f(x, y) = f_x (x,y) $ 
@@ -47,13 +47,14 @@ De giver altså begge $2x$ da den ikke afhænger af $y$. Men snitfunktionen er k
 Det er også muligt med funktioner af flere variable at finde anden ordens partielle afledte. Ved at kigge på  Ved første ordens partielle afledte får vi to nye differentierede funktioner som set ovenfor:
 $ (partial f)/ (partial x) "&" (partial f)/ (partial y)  $
 
-Ved at differentiere første ordens partielle afledte får man fire ny funktioener som noteres @aau2018 :
+Ved at differentiere første ordens partielle afledte af en funktion med to variable får man fire ny funktioener som noteres @aau2018:
 $ f_"xx" (x,y) = (partial^2 f) /(partial x^2)(x,y) $
 $ f_"xy" (x,y) = (partial^2 f) /(partial y partial x)(x,y) $
 $ f_"yx" (x,y) = (partial^2 f) /(partial x partial y)(x,y) $
 $ f_"yy" (x,y) = (partial^2 f) /(partial y^2)(x,y) $
+Man differentierer altså først mht. den ene variabel (den ene partielle afledte) og derefter med den variabel. For kontinuerte funktioner bliver $f_"xy" (x,y) = f_"yx" (x,y)$. Ved bare tre parametre får man $3^2$ anden partielle afledte, hvilket hurtigt opskaleres ved flere parametre.
 
-Netop fordi førsteordens partielle afledte selv er funktioner af to reelle variable, bliver det muligt at finde de partielle afledte af anden orden.Vi kommer nærmere ind på anden ordens partielle afledte når vi snakker om maksima og minima. \
+Netop fordi førsteordens partielle afledte selv er funktioner af to reelle variable, bliver det muligt at finde de partielle afledte af anden orden. Vi kommer nærmere ind på anden ordens partielle afledte når vi snakker om maksima og minima. \
 Så partielle afledte bruges altså til at finde hældningen i en bestemt retning, men det er ikke tilstrækkelig information til at finde et minimum eller maksimum. Derfor bruges gradienten, som er en vektor der kan beskrive i hvilken retning en hældning er.
 
 == Gradienter 
@@ -67,7 +68,7 @@ $ f(x_1, x_2, ... , x_n) $
 At gradienten er:
 $ gradient f_n = ((partial f)/(partial x_1), (partial f)/(partial x_2), ... , (partial f)/(partial x_n) ) $
 Forskellen på nabla-operatoren og gradienten er at gradienten er resultatet af at bruge nabla-operatoren på en funktion af flere variable @webmat_gradient. \
-Gradienten er en vektorer der viser hvilken veh funktionen vokser mest. Dette kan illustreres med et vektor felt, hvor hver vektor svarer til gradienten i netop det punkt. Vektorerne er farvekoordineret således; jo mere rød, desto længere en vektor; jo mere blå, desto mindre vektor.
+Gradienten er en vektorer der viser hvilken vej funktionen vokser mest. Dette kan illustreres med et vektor felt, se @gradient_vektorfelt, hvor hver vektor svarer til gradienten forskellige punkter. Vektorerne er farvekoordineret således; jo mere rød, desto længere en vektor; jo mere blå, desto mindre vektor. Jo længere fra origo man kommer, desto stejlere bliver grafen hvilket afspejles i vektorerne.
 
 #figure(
   image("../img/gradients_as_vektors.png", width: 80%),
@@ -89,11 +90,9 @@ Længden af gradienten er defineret som normen af vektoren, og gradienten er nul
 == Globale og lokale minima og maksima
 Ekstrema er en betegnelse for både minima og maksima. Når vi snakker om ekstrema i en funktion er det vigtigt at skelne mellem globale og lokale ekstrema. Et globalt minimum er det punkt hvor funktionen har den laveste værdi i hele sin mængde. Et lokalt minimum er derimod et punkt hvor funktionen har den laveste værdi i et bestemt område. Det samme gælder for globale og lokale maksima. 
 
-simplere eksempel i 1d
-
 === Lokale ekstrema 
 Skal der findes et lokalt ekstrema for en funktion af flere variable så bruges gradienten. Ved stationære punkter vides det at gradienten er lig med nulvektoren, se @nulvektor_gradient. Afgrænses et område funktionsmængden af en funktion, er det garanteret at finde et lokalt ekstrema. Dette kan findes ved at finde de punkter hvor gradienten er lig med nulvektoren. Det er samme analytiske tilgang som når man finder lokale ekstrema for funktioner af en variabel, hvor man finder punkter hvor differentialkvotienten er lig med nul. Man undersøger altså hvor tangentlinjen ikke hælder og dermed er flad @khan_partial_test. 
-Problemet med funktioner af flere variable er at man ikke udelukkende kigger efter maksimum eller minimum. Der kan også forekomme saddelpunkter, som er et punkt hvor hvis man går en vej er der lokalt maksimum, men vender man $90 degree $ og tager et skridt så er der lokalt minimum, se @saddle-point. 
+Problemet med funktioner af flere variable er at man ikke udelukkende kigger efter maksimum eller minimum. Der kan også forekomme saddelpunkter, som er et punkt hvor hvis man går en vej er der lokalt maksimum, men vender man $90 degree $ og tager et skridt så er der lokalt minimum, se @saddle-point. I origo, punkt $(0,0)$, midt på fladen bøjer funktionen opad langs x-aksen, lokalt minimum. Men fladen bøjer nedad langs y-aksen, lokalt maksimum.
 Ved at finde de stationære punkter er der nu indblik i hvor funktionen er flad, men som ved en variabel er dette stadig ikke nok. Man undersøger derfor hvordan de omkringliggende punkter hælder.
 
 #figure(
@@ -106,7 +105,7 @@ For at finde ud af analytisk om der er lokalt maksimum, minimum eller et saddelp
 
 Man udregner for sin funktion af andens ordens partielle afledte denne formel:
 $ H = f_"xx" (x_0, y_0)f_"yy" (x_0, y_0) - (f_"xy" (x_0, y_0))^2 $
-Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere @khan_partial_test. Hvilket jo ligner metoden til at finde ud af hvordan en hældning hælder ved en variabel. \
+Her samles $f_"xy" (x,y) $ og $ f_"yx" (x,y)$ til $(f_"xy" (x_0, y_0))^2$ som fortalt i differentiation af funktioner af flere variable. Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere @khan_partial_test. Hvilket jo ligner metoden til at finde ud af hvordan en hældning hælder ved en variabel. \
 
 === Globale ekstrema
 Målet med optimering er at finde et globalt ekstrema, men dette kan være svært at finde da der opstår lokale ekstrema. På en funktions hele mængde er det ikke garanteret at finde et globalt ekstrema, da funktionen kan uendelig mange bakker og dale. Metoden til at finde et globalt ekstrema er at finde alle lokale ekstrema og sammenligne dem, men det kan være svært og nogle gange umulig med komplicerede funktioner at gøre. Derfor bruges der i stedet optimeringsalgoritmer til at finde et globalt ekstrema, som er en numerisk tilgang til at finde et minimum eller maksimum.
