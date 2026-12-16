@@ -3,7 +3,12 @@ Gradient descent algoritmen bliver analyseret ud fra den kendte lineære matemat
 $ f(x,y) = 5x+2y $ 
 Det er ud fra denne model at al data genereres. Målet med algoritmen er at optimere parameterne $a$ og $b$. Der er i den forbindelse to kriterier som algoritmen bliver analyseret ud fra. Et optimeringskriterium og modelkriterium. Det er en vigtig adskillelse da optimeringen af det givne datasæt kan være god, men det underliggende mønster i data er ikke blevet genkendt, og modellen er dermed ikke god. Så algoritmen bliver for det første analyseret ud fra om den konvergerer stabilt mod tabsfunktionens minimum og når det. Det andet punkt den bliver analyseret ud fra er om de estimerede parametre ligger inden for $plus.minus$ 0.5 af den oprindelige model. Dette giver et indblik i om algoritmen har fundet det underliggende mønster, som dataen er generet ud fra. \
 Før algoritmen analyseres ud fra effekten af stigende støj i datasættet, så bliver den analyseret ud fra effekten af forskellige værdier af learningrate. Ydermere bliver der kort beskrevet effekten af startværdier og iterationer for algoritmens evne til at finde den oprindelige model. Ved hver del af analysen bliver der vist loss-værdiens graf samt et 3 dimensionel landskab af loss-funktionen, for visuelt at se hvordan gradient descent bevæger sig. Til sidst, bruges der i alle kørsler af gradient descent $100$ datapunkter, da det en mængde stor nok til at det bliver muligt at se det underliggende mønster, uden at være for stort.
-Målet er at minimere de kvadrerede afvigelsers sum så tæt på som overhoved muligt. I alle grafer ligger kvadratsummen fra $250.000$, se @lf_0.01 til $1.30 "le" 6$, se @lf_stoj100test4 . Det høje værdier skyldes det og det. Så selvom kvadratsummen er høj, betyder det ikke at loss-funktioen noget.
+
+Målet er at minimere de kvadrerede afvigelsers sum så tæt på $0$ som overhoved muligt. I alle grafer ligger kvadratsummen fra $ tilde 400$ ved minimum, se @lf_0.01 til $ tilde 0.96 dot 10^6$ ved minimum, se @lf_stoj100test4. Det er ikke muligt at få en kvadratsum på $0$ så længde datapunkterne har en smule støj. Hvert datapunkt, i analysen $n = 100$, bidrager med støj i anden til kvadratsummen. Altså:
+$ n dot "støj"^2 = "minimums-kvadratsum" $
+De høje og stigende værdier for tabsfunktionen skyldes derfor den stigende mængde støj, som simpelthen skubber tabsfunktionens minimum. Heraf ses det at ved $100$ datapunkter med en støj på $2$ som i @lf_0.01 fås mindste kvadratsum på:
+$ 100 dot 2^2 = 400 $
+En høj kvadratsum betyder altså ikke en dårlig optimering.
 
 
 == Implementering af Gradient Descent
@@ -82,7 +87,7 @@ Yderligere er et $100 dot 100 dot m$ gitter kun praktisk for få parametre og en
 == Optimering med forskellige parametre af algoritmen
 Til at starte med har startværdien ikke en betydning i denne analyse, da funktionen kun har et minimum. Gradient descent kommer altså altid til at pege mod det ene globale minimum. I funktioner hvor der er flere lokale minima, kan startværdien være afgørende for om gradient descent når at pege mod det globale minimum. Yderligere har antallet af iterationer effekt for om gradient descent når minimum. Der bliver dog analyseret for den optimale learningrate, som gør at gradient descent med sikkerhed kan finde minimum inden for det givne antal iterationer.
 
-Til analysen af learningrate generes der et datasæt hvor støj sættes til 2. Dette giver gradient descent mulighed for at undersøge den underliggende sammenhæng uden væsentlig påvirkning af støjen i datasættet. \ Learningrate er en kritisk parameter i gradient descent, da en for høj learningrate kan gøre det umuligt for gradient descent at finde minimum. I modsætning til en for lav learning rate som tager for mange iterationer om at nå minimum. Et datasæt med `NOISE = 2` kan ses i @stoj2. Her er det tydeligt at det støjfyldte datasæt ligger lidt væk fra den oprindelig model, uden at have outliers der kan påvirke analysen.
+Til analysen af learningrate generes der et datasæt hvor støj sættes til 2. Dette giver gradient descent mulighed for at undersøge den underliggende sammenhæng uden væsentlig påvirkning af støjen i datasættet. \ Som redegjort for i redegørelsen er learningrate en kritisk parameter, og derfor testes både en lav, en passende og en høj værdi af $alpha$. Et scatterplot af data med `NOISE = 2` kan ses i @stoj2. Her er det tydeligt at det støjfyldte datasæt ligger lidt væk fra den oprindelig model, uden at have outliers der kan påvirke analysen.
 
 #figure(
   image("/img/6.1/stoj2.png", width: 47%),
@@ -373,4 +378,6 @@ På kørsel 2 kan det ses at $b$ værdien, på $b = 17,70$, ryger langt over det
 ) <ll_stoj200test2>
 
 Det viser sig at tegne det mønster som var forventet, hvilket netop er derfor der bliver kørt samme algoritme på nye datasæt fire gange yderligere.
+
+Det kan altså konkluderes på baggrund af analysen af gradient descents evne til at finde underliggende mønstre i datasæt med stigende støj, at det  lykkedes algoritmen at finde minimum for tabsfunktion underordnet støjen. Det var dog ikke muligt ved meget støj at for algoritmen at finde den optimale model til datasættet.
 

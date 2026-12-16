@@ -121,12 +121,13 @@ Antal tegn:
 ]
 
 #pagebreak()
+#heading(outlined: false, numbering: none)[Resumé]
 Opgaven undersøger hvordan partielle afledte og gradienter bruges i en optimeringsalgoritme til at optimere en funktion af flere variable ud fra et datasæt med stigende støj. Der bliver redegjort for differentiation af funktioner med flere variable hvorved partielle afledte, gradienter og ekstrema forklares.
 
-Der bliver produceret et program som generer data ud fra en given matematisk model. Yderligere bliver der lagt støj ved brug af en normalfordeling til givent datasæt. Ud fra den generede data bliver der analyseret for gradient descents evne til at finde minimum ved bestemte learningsrates. Bagefter bliver gradient descent analyseret ud fra dens evne til at finde parameterne til den oprindelige model med stigende støj i datasættet. Analysen foregår ud fra gradient descents evne til at finde minimum og ud fra hvor tæt på den oprindelige model parameterne kommer.
-Til sidst perspektiveres brugen af optimering af multivariable til machine learning modeller. Her er der fokus på forskellen og sammenligninger/enigheder af en model med 2 til tusinde parameter, samt støjs påvirkning ved store machine learnings modeller.
+Der bliver produceret et program som genererer data ud fra en given matematisk model. Yderligere bliver der lagt støj ved brug af en normalfordeling til datasættet. Ud fra de generede data bliver der analyseret for gradient descents evne til at finde minimum ved bestemte learning rates. Bagefter bliver gradient descent analyseret ud fra dens evne til at finde parametrene til den oprindelige model med stigende støj i datasættet. Analysen foregår ud fra gradient descents evne til at finde minimum og ud fra hvor tæt på den oprindelige model parameterne kommer.
+Til sidst perspektiveres brugen af optimering af multivariable til machine learning-modeller. Her er der fokus på forskelel og ligheder mellem optimering af en simpel model med to parametre og store modeller med tusindvis til millioner af parametre. 
 
-Opgaven konkluderer at man kan minimere kvadratsums afvigelsen ved funktioner af to variable ved hjælp af partielle afledte ved at opstille en tabsfunktion over en matematisk models parametre og derved bruge gradientvektoren til numerisk at nærme sig minimum. Yderligere konkluderes det at gradient descent kan finde det underliggende mønster i data ved lavt støjniveau, men at ved højere støjniveau hvor det oprindelige underliggende mønster overdækkes, og herved rykker tabsfunktionens minimum, bliver det ikke muligt for algoritmen at finde det underliggende mønster. Til slut konkluderes det at der er stor forskel på optimering af to paramtre fremfor de tusinde til millioner af parametre som machine learning modeller skal optimere. Men at det grundlæggende matematiske princip bag ved optimering af to parametre er det samme ved store machine learning modeller.
+Opgaven konkluderer at man kan minimere kvadratsums afvigelsen ved funktioner af to variable ved hjælp af partielle afledte ved at opstille en tabsfunktion over en matematisk models parametre og derved bruge gradientvektoren til numerisk at nærme sig minimum. Yderligere konkluderes det, at gradient descent kan finde det underliggende mønster i data ved lave støjniveauer, men at høje støjniveauer forskyder tabsfunktionens minimum og dermed forhindrer algoritmen i at finde de oprindelige parametre. Men det var stadig muligt for algoritmen at finde det forskudte minimum. Til slut konkluderes det at der er stor forskel på optimering af to parametre fremfor de tusinde til millioner af parametre som machine learning-modeller skal optimere, men at det grundlæggende matematiske princip bag ved optimering af to parametre er det samme ved store machine learning modeller.
 
 #pagebreak()
 #outline(title: "Indholdsfortegnelse")
@@ -141,7 +142,9 @@ Opgaven konkluderer at man kan minimere kvadratsums afvigelsen ved funktioner af
 )
 #word-count(total => [
 = Indledning
-Optimering er et vigtigt redskab i vores samfund. Det anvendes til mange forskellige opgaver, alt fra hvordan man kan lave de sundeste müslibarer med den sammensætning af ingredienser som er billigst til billedgenkendelse i machine learning. Ved en machine learning model på tusinde parametre er en analytisk tilgang ikke specielt effektiv, og det er her hvor optimeringen af multivariable funktioner kommer ind i billedet. Ved hjælp af partielle afledte kan optimeringsalgoritmer numerisk finde de bedste parameter til en model ud fra et datasæt. I denne opgave er formålet at se bag i kontrolrummet af en machine learning models metode til numerisk at optimere tusindvis af parametre, ved at kigge på optimeringen af en funktion af to variable der optimeres ved brug af mindste kvadraters metoden. I opgaven bliver der således redegjort for funktioner af flere variable med fokus på partielle afledte og gradienter, og deres sammenhæng i optimeringsalgoritmen Gradient Descent. Herefter vil en gradient descent algoritme blive analyseret ud fra syntetisk data ud fra dens evne til at finde det underliggende mønster i et datasæt med stigende støj. Til slut bliver der perspektiveret til hvordan optimeringen af multivariable funktioner anvendes til træning af store machine learning modeller.\
+Optimering er et vigtigt redskab i vores samfund. Det anvendes til mange forskellige opgaver, alt fra hvordan man kan lave de sundeste müslibarer med den sammensætning af ingredienser som er billigst til billedgenkendelse i machine learning. Ved en machine learning-model på tusinde parametre er en analytisk tilgang ikke specielt effektiv, og det er her hvor optimeringen af multivariable funktioner kommer ind i billedet. Ved hjælp af partielle afledte kan optimeringsalgoritmer numerisk finde de bedste parametre til en model ud fra et datasæt. 
+
+Formålet med opgaven er at undersøge det matematiske grundlag bag numerisk optimering i machine learning. Dette gøres ved at analysere optimeringen af en funktion af to variable ved hjælp af mindste kvadraters metode. I opgaven bliver der således redegjort for funktioner af flere variable med fokus på partielle afledte og gradienter, og deres sammenhæng i optimeringsalgoritmen Gradient Descent. Herefter vil gradient descent algoritmen blive analyseret på syntetisk data med fokus på dens evne til at finde det underliggende mønster i et datasæt med stigende støj. Til slut bliver der perspektiveret til hvordan optimeringen af multivariable funktioner anvendes til træning af store machine learning-modeller.\
 
 *Hvordan kan jeg minimere kvadratsums afvigelsen ved funktioner af to variable ved hjælp af partiel afledte?* \
 
@@ -160,9 +163,9 @@ Matematikken bruges til at forstå og forklare hvordan en gradient descent algor
 
 == Informatik
 Informatik bæger den praktiske del, her omformuleres matematikken til et program der kan undersøges. Til at starte med laves et program til syntetisk genering af data. Dette giver fuld kontrol over de sande parametre og en præcis styring af støjniveauet. 
-Python-programmerne med datagenering, config-fil, graf-genering og gradient descent algoritmen opdeles for at gøre programmerne nemme og overskuelige at læse og køre. Gradient descent implementeres som en iterativ process (et for-loop), hvoraf parameterne i den matematiske model systematisk bliver tunet således at algoritmen kan systematisk kan teste stigende støj. Til sidst opstilles målbare krav til om og hvor godt algoritmen optimere parameterne.
+Python-programmerne med datagenering, config-fil, graf-genering og gradient descent algoritmen opdeles for at gøre programmerne nemme og overskuelige at læse og køre. Gradient descent implementeres som en iterativ process (et `for`-loop), hvoraf parameterne i den matematiske model systematisk bliver tunet således at algoritmen kan systematisk kan teste stigende støj. Til sidst opstilles to målbare krav, om at algoritmen skal konvergere stabilt mod minimum og nøjagtigheden af parameter gættene er på $plus.minus 0,5$ ift. de oprindelige.
 
-== Opsummering 
+== Sammenspil mellem fagene og metodekritik 
 For at opsummeres så bruges matematikken til at forstå optimeringsalgoritmen gradient descent, hvor informatik bruges til at undersøge hvordan algoritmen fungerer i praksis. Yderligere bruges informatik til at genere data til at køre kontrollerede eksperimenter og analyse af gradient descent. Ved brug af denne kontrollerede analyse tilgang fanges kompleksiteten i virkelig machine learning modeller ikke - da der er stor forskel på et kontrolleret datasæt med to parametre, og et ukontrolleret datasæt med et ukendt mønster med mange flere parametre. Det er dog den valgte metode for bedst muligt at vise hvordan kerne af optimering virker. 
 
 #include "afsnit/redegørelse.typ"
@@ -186,6 +189,60 @@ Ord: #total.words
 
 #pagebreak()
 = Bilag
+#bilag(
+  caption: ["Program til at lave 2 dimensionelle grafer"],
+)[
+```
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(-10,10,200)
+
+plt.plot(x,x**2)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.show()
+```
+] <bilag_2dgrafer>
+\
+#bilag(
+  caption: ["Program til at lave 3 dimensionelle grafer" Ud fra matplotlib's programkode for afbildning af funktioner af flere variable, @matplot3d],
+)[
+```
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d.axes3d import Axes3D
+
+#plot af funktion af to variable i 3d rum
+# ---Definerer funktionen f(x,y)---
+def f(x,y):    
+    return x**2 - y**2
+
+# --- Definerer x og y værdierne ---
+x = np.linspace(-10, 10, 100)
+y = np.linspace(-10, 10, 100)
+
+# Lav gitter værdierne
+X,Y = np.meshgrid(x, y)
+Z = f(X, Y)
+
+fig = plt.figure() #figsize=(14,6)
+
+# `ax` is a 3D-aware axis instance because of the projection='3d'
+#  keyword argument to add_subplot
+ax = fig.add_subplot(1, 2, 1, projection='3d')
+
+# --- Sætter labels på akserne ---
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+ax.set_zlabel("z")
+
+p = ax.plot_surface(X, Y, Z, rstride=4, cstride=4, linewidth=0)
+
+plt.show()
+```
+]<bilag_3dgrafer>
+\
 #bilag(
   caption: [Datagenereringsscript i Python (`data_genering.py`)],
 )[

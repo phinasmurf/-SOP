@@ -106,3 +106,10 @@ Ydermere begynder man at kunne se at mønster med data'en ift. støjdata.
   ),
   caption: [Estimerede værdier for $a$ og $b$, ved støj = 10],
 ) <tabel-stoj200>
+
+, da støjen vil bidrage til den samlede sum og heraf rykke minimum for datasættet. Hvert  
+
+De høje og stigende høje værdier for tabsfunktionen skyldes 
+Det høje værdier skyldes det og det. Så selvom kvadratsummen er høj, betyder det ikke at loss-funktioen noget.
+Hvert datapunkt bidrager med støj i anden til kvadrattsummen, med 100 punkter når det, for antal støj i anden ganget ,ed antal datapunkter bliver minimums kvadrat indsæt formel lav test
+Også derfro mere støj, outliers bliver straffet mere

@@ -26,18 +26,8 @@ ax.set_xlabel("x")
 ax.set_ylabel("y")
 ax.set_zlabel("z")
 
-#Placering af snit
-y0 = -5
-x0 = 5
-
 p = ax.plot_surface(X, Y, Z, rstride=4, cstride=4, linewidth=0)
 
-
-# --- surface_plot with color grading and color bar ---
-ax = fig.add_subplot(1, 2, 2, projection='3d')
-p = ax.plot_surface(X, Y, Z, rstride=1, cstride=1,
-    cmap=plt.cm.coolwarm, linewidth=0, antialiased=False)
-cb = fig.colorbar(p, shrink=0.5)
-# #https://www.sfu.ca/~jtmulhol/py4math/matplotlib/04-multivariable/
-
 plt.show()
+
+#https://www.sfu.ca/~jtmulhol/py4math/matplotlib/04-multivariable/
