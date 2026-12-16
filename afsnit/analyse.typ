@@ -3,13 +3,7 @@ Gradient descent algoritmen bliver analyseret ud fra den kendte lineære matemat
 $ f(x,y) = 5x+2y $ 
 Det er ud fra denne model at al data genereres. Målet med algoritmen er at optimere parameterne $a$ og $b$. Der er i den forbindelse to kriterier som algoritmen bliver analyseret ud fra. Et optimeringskriterium og modelkriterium. Det er en vigtig adskillelse da optimeringen af det givne datasæt kan være god, men det underliggende mønster i data er ikke blevet genkendt, og modellen er dermed ikke god. Så algoritmen bliver for det første analyseret ud fra om den konvergerer stabilt mod tabsfunktionens minimum og når det. Det andet punkt den bliver analyseret ud fra er om de estimerede parametre ligger inden for $plus.minus$ 0.5 af den oprindelige model. Dette giver et indblik i om algoritmen har fundet det underliggende mønster, som dataen er generet ud fra. \
 Før algoritmen analyseres ud fra effekten af stigende støj i datasættet, så bliver den analyseret ud fra effekten af forskellige værdier af learningrate. Ydermere bliver der kort beskrevet effekten af startværdier og iterationer for algoritmens evne til at finde den oprindelige model. Ved hver del af analysen bliver der vist loss-værdiens graf samt et 3 dimensionel landskab af loss-funktionen, for visuelt at se hvordan gradient descent bevæger sig. Til sidst, bruges der i alle kørsler af gradient descent $100$ datapunkter, da det en mængde stor nok til at det bliver muligt at se det underliggende mønster, uden at være for stort.
-
-Målet er at minimere de kvadrerede afvigelsers sum så tæt på $0$ som overhoved muligt. I alle grafer ligger kvadratsummen fra $ tilde 400$ ved minimum, se @lf_0.01 til $ tilde 0.96 dot 10^6$ ved minimum, se @lf_stoj100test4. Det er ikke muligt at få en kvadratsum på $0$ så længde datapunkterne har en smule støj. Hvert datapunkt, i analysen $n = 100$, bidrager med støj i anden til kvadratsummen. Altså:
-$ n dot "støj"^2 = "minimums-kvadratsum" $
-De høje og stigende værdier for tabsfunktionen skyldes derfor den stigende mængde støj, som simpelthen skubber tabsfunktionens minimum. Heraf ses det at ved $100$ datapunkter med en støj på $2$ som i @lf_0.01 fås mindste kvadratsum på:
-$ 100 dot 2^2 = 400 $
-En høj kvadratsum betyder altså ikke en dårlig optimering.
-
+Den høje minimumsværdi i kvadratsummen (omkring $10^6$ ved støj = 100, se @lf_stoj100test4) skyldes de kvadrerede støjbidrag summeret over 100 datapunkter og betyder ikke at optimeringen har fejlet.
 
 == Implementering af Gradient Descent
 Gradient descent algoritmen der bliver brugt er en modificeret version af Hoang Phong's algoritme @GD_algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet et afsnit som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. Se bilag @GD_py_algoritme af programkode for hele gradient descent. \
@@ -45,9 +39,11 @@ theta -= learningrate * gradients
 ``` 
 Linje 1 starter med at beregne residualet mellem forudsigelserne af output og det faktiske output. Dette beregnes i starten af loopet, da det primære formål er at mindske kvadratsummen af residualet, og have styr på mindskelsen for hver iteration. Matematisk skrives `error` som: 
 $ e_i = (a x_i + b y_i - z_i) $
-Herefter beregnes gradienten, som vektoren med de to partielle afledte af $a$ og $b$. Det er tabsfunktionen af kvadratsummens afvigelse der differentieres, hvor de partielle afledte mht. $a$ og $b$ skal findes. Tabsfunktionen er:
+Herefter beregnes gradienten, ved at differentiere tabsfunktionen for kvadratsummens afvigelse med hensyn til parametrene $a$ og $b$. Gradientvektoren består af de resulterende partielle afledte. Tabsfunktionen er:
 $ L(a,b) = 1/m sum_(i=1)^m (a dot x_i + b dot y_i - z_i)^2 $
-$1/m$ dukker op i denne tabsfunktion for mindste kvadraters afvigelse fordi divisionen med $m$ giver den gennemsnitlige kvadratsum som har præcis samme minimum som kvadratsummen. Men i algoritmen sikrer den at gradienten og skridtstørrelsen ikke vokser med antallet af datapunkter $m$ Ved brug af kædereglen, ($(u^2)'=2u dot u'$), for sammensatte funktioner fås af tabsfunktionen partielt afledt mht. $a$:
+I denne tabsfunktion indgår faktoren $1/m$, så der i stedet for den samlede kvadratsum beregnes den gennemsnitlige kvadratsumsafvigelse. Da $m$ er en positiv konstant, ændrer divisionen ikke på, for hvilke parametre $(a,b)$ tabsfunktionen har sit minimum. I algoritmen har faktoren dog den vigtige fordel, at gradienten, og dermed learningrate, forbliver uafhængig af antallet af datapunkter $m$.
+
+Ved brug af kædereglen, ($(u^2)'=2u dot u'$), for sammensatte funktioner fås af tabsfunktionen partielt afledt mht. $a$:
 $ partial / (partial a) (a dot x_i + b dot y_i - z_i)^2 = 2(a x_i + b y_i - z_i) dot x_i $
 $ =2 e_i dot x_i $
 Tilsvarende fås ved den partielle afledte mht. b:
@@ -55,17 +51,12 @@ $ 2 e_i dot y_i $
 Ved summen over alle $m$ datapunkter og ganget med $1/m$ bliver de to partielle afledte:
 $ (partial L )/(partial a) = (2/m) dot sum_(i=1)^m (x_i dot e_i) $
 $ (partial L )/(partial b) =  (2/m) dot sum_(i=1)^m (y_i dot e_i) $
-X matrixen (x_i, y_i data) multipliceret med error matrixen giver altså de partielle afledte som vektor, heraf gradienten. Inden X matrixen og error matrixen kan matrixmultipliceret, transponeres X matrixen fra (m, 2) til (2, m) som kan matrixmultipliceres med error der er på formen (m,1), visuelt sker dette:
-$ X = mat(x_1, y_1; x_2, y_2; dots.v, dots.v; x_m, y_m) $ 
-$ X.T = mat(x_1, x_2, dots.h x_m; y_1, y_2, dots.h y_m) $
-$ "error" = mat(e_1; e_2; dots.v; e_m) $
-$ X.T dot "error" = mat(x_1 e_1+, x_2e_2 +, dots.h + x_m e_m; y_1 e_1+, y_2e_2+, dots.h + y_m e_m) $
+X matrixen $(x_i, y_i "data")$ multipliceret med error matrixen giver altså de partielle afledte som vektor, heraf gradienten. Inden X matrixen og error-matrixen kan matrixmultipliceres, transponeres $X$ matrixen fra $(m, 2)$ til $(2, m)$, se @transponeringX for visualisering af transponeringen, så den kan ganges med error på formen $(m,1)$. ved matrixmultiplikation fås:
+$ X^T dot "error" = mat(x_1 e_1+, x_2e_2 +, dots.h + x_m e_m; y_1 e_1+, y_2e_2+, dots.h + y_m e_m) $
+Når denne $(2,1)$-matrix ganges med $2/m$ fås de to partielle afledte, altså gradientvektoren:
+$ 2/m (X^T dot "error") = mat(2/m (x_1 e_1 + x_2 e_2 + dots.h + x_m e_m); 2/m (y_1 e_1 + y_2 e_2 + dots.h + y_m e_m)) = vec((partial L)/(partial a), (partial L)/(partial b)) $
 
-* $ 2/m (X^T dot e) = mat(2/m (x_1 e_1 + x_2 e_2 + dots.h + x_m e_m); 2/m (y_1 e_1 + y_2 e_2 + dots.h + y_m e_m)) = vec((partial L)/(partial a), (partial L)/(partial b)) $ Usikker på om jeg vil have med ift. forklaringer*
-
-Heraf bliver ` 2/m (X.T @ error)` til en $(2,1)$-vektor, $vec((partial L)/(partial a), (partial L)/(partial b))$ ,som kan ganges med `learningrate`som kan ses i linje 3. Lige præcis linje 3 svarer til:
-$ x_(n+1) = x_n - alpha gradient f(x_n) $
-Altså gradient descents formelle formel. Herefter bliver theta opdateret så det nye residual kan udregnes, og loopet kører det givne antal iterationer. Til slut i loopet bliver parametrene $a$, $b$ og tabsværdien gemt for hver iteration, så algoritmens bevægelse kan følges i loss-landskabet senere.
+Udtrykket ` 2/m (X.T @ error)` giver dermed gradientvektoren $vec((partial L)/(partial a), (partial L)/(partial b))$ med dimensionen $(2,1)$. I linje 3 ganges denne vektor med `learningrate` og trækkes fra `theta`, hvilket svarer direkte til opdateringsformlen for gradient descent, se @GD_MATH. Efter theta er opdateret så kan det nye residual kan udregnes, og loopet kører det givne antal iterationer. Til slut i loopet bliver parametrene $a$, $b$ og tabsværdien gemt for hver iteration, så algoritmens bevægelse kan følges i loss-landskabet senere.
 Til sidst returneres parametrene, deres historik og tabsværdiens historik. \
 ```python  return theta, a_his, b_his, cost_list ``` \ 
 
@@ -77,12 +68,12 @@ Først visualiseres der en 2D-loss graf af tabsværdien, `cost_list`, over itera
     plt.xlabel("Iterationer")
     plt.ylabel("Kvadratsum")
     plt.title(f"Loss pr. iteration ved støj = {NOISE}")
-``` \ 
+``` 
+
 Her bruges den fælles variabel `NOISE` til at vise hvad støjen er på ved programmets kørsel. Dette udskiftes med det givne analyseelement, fx alpha eller antal iterationer.
 
-Der plottes også et 3D loss-landskab vha. numPy's meshgrid som viser hele tabsfunktionen for det givne datasæt i et gitter af $100 dot 100$ af algoritmens 
-`a_his`, `b_his` og `cost_list` . Gitteret er afgrænset til at være i intervallet $[-10, 10]$ fordi parametrene ligger indenfor dette interval. Dette gør at det bliver visuelt synligt i landskabet hvis algoritmen rammer langt væk fra de originale parametre.
-Yderligere er et $100 dot 100 dot m$ gitter kun praktisk for få parametre og en moderat datamængde, da det ellers bliver rigtig mange beregninger for hele loss-funktionen at illustrere. Det bliver yderligere også kun sværere at vise flere end 3 dimensioner visuelt. Derfor arbejdes der i analysen kun med 100 datapunkter pr. analyse af en bestemt funktion- 
+Der plottes også et 3D loss-landskab ved hjælp af NumPy's meshgrid, hvor tabsfunktionen beregnes over et 100x100-gitter i intervallet $[-10,10]$ for både $a$ og $b$, hvorefter algoritmens optimeringssti, altså `a_his`, `b_his` og  `cost_list` indtegnes oven på fladen. Afgrænsningen til $[-10,10]$ er valgt ud fra de oprindelige paramters værdi, $a=5, b=2$, så det tydeligt kan ses visuelt, hvis de estimerede paramter skubbes langt fra den sande model. Et $100 dot 100 dot m$ gitter er kun praktisk ved få parametre og en moderat datamængde, beregningsmængden vokser hurtigt og da tabsfunktioner med flere end to parametre ikke kan visualiseres direkte i et 3D rum.
+Gitteret er afgrænset til at være i intervallet $[-10, 10]$ fordi parametrene ligger indenfor dette interval. Dette gør at det bliver visuelt synligt i landskabet hvis algoritmen rammer langt væk fra de originale parametre. Derfor arbejdes der i analysen med 100 datapunkter pr. kørsel.
 
 == Optimering med forskellige parametre af algoritmen
 Til at starte med har startværdien ikke en betydning i denne analyse, da funktionen kun har et minimum. Gradient descent kommer altså altid til at pege mod det ene globale minimum. I funktioner hvor der er flere lokale minima, kan startværdien være afgørende for om gradient descent når at pege mod det globale minimum. Yderligere har antallet af iterationer effekt for om gradient descent når minimum. Der bliver dog analyseret for den optimale learningrate, som gør at gradient descent med sikkerhed kan finde minimum inden for det givne antal iterationer.

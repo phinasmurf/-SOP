@@ -117,21 +117,21 @@ Sidetal: \
 Antal tegn:
 
 #image( "/img/forsideimg.png", width: 80%,
-
-)[ @ll_stoj100], \
+), \
 ]
 
 #pagebreak()
 #heading(outlined: false, numbering: none)[Resumé]
 Opgaven undersøger hvordan partielle afledte og gradienter bruges i en optimeringsalgoritme til at optimere en funktion af flere variable ud fra et datasæt med stigende støj. Der bliver redegjort for differentiation af funktioner med flere variable hvorved partielle afledte, gradienter og ekstrema forklares.
 
-Der bliver produceret et program som genererer data ud fra en given matematisk model. Yderligere bliver der lagt støj ved brug af en normalfordeling til datasættet. Ud fra de generede data bliver der analyseret for gradient descents evne til at finde minimum ved bestemte learning rates. Bagefter bliver gradient descent analyseret ud fra dens evne til at finde parametrene til den oprindelige model med stigende støj i datasættet. Analysen foregår ud fra gradient descents evne til at finde minimum og ud fra hvor tæt på den oprindelige model parameterne kommer.
+Der bliver produceret et program som genererer data ud fra en given matematisk model. Yderligere bliver der lagt støj ved brug af en normalfordeling til datasættet. Ud fra de generede data bliver der analyseret for optimeringsalgoritmen gradient descents evne til at finde minimum ved bestemte learning rates. Bagefter bliver gradient descent analyseret ud fra dens evne til at finde parametrene til den oprindelige model med stigende støj i datasættet. Analysen foregår ud fra gradient descents evne til at finde minimum og ud fra hvor tæt på den oprindelige model parameterne kommer.
 Til sidst perspektiveres brugen af optimering af multivariable til machine learning-modeller. Her er der fokus på forskelel og ligheder mellem optimering af en simpel model med to parametre og store modeller med tusindvis til millioner af parametre. 
 
 Opgaven konkluderer at man kan minimere kvadratsums afvigelsen ved funktioner af to variable ved hjælp af partielle afledte ved at opstille en tabsfunktion over en matematisk models parametre og derved bruge gradientvektoren til numerisk at nærme sig minimum. Yderligere konkluderes det, at gradient descent kan finde det underliggende mønster i data ved lave støjniveauer, men at høje støjniveauer forskyder tabsfunktionens minimum og dermed forhindrer algoritmen i at finde de oprindelige parametre. Men det var stadig muligt for algoritmen at finde det forskudte minimum. Til slut konkluderes det at der er stor forskel på optimering af to parametre fremfor de tusinde til millioner af parametre som machine learning-modeller skal optimere, men at det grundlæggende matematiske princip bag ved optimering af to parametre er det samme ved store machine learning modeller.
 
 #pagebreak()
 #outline(title: "Indholdsfortegnelse")
+Forsideillustration: Egen illustration, senere anvendt som @ll_stoj100 i analysen.
 
 #pagebreak()
 #counter(page).update(1)
@@ -157,17 +157,16 @@ Formålet med opgaven er at undersøge det matematiske grundlag bag numerisk opt
 - Der vil blive perspektiveret til, hvordan optimering af multivariable funktioner anvendes til at træne modeller inden for machine learning.
 
 = Metoder
-Denne opgave tager udgangspunkt i hvordan man optimerer en funktion af to variable. Opgaven kombinerer matematisk teori om  multivariable funktioner og deres differentiabilitet sammen med en informatikfaglig implementering af gradient descent algoritmen, datagenerering og eksperimentel test af førnævnte algoritme, for netop at undersøge hvordan kvadratsums afvigelsen kan minimeres ved stigende støj. 
+Denne opgave tager udgangspunkt i hvordan man optimerer en funktion af to variable, ved brug af matematisk teori kombineret med en informatikfaglig implementering af en optimeringsalgoritme og datagenerering til systematisk undersøgelse af minimering af kvadratsumsafvigelsen  ved stigende støj. 
 
 == Matematik 
 Matematikken bruges til at forstå og forklare hvordan en gradient descent algoritme fungerer. Det gøres med udgangspunkt i matematiske multivariable modeller og hvad funktioner af flere variable er. Der redegøres for hvordan partielle afledte bruges i gradientvektoren, som netop er kernen i hvordan algoritmen finder et minimum, da den bruges til at beskrive hældning og ekstrema. Matematikken viser tydeligt forskellen på en analytisk tilgang til at finde eksakt ekstrema i multivariable funktioner og en numerisk tilgang som finder ekstrema ved at tilnærme sig iterativt. Matematikken bruges til slut som grafisk analyse ved at bruge 2D- og 3D-grafer til at undersøge funktioner og tabslandskaber.
 
 == Informatik
-Informatik bærer den praktiske del, her omformuleres matematikken til et program der kan undersøges. Til at starte med laves et program til syntetisk generering af data. Dette giver fuld kontrol over de sande parametre og en præcis styring af støjniveauet. 
-Python-programmerne med datagenerering, config-fil, graf-generering og gradient descent algoritmen opdeles for at gøre programmerne nemme og overskuelige at læse og køre. Gradient descent implementeres som en iterativ proces (et `for`-loop), hvor modellens parametre $a$ og $b$ løbende opdateres for at minimere tabsfunktionen. Før effekten af stigende støj undersøges, tunes algoritmens hyperparametre, med fokus på learningrate, systematisk, så algoritmen med sikkerhed kan konvergere stabilt under kontrollerede forhold. Til sidst opstilles to målbare krav, om at algoritmen skal konvergere stabilt mod minimum og nøjagtigheden af parameter gættene er på $plus.minus 0,5$ ift. de oprindelige.
+Informatik udgører den praktiske og eksperimentielle del af opgaven, hvor den matematiske teori omsættes til python-programmer. Der anvendes syntetisk datagenering, hvilket giver fuld kontrol af de sande parametre og støjniveau. Algoritmen implementeres iterativt  og afprøves gennem kontrollerede eksperimenter, hvor hyperparameterne, specielt learningrate, systematisk tunes, før effekten af stigende støj evalueres ud fra de faste og målbare kriterier, nøjagtighed og konvergens. 
 
 == Samspil mellem fagene og metodekritik 
-Sammenfattende bruges matematikken til at forstå optimeringsalgoritmen gradient descent, hvor informatik bruges til at undersøge hvordan algoritmen fungerer i praksis. Yderligere bruges informatik til at generere data til at køre kontrollerede eksperimenter og analyse af gradient descent. Ved brug af denne kontrollerede analysetilgang fanges kompleksiteten i virkelig machine learning-modeller ikke - da der er stor forskel på et kontrolleret datasæt med to parametre, og et ukontrolleret datasæt med et ukendt mønster med mange flere parametre. Det er dog den valgte metode for bedst muligt at vise hvordan kernen i optimering virker. 
+Sammenfattende bruges matematikken til at forstå optimeringsalgoritmen gradient descent, hvor informatik bruges til at undersøge hvordan den fungerer i praksis. Ved brug af kontrollerede eksperimenter fanges kompleksiteten i virkelig machine learning-modeller ikke - da der er stor forskel på et kontrolleret datasæt med to parametre, og et ukontrolleret datasæt med et ukendt mønster med mange parametre. Det er dog den valgte metode for bedst muligt at vise hvordan kernen i optimering virker. 
 
 #include "afsnit/redegørelse.typ"
 
@@ -186,7 +185,7 @@ Ord: #total.words
 
 
 = Litteraturliste
-#bibliography("kilder.bib", title:none, style:"chicago-author-date")
+#bibliography("kilder.bib", title:none, style:"sop-stil.csl")
 
 #pagebreak()
 = Bilag
@@ -244,6 +243,7 @@ plt.show()
 ```
 ]<bilag_3dgrafer>
 \
+#pagebreak()
 #bilag(
   caption: [Datagenereringsscript i Python (`data_genering.py`)],
 )[
@@ -293,6 +293,7 @@ plt.legend()
 plt.show()
 ```]<bilag_datagen>
 \
+#pagebreak()
 #bilag(
   caption: ["Config fil til fælles variabel"],
 )[
@@ -320,10 +321,8 @@ def theta_init(X, low=-10, high=10):
     return np.random.uniform(low, high, (X.shape[1], 1))
     
 def compute_cost(X, y, theta):
-    #Samlet kvadratsum; X matrixmultipliceret med vægte (theta) minus y-værdi
+    #Samlet kvadratsum af afvigelserne mellem modellens forudsigelser (X @ theta) og de observerede outputværdier (y)
     return float(np.sum((X @ theta-y)**2))
-#a og b er de vægte som modellen skruer på, de ligger i X som X[0] og X[1], y er den sidste kolonne med y-værdierne
-# cost bliver beregnet via. 
 
 def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
     # --Henter vektordataen og lægger dem i nye variable--
@@ -344,17 +343,14 @@ def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
 
 
     for _ in range(iterations):
-        #X.dot(theta) el. X @ theta = modellens gæt, der ganges første kolonne med a/X.[0] og derefter anden kolonne med b/X.[1] 
+        #X @ theta = modellens forudsigelser: første kolonne (x) ganges med theta[0], anden kolonne (y) med theta[1], og produkterne lægges sammen. Minus outputværdier (y) giver residualerne
         error = X @ theta - y
         gradients = (2/m)*(X.T @ error)
         theta -= learningrate * gradients
 
         cost_list.append(compute_cost(X,y,theta))
-        #print(cost_list)
         a_his.append(theta[0])
         b_his.append(theta[1])
-        #y_pred = X.dot(theta)
-        #cost_value = 1/(2*len(y))*((y_pred - y)**2)
       
     print(f"Kørsel ved støj = {NOISE}")
     print("Vægte: a:", theta[0], "b", theta[1])
@@ -368,12 +364,12 @@ def gradient_descent(X, y, iterations=Iterations, learningrate = alpha):
     #Returnerer de nødvendige værdier
     return theta, a_his, b_his, cost_list
 
-#Henter data fra csv filen, kører hver iteration så det hele tiden er opdateret
+#Henter det seneste datasæt fra csv filen ved hver kørsel af programmet
 data = pd.read_csv(Path(__file__).with_name("data.csv"))
 X = data[["x", "y"]].to_numpy(dtype=float)
 y = data["z"].to_numpy(dtype=float)
 
-#Kør gradient descent og modtag givne værdier fra funktionen
+#Kører gradient descent og gemmer de returnerede vægte samt historik over parametre og loss
 theta, a_his, b_his, cost_list = gradient_descent(X,y)
 
 # --Tegn loss landskab --
@@ -382,9 +378,9 @@ theta, a_his, b_his, cost_list = gradient_descent(X,y)
 a_span = np.linspace(-10, 10, 100)
 b_span = np.linspace(-10, 10, 100)
 A, B = np.meshgrid(a_span, b_span)
-# https://numpy.org/doc/stable/reference/generated/numpy.meshgrid.html 
-#Beregning af loss for alle kombinationer af a og b
-#Tomt 100x100 array, til at gemme hvert vægtpar
+
+#Beregner forudsigelser (a*x+b*y) for alle m datapunkter i et 100x100 (a,b)-punkter via. 3D broadcasting
+# summerer derefter de kvadrerede residualer over datapunkterne til et 100x100 gitter.
 y_pred_grid = (
     X[:, 0, None, None] * A[None, :, :]
     + X[:, 1, None, None] * B[None, :, :]
@@ -406,3 +402,12 @@ ax.set_title(f"Loss-landskab ved alpha = {alpha}")
 plt.show()
 ```
 ]<GD_py_algoritme>
+
+#pagebreak()
+#bilag(
+  caption: ["Visualisering af transponering af X"],
+)[
+  \
+  $ X = mat(x_1, y_1; x_2, y_2; dots.v, dots.v; x_m, y_m) $ 
+  $ X.T = mat(x_1, x_2, dots.h x_m; y_1, y_2, dots.h y_m) $
+]<transponeringX>

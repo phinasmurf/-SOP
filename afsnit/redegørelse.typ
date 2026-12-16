@@ -156,7 +156,10 @@ Dette bliver generelle formel for mindste kvadraters metode med to parametre som
 
 == Matematikken bag Gradient Descent
 Gradient Descent er den mest basale optimeringsalgoritme. Den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig minimum. Til forskel af at finde ekstrema analytisk, er at gradient descent har en numerisk tilgang som kun bruger førsteordens partielle afledte. Dette gør algoritmen meget hurtigere og den undgår ressourcekrævende beregninger af anden ordens partielle afledte. Det er en simpel, effektiv og anerkendt metode til at fit lineære modeller. Gradient descent formlen ser således ud:
-$ x_(n+1) = x_n - alpha gradient f(x_n) $
+#math.equation(block: true, numbering: "(1)")[
+  $ x_(n+1) = x_n - alpha gradient f(x_n) $
+] <GD_MATH>
+
 Her er $x_n$ den nuværende værdi, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learningrate, der tages hen mod minimum og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. Der står minus i formlen da gradienten peger i den retning hvor funktionen vokser mest, ved at trække den fra bevæger algoritmen sig modsat, altså i den retning hvor funktionen aftager mest hvilket er vejen til minimum.  \ 
 
 Gradient descent starter med en tilfældig værdi for $x$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at der er fundet et minimum. 
@@ -165,6 +168,7 @@ Gradient descent starter med en tilfældig værdi for $x$ og beregner derefter g
 Loss funktionen bruges i maskinlæring til at vurdere hvor godt en model passer til data. Jo mindre loss funktionen er, desto tættere på minimum. Gradient descents mål er at minimere loss funktionen, man vil altså gerne komme så tæt på at alle kvadrater for hvert datapunkt er lig 0. Alt efter hvilken model man vil tilpasse sin data til, bruges forskellige loss funktioner. Men da der i denne opgave arbejdes med lineær modeller, bruges mindste kvadraters loss funktion, se @MK_LF. 
 
 === Begrænsninger med Gradient Descent
-Selvom Gradient descent er en effektiv metode til at minimere loss funktionen for lineære modeller, så har den flere begrænsninger. En af de vigtigeste ting er at den er meget følsom overfor learningrate, $alpha$. Ved for lille learningrate konvergerer gradient descent rigtig langsomt, og bruger unødvendig tid og iterationer. Derimod ved en for stor learning rate risikerer man divergens, hvor gradient descent "hopper" over minimum. Gradient descent laver altså overshoot, og risikerer aldrig at ramme minimum, hvilket kort undersøges i analysen @medium_alpha .  \
-Yderligere kan gradient descent ikke nødvendigvis finde det globale minimum. Den tager kun et skridt mod et minimum, uden at vide om det er lokalt eller globalt. Derfor findes der flere variationer af den basale gradient descent, som har fokus på f.eks. at lede efter globale minimum. På den måde kan startgættet for startværdien blive afgørende for algoritmens evne og mulighed for at finde globalt minimum.
+Selvom Gradient descent er en effektiv metode til at minimere loss funktionen for lineære modeller, så har den flere begrænsninger. En af de vigtigeste ting er at den er meget følsom overfor learningrate, $alpha$. Ved for lille learningrate konvergerer gradient descent rigtig langsomt, og bruger unødvendig tid og iterationer. Derimod ved en for stor learning rate risikerer man divergens, hvor gradient descent "hopper" over minimum. Gradient descent laver altså overshoot, og risikerer aldrig at ramme minimum, hvilket kort undersøges i analysen @IBM_GD .  \
+
+Yderligere er gradient descent ikke garanteret at finde det globale minimum, da den kan sætte sig fast i et lokalt minimum eller et saddelpunkt, hvor gradienten er nul. Startgættet kan derfor blive altafgørende for resultatet, hvilket er grunden til, at der findes videreudviklinger af den basale algoritme.
 Endelig kræver gradient descent, at funktionen er differentiabel. Rammes et punkt, hvor funktionen ikke er differentiabel, som ved et knæk, eksisterer gradienten ikke og algoritmen kan ikke beregne et nyt skridt.

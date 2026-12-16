@@ -77,6 +77,7 @@ b_span = np.linspace(-10, 10, 100)
 A, B = np.meshgrid(a_span, b_span)
 # https://numpy.org/doc/stable/reference/generated/numpy.meshgrid.html 
 #Beregning af loss for alle kombinationer af a og b
+
 #Tomt 100x100 array, til at gemme hvert vægtpar
 y_pred_grid = (
     X[:, 0, None, None] * A[None, :, :]

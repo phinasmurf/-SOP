@@ -113,3 +113,27 @@ De høje og stigende høje værdier for tabsfunktionen skyldes
 Det høje værdier skyldes det og det. Så selvom kvadratsummen er høj, betyder det ikke at loss-funktioen noget.
 Hvert datapunkt bidrager med støj i anden til kvadrattsummen, med 100 punkter når det, for antal støj i anden ganget ,ed antal datapunkter bliver minimums kvadrat indsæt formel lav test
 Også derfro mere støj, outliers bliver straffet mere
+
+--------- Vigtigt med kvadratsum y-akse til mundtlig -----------
+Målet er at minimere de kvadrerede afvigelsers sum så tæt på $0$ som overhoved muligt. I alle grafer ligger kvadratsummen fra $ tilde 400$ ved minimum, se @lf_0.01 til $ tilde 0.96 dot 10^6$ ved minimum, se @lf_stoj100test4. Det er ikke muligt at få en kvadratsum på $0$ så længde datapunkterne har en smule støj. Hvert datapunkt, i analysen $n = 100$, bidrager med støj i anden til kvadratsummen. Altså:
+$ n dot "støj"^2 = "minimums-kvadratsum" $
+De høje og stigende værdier for tabsfunktionen skyldes derfor den stigende mængde støj, som simpelthen skubber tabsfunktionens minimum. Heraf ses det at ved $100$ datapunkter med en støj på $2$ som i @lf_0.01 fås mindste kvadratsum på:
+$ 100 dot 2^2 = 400 $
+En høj kvadratsum betyder altså ikke en dårlig optimering.
+
+---- ERROR MATRIX ---
+$ "error" = mat(e_1; e_2; dots.v; e_m) $ 
+----- 3D broadcasting -------
+AI def:
+3D broadcasting i Python (typisk i NumPy) er den mekanisme, der lader dig lave elementvise regneoperationer på arrays med forskellige former, når mindst ét af dem ender i (eller bliver udvidet til) 3 dimensioner – uden at kopiere data fysisk i hukommelsen,
+Det betyder, at programmet beregner én samlet fejl for hvert muligt parameterpar ((a,b)) på gitteret.
+
+A og B beskriver 100 værdier for hver parameter, altså (100 \times 100 = 10.000) kombinationer.
+For hver kombination beregnes modellens forudsigelse for alle datapunkter: (a x_i + b y_i).
+Residualet er forskellen mellem forudsigelsen og den observerede værdi (z_i).
+Residualerne kvadreres og lægges sammen over datapunkterne:
+[
+L(a,b)=\sum_i (a x_i+b y_i-z_i)^2
+]
+
+I NumPy-arrayet ligger datapunkterne langs den første dimension. Derfor betyder axis=0, at der summeres hen over datapunkterne, mens de to dimensioner for (a) og (b) bevares. Resultatet er et 100×100 loss-gitter: én loss-værdi for hver kombination af (a) og (b). Det er det landskab, der vises i grafen i GD_multi.py.

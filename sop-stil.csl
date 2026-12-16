@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="display-and-sort" default-locale="da-DK">
+  <info>
+    <title>Chicago Author-Date (Dansk SOP med noter)</title>
+    <id>http://example.com/styles/sop-chicago-author-date-notes</id>
+    <updated>2026-12-16T12:00:00+00:00</updated>
+  </info>
+
+  <locale xml:lang="da">
+    <terms>
+      <term name="no date" form="short">u.å.</term>
+      <term name="accessed">lokaliseret</term>
+    </terms>
+  </locale>
+
+  <!-- Forfatter i litteraturliste: Efternavn, Fornavn -->
+  <macro name="author-bib">
+    <names variable="author">
+      <name name-as-sort-order="first" and="text" delimiter=", " delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- Forfatter i teksthenvisning: Efternavn -->
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- Årstal i teksthenvisning (inkl. u.å. og a/b ved dubletter) -->
+  <macro name="year-cite">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+        <text variable="year-suffix"/>
+      </if>
+      <else>
+        <group delimiter="-">
+          <text term="no date" form="short"/>
+          <text variable="year-suffix"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- Årstal i litteraturliste -->
+  <macro name="year-bib">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+        <text variable="year-suffix"/>
+      </if>
+      <else>
+        <group delimiter="-">
+          <text term="no date" form="short"/>
+          <text variable="year-suffix"/>
+        </group>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- Dag og måned (hvis angivet) -->
+  <macro name="day-month">
+    <date variable="issued">
+      <date-part name="day" suffix=". "/>
+      <date-part name="month"/>
+    </date>
+  </macro>
+
+  <!-- Lokaliseringsdato (fra urldate i BibTeX), vises på ny linje under linket -->
+  <macro name="accessed-date">
+    <choose>
+      <if variable="accessed">
+        <group display="block" delimiter=": ">
+          <text term="accessed" text-case="capitalize-first"/>
+          <date variable="accessed">
+            <date-part name="day" suffix=". "/>
+            <date-part name="month" suffix=" "/>
+            <date-part name="year"/>
+          </date>
+        </group>
+      </if>
+    </choose>
+  </macro>
+
+  <!-- Sorteringsnøgle for år -->
+  <macro name="year-sort">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </if>
+      <else>
+        <text term="no date" form="short"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- Teksthenvisninger: Chicago author-date -->
+  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <group delimiter=" ">
+          <text macro="author-short"/>
+          <choose>
+            <if variable="issued">
+              <text macro="year-cite"/>
+            </if>
+          </choose>
+        </group>
+        <choose>
+          <if variable="issued" match="none">
+            <text macro="year-cite"/>
+          </if>
+        </choose>
+        <text variable="locator"/>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- Litteraturliste: Chicago author-date + lokaliseringsdato + kildekritisk note -->
+  <bibliography hanging-indent="true" et-al-min="11" et-al-use-first="7" entry-spacing="0">
+    <sort>
+      <key macro="author-bib"/>
+      <key macro="year-sort"/>
+      <key variable="title"/>
+    </sort>
+    <layout>
+      <group delimiter=". " suffix=".">
+        <text macro="author-bib"/>
+        <text macro="year-bib"/>
+        <text variable="title" quotes="true"/>
+        <text macro="day-month"/>
+        <text variable="URL"/>
+      </group>
+      <text macro="accessed-date"/>
+      <text variable="note" display="block" font-style="italic" prefix="Kildenote: "/>
+    </layout>
+  </bibliography>
+</style>

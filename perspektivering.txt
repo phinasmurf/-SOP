@@ -62,3 +62,15 @@ definer optimering
 to paramtre / millioner dtaa
 
 handler om at se mønster
+
+
+ https://medium.com/data-science/building-a-deep-learning-model-using-keras-1548ca149d37  
+
+ --------- Vigtige noter -----------
+ *Men hvad er god optimering?*
+hvilket er derfor modeller testes på uset data
+
+- * Hav fokus på at vende tilbage til multivariable funktioner, relevans*
+Ud fra redegørelsen vides det også at gradienter kan være lige så store som man har parametre, på det punkt er der ikke forskel på 2 til tusinde parametre-
+
+(*Hesse matricen, nævnes ik umiddelbart i redegørelsen*)
