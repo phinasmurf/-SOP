@@ -116,8 +116,9 @@ H.C. Ørsted Gymnasium \
 Sidetal: \
 Antal tegn:
 
-#image( "/img/forsideimg.png", width: 80%
-) \
+#image( "/img/forsideimg.png", width: 80%,
+
+)[ @ll_stoj100], \
 ]
 
 #pagebreak()
@@ -251,54 +252,45 @@ import numpy as np
 import matplotlib.pyplot as plt 
 from pathlib import Path
 import pandas as pd
+from config import NOISE
 
 #Definerer de originale parametre 
 a = 5
 b = 2
 
-#Indstillinger
+#Antal datapunkter
 n = 100
-noise_std = 3
 
-#Generer inputdata for x værdierne 
-x_1 = np.random.uniform(-5, 5, n)
-x_2 = np.random.uniform(-5, 5, n)
+#Generer inputdata for x,y værdierne 
+x = np.random.uniform(-5, 5, n)
+y = np.random.uniform(-5, 5, n)
 
-#Ideel y-værdi
-y_ideal = a*x_1+b*x_2
+#Ideel z-værdi
+z_ideal = a*x+b*y
 
 #-----------------Støj genering---------------
-noise =  np.random.normal(0, noise_std, n)
-y_data = y_ideal + noise
+noise =  np.random.normal(0, NOISE, n)
+z_data = z_ideal + noise
 
 # Pakker data til algoritmen
-X = np.column_stack((x_1, x_2))
+#X = np.column_stack((x, y))
 
-#Gemmer data til csv fil som GD_milti kan læse
+#Gemmer data til csv fil som GD_multi kan læse
 pd.DataFrame({
-    "x1":x_1,
-    "x2":x_2,
-    "y": y_data
+    "x":x,
+    "y":y,
+    "z": z_data
 }).to_csv(Path(__file__).with_name("data.csv"), index=False)
 
 #Visualiser data
-plt.scatter(range(n), y_ideal, label="Ideelle værdier")
-plt.scatter(range(n), y_data, label="Data med støj")
+plt.scatter(range(n), z_ideal, label="Ideelle værdier")
+plt.scatter(range(n), z_data, label="Data med støj")
+
 plt.xlabel("Observation")
 plt.ylabel("y")
+plt.title(f"Støj = {NOISE}")
 plt.legend()
 plt.show()
-
-#Visualiser den oprindelige funktion
-#plt.plot(X, y_ideal, label="Oprindelig funktion")
-#plt.scatter(X, y_data, color="red", label="Generede data")
-#
-#plt.xlabel("x")
-#plt.ylabel("y")
-#plt.title("Generede data ud fra andengradspolynomie")
-#plt.legend()
-#plt.grid()
-#plt.show()
 ```]<bilag_datagen>
 \
 #bilag(
@@ -323,7 +315,7 @@ from config import NOISE
 Iterations = 30
 alpha = 0.01
 
-def theta_init(X, low=-10, high=-5):
+def theta_init(X, low=-10, high=10):
     #Theta er parametrene; theta[0]=a & theta[1]=b
     return np.random.uniform(low, high, (X.shape[1], 1))
     
