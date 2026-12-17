@@ -8,8 +8,13 @@ Hvor $a, b, c$ er vores parametre, eller konstanter. $x, y$ er vores variable. V
   caption: [3D graf af funktion f(x,y)],
 ) <3d>
 
+Det skyldes at der skal bruges to akser til de to uafhængige variable, og en akse til funktionsværdien. Funktionsværdien er z-aksen, også skrevet $f(x,y)$, og  afbildes oftest lodret opad, således at $z = f(x,y)$. 
 3.1
 men her er det i én bestemt retning ad gangen. Det er det partielle afledte, altså retningshældningen, for en af variablerne i en bestemt retning. Med andre ord, er den partielle afledte altså differentiationen af en af variablerne mens de andre variabler holdes konstante.
+ For en funktion af en variabel kræver det, at differentialkvotienten har en entydig og endelig grænseværdi, når vi lader $h$ gå mod nul: 
+$ f'(x_0) = display(lim_(h->0)) (f(x_0 + h)-f(x_0))/h $ 
+Her er $x_0$ det valgte punkt at differentiere og $h$ er skridtlængden langs x-aksen. *Dette kan også beskrives som en glat graf, uden knæk, når funktionen plottes, se @graf-xy. 
+ FJERN *
 
 Dette kan visualiseres med snitkurver. En snitkurve er en plan som er parallel med enten x- eller y-aksen i en given funktion, skæringen mellem planen og funktionen kaldes snitkurven. Dette kan ses på @snitkurve
 
@@ -45,11 +50,16 @@ Regression er en analyse metode til at finde den bedste model og/eller funktion 
 4.2 
 - Hvordan opstilles en kvadratsums funktion
 - Hvordan kan man minimere den vha. differentation 
+Ved mindste kvadraters metode opstilles en anden funktion end den vi arbejder med, da det nu er parametrene som er i fokus. Hvis vi f.eks. ønsker at finde værdien for en funktion af en parameter, $g(x)=a$, så er fremgangsmåden følgende; vi starter med at finde summen af alle kvadrerede afvigelser mellem de målte data og funktionen, her er det så kun a vi kan ændre på for at gøre funktionen mindre:
+$ q(a) = (g(1)-"data"_1)^2 + (g(2)-"data"_2)^2 + (g(3)-"data"_3)^2 $
+Heraf kan $g(1), g(2) "&" g(3)$ skrives som a, hvilket er defineret ovenover ved $g(x)=a$. $1,2,3$ er tre eksempel datapunkter med tilhørende målte værdier; $"data"_1, "data"_2, "data"_3$. Så vil vi gerne differentiere funktionen, fordi vi ønsker at minimere funktionen da det er det som giver den bedst mulige funktion @fb2013. Vi differentierer funktionen og sætter den lig nul, ligesom da vi skulle finde minima af en funktion af flere variable. Nu gør vi det så kun med en variabel og med en førsteordens differentiation, men tanken bag er lidt det samme. Ved at løse:
+$ q'(a) = 0 $
 
 4.3
 - Hvordan udvides mindste kvadrats metode til funktioner af flere variable
 - Hvordan bliver afvigelsen en funktion af flere variable
 - skriv evt. til hver def. at der er n muligheder
+Dette bliver generelle formel for mindste kvadraters metode med to parametre som skal optimeres. $q$ bliver til en funktion af parametrene $a_1, a_2$ fordi datapunkterne $x_1, y_1$ er faste konstanter. Her er $q(a_1, a_2)$ funktionen, n er antal datapunkter, $i = 1$ betyder at summationen starter ved datapunkt 1, altså $y_1 "og" x_1$ og til sidst er $(y_i - g(x_i))^2$ kvadrerede afvigelse for det i'te punkt @sum_kvadrat_afvigelser. 
 
 
 4 == Adam 
@@ -64,6 +74,12 @@ Yderligere, er gradient descent ikke garanteret at finde
 - local minimum er issue
 - differntiavle funktioner kun
 - Med god alpha, er spørgsmålet ikke om den når minimum, spørgsmålet er om det er det globale minimum
+
+
+En af de vigtigeste ting er at den er meget følsom overfor learningrate, $alpha$. Ved for lille learningrate konvergerer gradient descent rigtig langsomt, og bruger unødvendig tid og iterationer. Derimod ved for stor learningrate risikerer man divergens, hvor gradient descent "hopper" over minimum. Gradient descent laver altså overshoot, og risikerer aldrig at ramme minimum, hvilket kort undersøges i analysen @IBM_GD .  \
+
+Yderligere er gradient descent ikke garanteret at finde det globale minimum, da den kan sætte sig fast i et lokalt minimum eller et saddelpunkt, hvor gradienten er nul. Startgættet kan derfor blive altafgørende for resultatet, hvilket er grunden til, at der findes videreudviklinger af den basale algoritme.
+Endelig kræver gradient descent, at funktionen er differentiabel. Rammes et punkt, hvor funktionen ikke er differentiabel, som ved et knæk, eksisterer gradienten ikke og algoritmen kan ikke beregne et nyt skridt.
 
 
 

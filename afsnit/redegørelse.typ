@@ -2,173 +2,164 @@
 #set text(lang: "da")
 
 = Redegørelse for funktioner af flere variable
-En funktion af flere variable, også kaldet en multivariabel funktion, er funktioner der har mere end én uafhængig variabel @webmat_multi. I en klassisk funktion afhænger funktionsværdien kun af en enkelt variabel, nemlig x-værdien. Altså: $ y = f(x) $ 
-Man har kun et input og et output, hvilket kan visualiseres i et koordinatsystem med to dimensioner, nemlig x-aksen og y-aksen. Se @graf-xy med graf for $f(x)=x^2$. Se @bilag_2dgrafer for programmet der visualisere den 2 dimensionelle graf.
+En funktion af flere variable, også kaldet en multivariabel funktion, er funktioner der har mere end én uafhængig variabel @webmat_multi. En klassisk én variabel funktions graf med 2 dimensioner er illustreret i @graf-xy. Se @bilag_2dgrafer for programmet der visualisere den 2 dimensionelle graf.
 #figure(
-  image("/img/graf_x_y.png", width: 60%),
+  image("/img/graf_x_y.png", width: 50%),
   caption: [x,y-plot af $f(x)=x^2$],
 ) <graf-xy>
-\ Tages der udgangspunkt i funktioner af to variable, $f(x,y)$, så kræver det et tredimensionelt koordinatsystem for at kunne tegne grafen. Det skyldes at der skal bruges to akser til de to uafhængige variable, og en akse til funktionsværdien. Funktionsværdien er z-aksen, også skrevet $f(x,y)$, og  afbildes oftest lodret opad, således at $z = f(x,y)$. I modsætning til grafen for en funktion af en variable der danner en kurve i planen, danner grafen for en funktion af to variable en flade i rummet. Det tredimensionelle rum er visualiseret i @graf-xyz med graf for $f(x,y) = x^2 + y^2$. Se @bilag_3dgrafer for programmet der visualiserer de 3 dimensionelle grafer.
+\ Tages der udgangspunkt i funktioner af to variable, $f(x,y)$, kræves der et tredimensionelt koordinatsystem til at illustrere planen. I modsætning til grafen for en funktion af én variabel der danner en kurve i planen, danner grafen for en funktion af to variable en flade i rummet. Rummet med fladen er visualiseret i @graf-xyz . Se @bilag_3dgrafer for programmet der visualiserer 3D-grafer.
 #figure(
-  image("/img/graf_x_y_z.png", width: 60%),
+  image("/img/graf_x_y_z.png", width: 50%),
   caption: [x,y,z-plot af $f(x,y)=x^2+y^2$],
 ) <graf-xyz>
-Det er let at se på grafen her hvor minimummet for funktionen ligger, men det er ikke lige så let, når funktionen har flere variable eller når vi skal undersøge hvordan den ændrer sig i forskellige retninger. Derfor bruges differentiation af flere variable til at bestemme hældninger og steder hvor der potentielt er et minimum eller maksimum.
+
+Grafisk er det let at se minimum, men ved flere variable bliver det sværere, derfor bruges partiel differentiation til at undersøge hældninger.
 
 == Differentiation af funktioner af flere variable
-Når vi differentiere en funktion af en variable, vil vi finde hældningen i et bestemt punkt. For en funktion af en variabel kræver det at differentialkvotienten har en entydig og endelig grænseværdi når vi lader skridtene gå mod nul: 
-$ f'(x_0) = display(lim_(h->0)) (f(x_0 + h)-f(x_0))/h $ 
-Her er $x_0$ det valgte punkt at differentiere og $h$ er skridtlængden langs x-aksen. Dette kan også beskrives som en glat graf, uden knæk, når funktionen plottes, se @graf-xy. 
-
-Når der arbejdes med en funktion af flere variable, er målet stadig at undersøge hældningen. Men i stedet for hældningen i et bestemt punkt, undersøges den i én bestemt retning ad gangen. Det gøres ved brug af partielle afledte, hvor man lader en variabel ændrer sig og holder de andre konstante. Det kan visualiseres gennem en snitkurve, som er skæringskurven mellem grafen for funktionen og et plan, hvor $x$ eller $y$ holdes konstant, se @snitkurve. En snitfunktion til snitkurven for konstant $y_0$ er den funktion hvor og vi lader x-variere. Altså $g(x)=f(x,y_0)$ @aimat_snit. Tilsvarende ved konstant $x_0$ og vi lader y variere får man snitfunktionen $h(y)=f(x_0,y)$. Hvis vi derefter vil finde hældningen langs snitkurven differentieres snitfunktionen.
+Hvor differentiationen af en funktion af én variabel bestemmer hældningen i et punkt (forudsat at grafen er glat uden knæk), undersøges hældningen ved funktioner af flere variable i én akseretning ad gangen. Det gøres via partielle afledte, hvor man lader den variabel man differentierer med hensyn til ændre sig og holder de andre konstante. Differentiation af partielle afledede sker med samme regneregler som for differentiation af én variabel. Det kan visualiseres gennem en snitkurve som er skæringskurven mellem grafen for funktionen og et plan hvor $x$ eller $y$ holdes konstant, se @snitkurve.
 
 #figure(
-  image("../img/snitkurve.png", width: 80%),
+  image("../img/snitkurve.png", width: 50%),
   caption: [Snitkurve af funktionen $f(x,-2) = 2⁢x^2−6⁢𝑥−3$, @aimat_snit]
 ) <snitkurve>
-På figuren ses en funktion af flere variable afbidlet i rummet med en lyserød flade. Den blå 2 dimensionelle plan er snittet i grafen ved en konstant $y = -2$, den sorte kurve er selve snitkurven, hvor det sorte punkt er der man kan finde hældningen langs kurven.
+På figuren ses en funktion af flere variable afbidlet i rummet med en lyserød flade. Den blå to dimensionelle plan er snittet i grafen ved $y = -2$, den sorte kurve er selve snitkurven, hvor det sorte punkt er der man kan finde hældningen langs kurven. Fastholdes $y = y_0$ eller $x = x_0$, fås snitfunktionerne $h(y)=f(x_0,y)$ og $g(x)=f(x,y_0)$ @aimat_snit, hvis afledede giver hældningen langs snitkurven.
 
-Notationen for første ordens partielle afledede af $f(x,y)$ med hensyn til henholdsvis $x$ og $y$ skrives som: 
-$ frac(partial , partial x) f(x, y) = f_x (x,y) $ 
-$ frac(partial , partial y) f(x, y) = f_y (x,y) $
-Her kaldes $partial$ for et blødt d. Når man differentiere en funktion af flere variable bruges de samme regneregler som for differentiation af en variabel. Yderligere, når de partielle afledede funktioner $f_x (x,y)$ og $f_y (x,y)$ er veldefineret i alle punkter i et givent område, så er de i sig selv funktioner af to reelle variable @aau2018. 
+Notationen for førsteordens partielle afledede af $f(x,y)$ med hensyn til henholdsvis $x$ og $y$ skrives som: 
+#math.equation(block: true, numbering: "(1)")[
+  $ frac(partial , partial x) f(x, y) = f_x (x,y) ,quad  
+   frac(partial , partial y) f(x, y) = f_y (x,y) $
+] <fo_pa>
 
-Snitfunktionen $g(x) = f(x, y_0)$ fra tidligere giver en funktion langs et bestemt snit, men den partielle afledte $f_x (x,y)$ er en generel funktion der viser hældningen i $x$-retningen for vilkårlige $(x,y)$ punkter hvor $y$ er konstant under differentiationen. \ 
+$partial$ kaldes for et blødt d. Forskellen på snitfunktioner og partielt afledede er at snitfunktionen $g(x) = f(x, y_0)$ kun gælder for ét fast snit, angiver den partielle afledte $f_x (x,y)$ generelt hældningen i $x$-retningen i ethvert punkt $(x,y)$.
 
-Et eksempel på en funktion af to variable kunne være $f(x,y) = x^2 + y^2$. Heraf kan vi finde snitfunktion hvor $y_0 = 2$:
-$ f(x,2) = g(x) = x^2 + 4 $ 
+For at illustrere, at snitfunktionens afledede svarer til den partielle afledte i snittet, ses: $f(x,y) = x^2 + y^2$ ved $y_0 = 2$:
+$ g(x) = f(x,2) = x^2 + 4 arrow.double g'(x) = 2x quad "og" quad f_x (x,y) = 2x $ 
+De giver altså samme resultat ved bestemt $y_0$ eller $x_0$.
 
-Differentierer vi snitfunktionen får vi hældningen i det givne snit:
-$ g'(x) = 2x $
-Hvis vi derimod finder den partielle afledte med hensyn til x, får vi:
-$ (partial)/(partial x) f(x,y)= f_x (x,y) = 2x $
-De giver altså begge $2x$ da den ikke afhænger af $y$. Men snitfunktionen er knyttet til en bestemt værdi af $y$ hvor partielle afledte gælder for hele funktionen.
+Er de to førsteordens partielle afledede i @fo_pa veldefinerede i alle punkter i et givent område, er de selv funktioner af to reelle variable. Ved at differentiere dem partielt endnu en gang fås de fire andenordens partielle afledede, som noteres @aau2018:
+#math.equation(block:true, numbering: "(1)")[
+  $ f_"xx" (x,y) = (partial^2 f) /(partial x^2)(x,y), quad f_"yy" (x,y) = (partial^2 f) /(partial y^2)(x,y) $
+  ]<rene_anden>
 
-Det er også muligt med funktioner af flere variable at finde anden ordens partielle afledte. Ved at kigge på  Ved første ordens partielle afledte får vi to nye differentierede funktioner som set ovenfor:
-$ (partial f)/ (partial x) "&" (partial f)/ (partial y)  $
+#math.equation(block:true, numbering: "(1)")[
+  $ f_"xy" (x,y) = (partial^2 f) /(partial y partial x)(x,y), quad f_"yx" (x,y) = (partial^2 f) /(partial x partial y)(x,y) $
+]<blandede_anden>
 
-Ved at differentiere første ordens partielle afledte af en funktion med to variable får man fire ny funktioener som noteres @aau2018:
-$ f_"xx" (x,y) = (partial^2 f) /(partial x^2)(x,y) $
-$ f_"xy" (x,y) = (partial^2 f) /(partial y partial x)(x,y) $
-$ f_"yx" (x,y) = (partial^2 f) /(partial x partial y)(x,y) $
-$ f_"yy" (x,y) = (partial^2 f) /(partial y^2)(x,y) $
-Man differentierer altså først mht. den ene variabel (den ene partielle afledte) og derefter med den variabel. For kontinuerte funktioner bliver $f_"xy" (x,y) = f_"yx" (x,y)$. Ved bare tre parametre får man $3^2$ anden partielle afledte, hvilket hurtigt opskaleres ved flere parametre.
+*I @rene_anden ses de rene og i @blandede_anden ses de blandede andenordens partielle afledede. Når de blandede afledede er kontinuerte, gælder $f_"xy" (x,y) = f_"yx" (x,y)$ @aau2018. For en funktion af $n$ variable findes $n^2$ andenordens partielle afledte (fx $3^2 = 9$ ved tre variable), så antallet vokser hurtigt med antallet af variable. menneskelig gør* Andenordens partielle afledede bruges til at se hvordan en hældning hælder.
 
-Netop fordi førsteordens partielle afledte selv er funktioner af to reelle variable, bliver det muligt at finde de partielle afledte af anden orden. Vi kommer nærmere ind på anden ordens partielle afledte når vi snakker om maksima og minima. \
-Så partielle afledte bruges altså til at finde hældningen i en bestemt retning, men det er ikke tilstrækkelig information til at finde et minimum eller maksimum. Derfor bruges gradienten, som er en vektor der kan beskrive i hvilken retning en hældning er.
+Da førsteordens partielle afledede er funktioner af to reelle variable, er det muligt at finde de partielle afledte af andenorden. Dette beskrives yderligere under afsnit om maksima & minima. \
+Dermed bruges partielle afledte til at finde hældningen i en bestemt retning, men for at finde minimum eller maksimum bruges gradienten. 
 
-== Gradienter 
-Gradienten af en funktion er en vektor som fortæller i hvilken retning funktionen vokser mest i et bestemt punkt. Gradienten er defineret af nabla-operatoren:
-$ nabla eq.triple (partial/(partial x), partial/(partial y)) $
-Gradienten tager et punkt á to input og giver en 2 dimensionel vektor. Så gradienten af en funktion er lig med vektoren med de partielle afledede @khan_gradient. For at finde gradient kræver det derfor at vi har de partielle afledte af vores givne funktion. 
-Gradienten for en given funktion $f(x,y)$ er således:
-$ nabla f(x, y) =  (partial/(partial x), partial/(partial y)) f(x,y) = (partial/(partial x)f(x,y), partial/(partial y)f(x,y) ) $
-Heraf får vi så at det første koordinat er funktionen partiel afledt med hensyn til x, og det andet koordinat er funktionen partiel afledt med hensyn til y. Nabla-operatoren findes i flere dimensioner end to. Ligeså mange variable man har til en funktion, så mange koordinater har gradienten @khan_gradient. Skrevet matematisk betyder det for en funktion: 
-$ f(x_1, x_2, ... , x_n) $ 
-At gradienten er:
+== Gradienten
+Gradienten af en funktion er en vektor bestående af funktionens partielle aflede, som peger i den retning hvor funktionen vokser mest i et givent punkt @khan_gradient. For en funktion af to variable $(x,y)$, skrives gradienten ved hjælp af nabla-operatoren $nabla$ som en todimensionel vektor:
+
+$ nabla f(x, y) = partial/(partial x)f(x,y), partial/(partial y)f(x,y)  $
+
+Her er første koordinat den partielle afledede med hensyn til $x$, og anden koordinat den partielle afledede med hensyn til $y$. Princippet kan generaliseres til en funktion $f(x_1, x_2, ... , x_n)$ med $n$ variable, hvor gradienten bliver en $n$-dimensionel vektor:
+
 $ gradient f_(x_1, x_2 dots x_n) = ((partial f)/(partial x_1), (partial f)/(partial x_2), ... , (partial f)/(partial x_n) ) $
-Forskellen på nabla-operatoren og gradienten er at gradienten er resultatet af at bruge nabla-operatoren på en funktion af flere variable @webmat_gradient. \
-Gradienten er en vektorer der viser hvilken vej funktionen vokser mest. Dette kan illustreres med et vektor felt, se @gradient_vektorfelt, hvor hver vektor svarer til gradienten forskellige punkter. Vektorerne er farvekoordineret således; jo mere rød, desto længere en vektor; jo mere blå, desto mindre vektor. Jo længere fra origo man kommer, desto stejlere bliver grafen hvilket afspejles i vektorerne.
+
+Gradientens retning og størrelse kan visualiseres genenem et vektorfelt i planen, hvor hver pil svarer til gradienten i det pågældende punkt, se @gradient_vektorfelt. Pilene er farvekodet efter længde, jo mere rød, desto længere vektor (stejlere graf) og jo mere blå, desto mindre vektor. For $f(x,y) = x^2 + y^2$ peger alle vektorerne væk fra origo og bliver længere væk fra midten, da fladen bliver mere stejl.
 
 #figure(
-  image("../img/gradients_as_vektors.png", width: 80%),
+  image("../img/gradients_as_vektors.png", width: 60%),
   caption: [Vektorfelt af gradienter ved $f(x,y) = x^2 + y^2$, @khan_gradientvektor]
 ) <gradient_vektorfelt>
 
-Bruger vi eksemplet $f(x,y) = x^2 + y^2$ får vi gradienten:
+For $f(x,y) = x^2 + y^2$ fås gradienten:
 $ nabla f(x,y) = (2x,2y) $
-Det er også muligt med eksemplet at se at et givent punkt vil give en vektor der peger væk fra origo, vi arbejder i punkt(1,1)
-$ nabla f(1,1) = ((partial f)/(partial x), (partial f)/(partial y))= (2dot 1,2 dot 1)=(2,2) $
-Vi får altså en vektor der peger væk fra origo. Det er også relativt let at forestille sig at jo længere væk fra origo vi kommer, jo længere bliver vektoren, samtidig med at vi kan se det i @graf-xyz.
-Længden af gradienten er defineret som normen af vektoren, og gradienten er nulvektoren i stationære punkter @baeldung_gradient. Dette skrives matematisk som:
-
+*I punkt $(1,1)$ giver $nabla f(1,1) = (2 dot 1,2 dot 1)$ - en vektor som peger væk fra origo. Ved at øge $x,y$ kan det let ses at vektoren bliver længere og gradienten deraf stejlere.
+Gradienten svarer til nulvektoren i et givent stationært punkt som  matematisk skrives @stationær: menneskelig gør*
 #math.equation(block: true, numbering: "(1)")[
   $ nabla f(x,y) = (0,0)  $
 ] <nulvektor_gradient>
 
 
 == Globale og lokale minima og maksima
-Ekstrema er en betegnelse for både minima og maksima. Når vi snakker om ekstrema i en funktion er det vigtigt at skelne mellem globale og lokale ekstrema. Et globalt minimum er det punkt hvor funktionen har den laveste værdi i hele sin mængde. Et lokalt minimum er derimod et punkt hvor funktionen har den laveste værdi i et bestemt område. Det samme gælder for globale og lokale maksima. 
+Ekstrema er en fælles betegnelse for minima og maksima, som inddeles i lokale og globale ekstrema. Et globalt minimum er det punkt hvor funktionen har den laveste værdi i hele sin definitionsmængde. Et lokalt minimum er derimod et punkt hvor funktionen har den laveste værdi i et bestemt område. Tilsvarende gælder for maksima. 
 
 === Lokale ekstrema 
-Skal der findes et lokalt ekstrema for en funktion af flere variable så bruges gradienten. Ved stationære punkter vides det at gradienten er lig med nulvektoren, se @nulvektor_gradient. Afgrænses et område funktionsmængden af en funktion, er det garanteret at finde et lokalt ekstrema. Dette kan findes ved at finde de punkter hvor gradienten er lig med nulvektoren. Det er samme analytiske tilgang som når man finder lokale ekstrema for funktioner af en variabel, hvor man finder punkter hvor differentialkvotienten er lig med nul. Man undersøger altså hvor tangentlinjen ikke hælder og dermed er flad @khan_partial_test. 
-Problemet med funktioner af flere variable er at man ikke udelukkende kigger efter maksimum eller minimum. Der kan også forekomme saddelpunkter, som er et punkt hvor hvis man går en vej er der lokalt maksimum, men vender man $90 degree $ og tager et skridt så er der lokalt minimum, se @saddle-point. I origo, punkt $(0,0)$, midt på fladen bøjer funktionen opad langs x-aksen, lokalt minimum. Men fladen bøjer nedad langs y-aksen, lokalt maksimum.
-Ved at finde de stationære punkter er der nu indblik i hvor funktionen er flad, men som ved en variabel er dette stadig ikke nok. Man undersøger derfor hvordan de omkringliggende punkter hælder.
-
+Lokalt ekstrema for en funktion af flere variable findes ved brug af gradienten. Ved at sætte gradienten lig med nulvektoren findes  punkter hvor tangentplanen er flad, altså stationære punkter som i @nulvektor_gradient, hvilket svarer til $f'(x) = 0$ ved én variabel.
+Ved stationære punkter findes maksimum og minimum. I modsætning til funktioner af én variabel forekommer der saddelpunkter, som er et punkt der har lokalt minimum i en retning men lokalt maksimum i en anden. I origo på @saddle-point bøjer fladen opad langs x-aksen, men nedad langs y-aksen.
 #figure(
-  image("../img/saddelpunkt.png", width: 60%),
+  image("../img/saddelpunkt.png", width: 50%),
   caption: [Saddelpunkt af funktionen $f(x,y) = x^2-y^2$],
 ) <saddle-point>
+For analytisk at afgøre typen af det stationære punkt $(x_0, y_0)$ bruges andenordens partielle afledte, som svarer til $f''(x)$ ved én variabel, i formlen @khan_partial_test: 
 
-
-For at finde ud af analytisk om der er lokalt maksimum, minimum eller et saddelpunkt skal man finde anden ordens partielle afledte. Dette svarer til at man ved en variabel finder det punkt hvor differentialkvotienten er nul, hvorefter man differentiere en gang til. Her viser et positivt resultat at der er lokalt minimum og modsat viser et negativ resultat at der er lokalt maksimum. De anden ordens partielle afledte bruges altså til at finde ud af hvordan en hældning hælder. Man kan bla.a. bruge det som kaldes andens ordens partielle afledte test, der netop verificere hvordan et givent punkt hælder @khan_partial_test. 
-
-Man udregner for sin funktion af andens ordens partielle afledte denne formel:
 $ H = f_"xx" (x_0, y_0)f_"yy" (x_0, y_0) - (f_"xy" (x_0, y_0))^2 $
-Her samles $f_"xy" (x,y) $ og $ f_"yx" (x,y)$ til $(f_"xy" (x_0, y_0))^2$ som fortalt i differentiation af funktioner af flere variable. $(x_0,y_0)$ er det stationære punkt. Ud fra resultatet sammenligner man resultatet med 0. Hvis $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima. Her kigger man så på om $f_"xx"$ eller $f_"yy"$ er mindre end 0, så er der et lokalt maksimum. Hvis det derimod er højere end 0, så er der lokalt minima. Til sidst hvis H = 0, så har vi ikke nok information om funktion til at vide mere @khan_partial_test. Hvilket jo ligner metoden til at finde ud af hvordan en hældning hælder ved en variabel. \
+
+Da $f_"xy" = f_"yx" $ (som beskrevet ved @blandede_anden), kan det 
+samles til $(f_"xy" (x_0, y_0))^2$.
+
+Ved $H<0$ så er $(x_0,y_0)$ et saddelpunkt. Hvis $H>0$ så er $(x_0,y_0)$ enten maksima eller minima, hvorefter man kigger på værdien af $f_"xx"$. Ved $f_"xx" < 0$ er der lokalt maksimum, og ved $f_"xx" > 0$ er der lokalt minimum. Man kan også bruge $f_"yy"$ i stedet. Hvis $H = 0$ er der ikke nok information til at afgøre typen af stationært punkt @khan_partial_test. Dette ligner metoden ved én variable hvor ved $f''(x)$ afgører fortegnet om der er tale om minimum eller maksimum.
+Afgrænses et område funktionsmængden af en funktion, er det garanteret at finde et lokalt ekstrema. 
 
 === Globale ekstrema
-Målet med optimering er at finde et globalt ekstrema, men dette kan være svært at finde da der opstår lokale ekstrema. På en funktions hele mængde er det ikke garanteret at finde et globalt ekstrema, da funktionen kan uendelig mange bakker og dale. Metoden til at finde et globalt ekstrema er at finde alle lokale ekstrema og sammenligne dem, men det kan være svært og nogle gange umulig med komplicerede funktioner at gøre. Derfor bruges der i stedet optimeringsalgoritmer til at finde et globalt ekstrema, som er en numerisk tilgang til at finde et minimum eller maksimum.
+Målet med optimering er at finde det globale minimum. På en uafgrænset definitionsmængde er det ikke garanteret at der findes globalt ekstremum, da $"Vm"(f) = ]-infinity ; infinity[ $. Ydermere skal man analytisk ved en afgrænset definitionsmængde finde og sammenligne alle lokale minima. Hvilket hurtigt bliver uoverskueligt eller endda umulige ved komplekse funktioner med mange bakker og dale. Derfor bruges en numerisk tilgang ved hjælp af optimeringsalgoritmer til at finde globalt minimum
 
 = Optimeringsalgoritme
-I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. I fx billedgenkendelse, er der typisk mange tusinde eller millioner af input, altså variable, fremfor de to, $(x,y)$ som vi har arbejdet med. Man kan deraf forestille sig hvor kompliceret det er at skulle finde andens ordens partielle afledte af alle tusinde parametre og undersøge hvor funktionen har maksimum eller minimum. Yderligere i maskinlæring er der ikke en begrænset funktionsmængde. Den analytiske metode til at finde et ekstrema er derfor ikke en reel mulighed i den virkelig verdenen, da det ville tage for meget tid og ressourcer ift. en numerisk tilgang. Sådan en tilgang finder ikke eksakte værdier, men estimater som er tæt nok på. Optimeringsalgoritmer bygger på matematikken af multivariable funktioner med fokus på partielle afledte og gradienter. 
+I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. Maskinlærings-modeller har typisk tusindvis eller millioner af variable, hvilket gør det kompliceret og beregningsmæssigt uoverkommelig at finde alle ekstrema analytisk med andensordens partielle afledte. Derfor anvendes i praksis numeriske metoder, som er langt mere effektive og finder en tilstrækkelig præcis tilnærmelse af minimum. Optimeringsalgoritmer bygger på matematikken af multivariable funktioner med fokus på partielle afledte og gradienter. 
 
 == Lineær regression
-Regression er den måde man modellerer og undersøger sammenhænge mellem input og output på baggrund af data, for at forudsige nye værdier. Når vi specifikt arbejder med lineær regression, betyder det at vi bruger en lineær model som tolkning/forventning af det mønster vi kommer til at se i dataene. En linear model ser således ud:
-$ y = a x+b $
-I regressionen er det så a og b som parametre som vi skruer på for at få x og y til at have den bedste sammenhæng. Men hvad betyder bedst og hvordan definerer vi hvornår noget er godt? Vi kan vurdere om modellens parametre er gode vha. mindste kvadraters metode, som snakkes mere om i næste afsnit. For at vurdere funktionen er god, ser man på afvigelsen mellem vores forventede output og det faktiske output. Dette kaldes residualer og betegnes: $ r_i = y_i - hat(y)_i $ Her er $r_i$ afvigelsen mellem forventet output og faktiske output, $y_i$ er den observerede y-værdi ud fra datasættet og $hat(y)_i$ er den estimerede y-værdi ud fra modellen. Målet er altså at finde den model der beskriver et datasæt bedst. 
-
-== Mindste kvadrats metode
-Formålet med mindste kvadraters metode er at mindske residualet for hvert datapunkt. Man prøver altså at gøre summen af de kvadrerede lodrette afstande mellem datapunkterne og regressionslinjen mindst muligt, se @MKM @fb2013.
+Regression er  måden man modellerer og undersøger sammenhængen mellem input og output på baggrund af data, for at forudsige nye værdier. Ved lineær regression beskrives denne sammenhæng med en ret linje, en regressionslinje, som ses som  den sorte linje på @MKM.
 
 #figure(
   image("../img/data_regression.png", width: 60%),
   caption: [Afbildning af datapunkter om en regressionslinje, @fb2013],
 ) <MKM>
 
-På @MKM er den blå linje afstanden der ønskes minimeret. Der findes mange måder at mindske afstanden og finde parametrene. Vi bruger mindste kvadraters metode da det er en simpel og effektiv måde. Den tager højde for at datapunkter kan have forskellige fortegn og dermed udligne hinanden, dette gøres ved at tage kvadratet. Yderligere gør kvadratet også at større fejl spiller en større rolle end små fejl.
-Ved mindste kvadraters metode opstilles en anden funktion end den vi arbejder med, da det nu er parametrene som er i fokus. Hvis vi f.eks. ønsker at finde værdien for en funktion af en parameter, $g(x)=a$, så er fremgangsmåden følgende; vi starter med at finde summen af alle kvadrerede afvigelser mellem de målte data og funktionen, her er det så kun a vi kan ændre på for at gøre funktionen mindre:
-$ q(a) = (g(1)-"data"_1)^2 + (g(2)-"data"_2)^2 + (g(3)-"data"_3)^2 $
-Heraf kan $g(1), g(2) "&" g(3)$ skrives som a, hvilket er defineret ovenover ved $g(x)=a$. $1,2,3$ er tre eksempel datapunkter med tilhørende målte værdier; $"data"_1, "data"_2, "data"_3$. Så vil vi gerne differentiere funktionen, fordi vi ønsker at minimere funktionen da det er det som giver den bedst mulige funktion @fb2013. Vi differentierer funktionen og sætter den lig nul, ligesom da vi skulle finde minima af en funktion af flere variable. Nu gør vi det så kun med en variabel og med en førsteordens differentiation, men tanken bag er lidt det samme. Ved at løse:
-$ q'(a) = 0 $
-Finder man der hvor funktionen er mindst og heraf hvad $a$ som parameter bør være for at få mindst mulige kvadrater @fb2013.
+Regressionslinjen beskrives matematisk ved den lineære model i  @lineær_model:
+
+#math.equation(block: true, numbering: "(1)")[
+$ y = a x+b $
+]<lineær_model>
+
+Ved lineær regression optimeres parametrene $a$ og $b$, så modellen beskriver sammenhængen mellem $x$ og $y$ bedst muligt. Men hvad betyder bedst? Man kan f.eks. se på residualet, også kaldet afvigelsen, som er den lodrette afstand mellem modellens forudsigelse, $hat(y)_i$, og datapunktet, $y_i$, se  de blå streger i @MKM. Residualet beregnes ved: 
+$ r_i = hat(y)_i - y_i $
+$r_i$ er residualet for de $i$'te datapunkt. Den bedste rette linje er den som gør alle afvigelserne mindst mulig. Men ved udelukkende at kigge på forskelle i y-værdier, vil punkter hhv. over og under regressionslinjen udligne sig hinanden @fb2013. Derfor anvendes mindste kvadraters metode.
+
+== Mindste kvadrats metode
+Mindste kvadraters metode benyttes i denne opgave da det er den optimale minimeringsmetode til lineær fit af modeller. Ved at kvadrere afvigelserne bliver alle bidrag positive og formålet med mindste kvadraters metode bliver dermed at mindske summen af de kvadrerede afvigelser @fb2013. Samtidig får store fejl en større rolle i kvadratsummen end små fejl,  de vægte altså mere. 
+
+Ved mindste kvadraters metode opstilles en kvadratsumsfunktion $q$, som er en funktion af modellen parametre, mens datapunkterne er konstanter. For en simpel model med en parameter, $g(x)=a$, er kvadratsummen summen af de kvadrerede afvigelser mellem $g(x_i)$, modellens forudsigelse, og de målte værdier $y_i$.
+$ q(a) = (g(x_1) - y_1)^2 + (g(x_2) - y_2)^2 + dots.c + (g(x_n) - y_n)^2 $
+For at minimere afvigelsen differentieres funktionen, og den optimale parameterværdi findes ved $q'(a) = 0$
+Ved at løse ligningen findes den optimale værdi af $a$, som minimerer kvadratsummen @fb2013.
 
 == Mindste kvadrats metode med flere variable
 Udvider vi mindste kvadraters metode til at indeholde flere variable kan vi f.eks. omskrive funktion g til:
-$ g(x) = a_1 dot f_1(x) + a_2 dot f_2(x) $
-Hvoraf $f_1(x) = x^2$ og $f_2(x)=x$, men kan selvfølgelige være hvilken som helst given funktion som afhænger af x. Heraf er vores g(x) en funktion som afhænger af to parametre og af to funktioner som begge afhænger af x. Igen sætter vi q til at være summen af kvadraterne på afvigelserne:
+$ g(x,y) = a_1 dot x + a_2 dot y $
+Heraf er g(x) den funktion som afhænger af to parametre og af to variable. Igen sætter vi q til at være summen af kvadraterne på afvigelserne:
 
+//#math.equation(block: true, numbering: "(1)")[
+  $ q(a_1, a_2) = (g(x_1,y_1)-z_1)^2 +(g(x_2,y_2)-z_2)^2 +...+ (g(x_n,y_n)-z_n)^2 $
+//] <sum_kvadrat_afvigelser>
+
+
+Her betegner $z_i$ den målte outputværdi for det $i$'te datapunkt, svarende til $y_i$ i tilfældet med én variabel. Forskellen er nu at q er en funktion af to variable, som skal minimeres. Analytisk er det samme tilgang som med en parameter; funktionen partielt afledes mht. hhv. $a_1$ og $a_2$ hvorefter man løser @fb2013:
+$ (partial q)/(partial a_1) = 0, quad (partial q)/(partial a_2)=0 $
+
+Kvadratsumsfunktionen for en model med to parametre kan skrives som generel sumformel:
 #math.equation(block: true, numbering: "(1)")[
-  $ q(a_1, a_2) = (g(x_1)-y_1)^2 +(g(x_2)-y_2)^2 +...+ (g(x_n)-y_n)^2 $
-] <sum_kvadrat_afvigelser>
-
-
-Forskellen er nu at q er en funktion af to variable, som vi ønsker at finde minimum af. Dette gør vi ved at finde de partielle afledte mht. $a_1 "&" a_2$ @fb2013: 
-$ (partial q)/(partial a_1) "&" (partial q)/(partial a_2) $
-Hvorefter vi finder: 
-$ (partial q)/(partial a_1) = 0 \ (partial q)/(partial a_2)=0 $
-Dette kan også skrives som en mere generel formel:
-#math.equation(block: true, numbering: "(1)")[
-  $ q(a_1, a_2) = sum_(i=1)^n (g(x_i)-y_i)^2 $
+  $ q(a_1, a_2) = sum_(i=1)^n (g(x_i, y_i)-z_i)^2 $
 ] <MK_LF>
-
-Dette bliver generelle formel for mindste kvadraters metode med to parametre som skal optimeres. $q$ bliver til en funktion af parametrene $a_1, a_2$ fordi datapunkterne $x_1, y_1$ er faste konstanter. Her er $q(a_1, a_2)$ funktionen, n er antal datapunkter, $i = 1$ betyder at summationen starter ved datapunkt 1, altså $y_1 "og" x_1$ og til sidst er $(y_i - g(x_i))^2$ kvadrerede afvigelse for det i'te punkt @sum_kvadrat_afvigelser. 
+Her er $n$ antal datapunkter, og hvert led $(g(x_i, y_i)-z_i)^2$ er den kvadrerede afvigelse for det $i$'te datapunkt.
 
 == Matematikken bag Gradient Descent
-Gradient Descent er den mest basale optimeringsalgoritme. Den bruger direkte gradienten af en funktion til iterativt og numerisk at tilnærme sig minimum. Til forskel af at finde ekstrema analytisk, er at gradient descent har en numerisk tilgang som kun bruger førsteordens partielle afledte. Dette gør algoritmen meget hurtigere og den undgår ressourcekrævende beregninger af anden ordens partielle afledte. Det er en simpel, effektiv og anerkendt metode til at fit lineære modeller. Gradient descent formlen ser således ud:
+Gradient descent er en basal iterativ optimeringsalgoritme, som udelukkende bruger førsteordens partielle afledte, altså gradienten, til numerisk at tilnærme sig en funktions minimum. Algoritmens opdateringsformel ser således ud:
 #math.equation(block: true, numbering: "(1)")[
   $ x_(n+1) = x_n - alpha gradient f(x_n) $
 ] <GD_MATH>
 
-Her er $x_n$ den nuværende værdi, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learningrate, der tages hen mod minimum og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. Der står minus i formlen da gradienten peger i den retning hvor funktionen vokser mest, ved at trække den fra bevæger algoritmen sig modsat, altså i den retning hvor funktionen aftager mest hvilket er vejen til minimum.  \ 
+Her er $x_n$ det nuværende punkt, $x_(n+1)$ er den næste værdi, $alpha$ er skridtlængden, også kaldet learningrate, og $gradient f(x_n)$ er gradienten af funktionen i det nuværende punkt. Der står minus i formlen da gradienten peger i den retning hvor funktionen vokser mest, ved at trække den fra bevæger algoritmen sig modsat, altså i den retning hvor funktionen aftager mest.  \ 
 
-Gradient descent starter med en tilfældig værdi for $x$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at der er fundet et minimum. 
+Gradient descent starter med en tilfældig værdi for $x_n$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at der er fundet et minimum. 
 
 === Loss funktion
-Loss funktionen bruges i maskinlæring til at vurdere hvor godt en model passer til data. Jo mindre loss funktionen er, desto tættere på minimum. Gradient descents mål er at minimere loss funktionen, man vil altså gerne komme så tæt på at alle kvadrater for hvert datapunkt er lig 0. Alt efter hvilken model man vil tilpasse sin data til, bruges forskellige loss funktioner. Men da der i denne opgave arbejdes med lineær modeller, bruges mindste kvadraters loss funktion, se @MK_LF. 
+Loss-funktionen (også kaldet tabsfunktionen) bruges i maskinlæring til at vurdere, hvor godt en model passer til data: jo lavere værdi, desto bedre model. Valget af loss-funktionen afhænger af modellen og opgaven, da denne opgave arbejder med lineære modeller, bruges mindste kvadraters funktion i @MK_LF. Gradient descents mål er at minimere denne funktion, så summen af de kvadrerede afvigelser bliver minimeret mest muligt.  
 
 === Begrænsninger med Gradient Descent
-Selvom Gradient descent er en effektiv metode til at minimere loss funktionen for lineære modeller, så har den flere begrænsninger. En af de vigtigeste ting er at den er meget følsom overfor learningrate, $alpha$. Ved for lille learningrate konvergerer gradient descent rigtig langsomt, og bruger unødvendig tid og iterationer. Derimod ved en for stor learning rate risikerer man divergens, hvor gradient descent "hopper" over minimum. Gradient descent laver altså overshoot, og risikerer aldrig at ramme minimum, hvilket kort undersøges i analysen @IBM_GD .  \
-
-Yderligere er gradient descent ikke garanteret at finde det globale minimum, da den kan sætte sig fast i et lokalt minimum eller et saddelpunkt, hvor gradienten er nul. Startgættet kan derfor blive altafgørende for resultatet, hvilket er grunden til, at der findes videreudviklinger af den basale algoritme.
-Endelig kræver gradient descent, at funktionen er differentiabel. Rammes et punkt, hvor funktionen ikke er differentiabel, som ved et knæk, eksisterer gradienten ikke og algoritmen kan ikke beregne et nyt skridt.
+Selvom Gradient descent er en effektiv metode til at minimere loss-funktionen for lineære modeller, så har den flere begrænsninger. 
+Algoritmen er meget følsom overfor learningrate, $alpha$. ved for lille $alpha$ bruges unødige iterationer for at gradient descent når minimum. Derimod ved for stor $alpha$ risikerer man divergens, som betyder at algoritmen overshooter og tager for store skridt ift. bakkedalen, hvilket resulterer i at algoritmen ikke kan nå minimum @IBM_GD. 
+Gradient descent garanterer ikke at finde det globale minimum. Algoritmen kan sætte sig fast i lokalt minimum eller saddelpunkt, ved uheldig startværdi $x_n$. Til sidst kræver optimeringen at funktionen er differentiabel, da algoritmen ellers risikerer at ramme et udefineret punkt hvor gradienten ikke eksisterer.
