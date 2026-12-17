@@ -1,1 +1,3 @@
 Deraf kan man plotte en funktion med en variabel på et x-y graf, hvor x-aksen er den uafhængige variabel og y-aksen er den afhængige variabel, også kaldet funktionsværdien.
+
+Analytisk findes stationære punkter ved at løse, hvor gradienten er lig nulvektoren, hvorefter andensordens partielle afledte anvendes til at bestemme typen af ekstrema.
