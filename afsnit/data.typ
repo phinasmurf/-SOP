@@ -7,7 +7,7 @@ Programmet genererer inputdata til $x "og" y$ ved brug af: \
 
 Uniform giver en jævn fordeling i intervallet $[-5,5]$. Inputdata bliver brugt til at beregne den ideelle z-værdi: \
 ```python z_ideal = a*x+b*y ``` \
-$a$ og $b$ er sat i starten af programmet til $a=2, b=5$ sammen med antal datapunkter $n$: \
+$a$ og $b$ er sat i starten af programmet til $a=5, b=2$ sammen med antal datapunkter $n$: \
 
 ```python 
 a = 5 

@@ -104,17 +104,18 @@ Optimering spiller en central rolle i mange af de teknologier, der anvendes i da
   - Redegør for matematikken bag en optimeringsalgoritme (f.eks. gradient descent, Adam eller RMSprop) samt for brugen af optimering af multivariable funktioner i machine learning.
   - Generér data, som du kan analysere algoritmen ud fra.
   - Analysér, hvordan din valgte algoritme optimerer parametrene i en multivariabel model, og undersøg, hvordan dens evne til at finde en optimal model påvirkes af stigende støj i datasættet.
-  - Perspektivér til, hvordan optimering af multivariable funktioner anvendes til at træne mo- deller inden for machine learning.
+  - Perspektivér til, hvordan optimering af multivariable funktioner anvendes til at træne modeller inden for machine learning.
 
 #pagebreak()
 
 #align(center)[
     #title()
-    Josephine Holmbo Brandt \
+    Josephine Holmbo Brandt 3.m \
 Vejledere: Bo Larsen (bola) & Peter Snoer Jensen (psj) \
-H.C. Ørsted Gymnasium \
-Sidetal: \
-Antal tegn:
+Informatik B & Matematik A\
+H.C. Ørsted Gymnasium 2026/2027 \
+Sidetal: 19,2 sider \
+Antal tegn: 46.172 
 
 #image( "/img/forsideimg.png", width: 80%,
 ), \
@@ -125,7 +126,7 @@ Antal tegn:
 Opgaven undersøger hvordan partielle afledte og gradienter bruges til at minimere kvadratsumsafvigelsen for funktioner af to variable. Der redegøres for differentiation af funktioner af flere variable, ekstrema, mindste kvadraters metode og gradient descent.
 
 I analysen implementeres gradient descent i Python for at teste effekten af forskellige learningrates og stigende støj, på et syntetisk datasæt genereret ud fra en kendt lineær model. Algoritmen vurderes ud fra de målbare krav om den kan finde minimum for tabsfunktionen og hvor tæt på de oprindelige parametre den kommer. 
-Til sidst perspektiveres der til forskelle og ligheder af store machine learning (ML)-modeller som har flere millioner parametre og en 2-parameters funktion, hvoraf parameterne optimeres ved samme matematiske princip.
+Til sidst perspektiveres der til forskelle og ligheder af store machine learning (ML)-modeller som har flere millioner parametre og en 2-parameters funktion, hvoraf parametrene optimeres ved samme matematiske princip.
 
 Opgaven konkluderer at kvadratsumsafvigelsen kan minimeres ved at opstille en tabsfunktion over modellens parametre og iterativt følge den negative gradient mod minimum vha. gradient descent.
 
@@ -154,7 +155,7 @@ Formålet med opgaven er at undersøge det matematiske grundlag bag numerisk opt
 - Der vil blive redegjort for begreberne funktioner af flere variable og differentation af disse med henblik på bestemmelse af globale og lokale minima og maksima. 
 - Der vil blive redegjort for, matematikken bag en optimeringsalgoritme (f.eks. gradient descent, Adam eller RMSprop) samt for brugen af optimering af multivariable funktioner i machine learning.
 - Der vil blive genereret data, som algoritmen kan analyseres ud fra.
-- Der vil blive analyséret for, hvordan den valgte algoritme optimerer parametrene i en multivariabel model, og undersøges, hvordan dens evne til at finde en optimal model påvirkes af stigende støj i datasættet.
+- Der vil blive analyseret for, hvordan den valgte algoritme optimerer parametrene i en multivariabel model, og undersøges, hvordan dens evne til at finde en optimal model påvirkes af stigende støj i datasættet.
 - Der vil blive perspektiveret til, hvordan optimering af multivariable funktioner anvendes til at træne modeller inden for machine learning.
 
 = Metoder
@@ -164,7 +165,7 @@ Denne opgave tager udgangspunkt i hvordan man optimerer en funktion af to variab
 Matematikken bruges til at forstå og forklare hvordan en gradient descent algoritme fungerer. Det gøres med udgangspunkt i matematiske multivariable modeller og hvad funktioner af flere variable er. Der redegøres for hvordan partielle afledte bruges i gradientvektoren, som netop er kernen i hvordan algoritmen finder et minimum, da den bruges til at beskrive hældning og ekstrema. Matematikken viser tydeligt forskellen på en analytisk tilgang til at finde eksakt ekstrema i multivariable funktioner og en numerisk tilgang som finder ekstrema ved at tilnærme sig iterativt. Matematikken bruges til slut som grafisk analyse ved at bruge 2D- og 3D-grafer til at undersøge funktioner og tabslandskaber.
 
 == Informatik
-Informatik udgører den praktiske og eksperimentielle del af opgaven, hvor den matematiske teori omsættes til python-programmer. Der anvendes syntetisk datagenering, hvilket giver fuld kontrol af de sande parametre og støjniveau. Algoritmen implementeres iterativt  og afprøves gennem kontrollerede eksperimenter, hvor hyperparameterne, specielt learningrate, systematisk tunes, før effekten af stigende støj evalueres ud fra de faste og målbare kriterier, nøjagtighed og konvergens. 
+Informatik udgør den praktiske og eksperimentelle del af opgaven, hvor den matematiske teori omsættes til python-programmer. Der anvendes syntetisk datagenering, hvilket giver fuld kontrol af de sande parametre og støjniveau. Algoritmen implementeres iterativt  og afprøves gennem kontrollerede eksperimenter, hvor hyperparametrene, specielt learningrate, systematisk tunes, før effekten af stigende støj evalueres ud fra de faste og målbare kriterier, nøjagtighed og konvergens. 
 
 == Samspil mellem fagene og metodekritik 
 Sammenfattende bruges matematikken til at forstå optimeringsalgoritmen gradient descent, hvor informatik bruges til at undersøge hvordan den fungerer i praksis. Ved brug af kontrollerede eksperimenter fanges kompleksiteten i virkelig ML-modeller ikke - da der er stor forskel på et kontrolleret datasæt med to parametre, og et ukontrolleret datasæt med et ukendt mønster med mange parametre. Det er dog den valgte metode for bedst muligt at vise hvordan kernen i optimering virker. 
@@ -179,9 +180,9 @@ Sammenfattende bruges matematikken til at forstå optimeringsalgoritmen gradient
 
 #include "afsnit/konklusion.typ"
 
-Tegn: #total.characters
+//Tegn: #total.characters
 
-Ord: #total.words
+//Ord: #total.words
 ])
 
 
@@ -191,7 +192,7 @@ Ord: #total.words
 #pagebreak()
 = Bilag
 #bilag(
-  caption: ["Program til at lave 2 dimensionelle grafer"],
+  caption: [Program til at lave 2 dimensionelle grafer],
 )[
 ```
 import numpy as np
@@ -207,7 +208,7 @@ plt.show()
 ] <bilag_2dgrafer>
 \
 #bilag(
-  caption: ["Program til at lave 3 dimensionelle grafer" Ud fra matplotlib's programkode for afbildning af funktioner af flere variable, @matplot3d],
+  caption: [Program til at lave 3 dimensionelle grafer" Ud fra matplotlib's programkode for afbildning af funktioner af flere variable, @matplot3d],
 )[
 ```
 import numpy as np
@@ -296,7 +297,7 @@ plt.show()
 \
 #pagebreak()
 #bilag(
-  caption: ["Config fil til fælles variabel"],
+  caption: [Config fil til fælles variabel],
 )[
 ```
 1 NOISE = 0
@@ -406,7 +407,7 @@ plt.show()
 
 #pagebreak()
 #bilag(
-  caption: ["Visualisering af transponering af X"],
+  caption: [Visualisering af transponering af X],
 )[
   \
   $ X = mat(x_1, y_1; x_2, y_2; dots.v, dots.v; x_m, y_m) $ 

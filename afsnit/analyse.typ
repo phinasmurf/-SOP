@@ -7,7 +7,7 @@ Den høje minimumsværdi i kvadratsummen (omkring $10^6$ ved støj = 100, se @lf
 
 == Implementering af Gradient Descent
 Gradient descent algoritmen der bliver brugt er en modificeret version af Hoang Phong's algoritme @GD_algoritme. Modifikationerne har primært været omskrivning af formler og mere overskuelighed af programmet. Der er til sidst tilføjet et afsnit som plotter loss-landskabet for loss-funktionen. Programmet bruger de fire samme biblioteker som er gennemgået i 5. Data. Se bilag @GD_py_algoritme af programkode for hele gradient descent. \
-Programmet er delt op i 3 moduler, `theta_init`, `compute_cost` og `gradient_descent` for at gøre koden letlæselig og overskuelig. Datasættet fra `data.csv`-filen bliver indlæst vha. pandas biblioteket. Her bliver variablene, $(x,y)$, lavet til en 2D-matrix på formen $(m,2)$ og $z$ bliver til en output vektor kaldet $y$. Variabel navne skiftene sker for at holde variablene samlet under et overskueligt navn, hvilket fører til at programmet bliver mere letlæseligt hvis $z$ output skifter variabel navn. Data bliver indlæst som 1D- og 2D-matrixformer fremfor Python lister, fordi det gør beregninger for alle $n$-datapunkter hurtigere, da de kan beregnes som matrix multiplikation. \
+Programmet er delt op i 3 moduler, `theta_init`, `compute_cost` og `gradient_descent` for at gøre koden letlæselig og overskuelig. Datasættet fra `data.csv`-filen bliver indlæst vha. pandas biblioteket. Her bliver variablene, $(x,y)$, lavet til en 2D-matrix på formen $(m,2)$ og $z$ bliver til en output vektor kaldet $y$. Omdøbningen sker for at følge standardkonventionen i ML, hvor input samles i en matrix $X$ og output i en vektor $y$, hvilket gør koden mere overskuelig og letlæselig. Data bliver indlæst som 1D- og 2D-matrixformer fremfor Python lister, fordi det gør beregninger for alle $n$-datapunkter hurtigere, da de kan beregnes som matrix multiplikation. \
 Funktionen `theta_init` genererer tilfældige startgæt til $a$ og $b$ i intervallet $[-10, 10]$. Dette interval er bestemt ud fra modellens originale parametre på $a=5, b=2$, for at startgættet ikke er for langt væk. \
 
 ```python 
@@ -52,11 +52,11 @@ Ved summen over alle $m$ datapunkter og ganget med $1/m$ bliver de to partielle 
 $ (partial L )/(partial a) = (2/m) dot sum_(i=1)^m (x_i dot e_i) $
 $ (partial L )/(partial b) =  (2/m) dot sum_(i=1)^m (y_i dot e_i) $
 X matrixen $(x_i, y_i "data")$ multipliceret med error matrixen giver altså de partielle afledte som vektor, heraf gradienten. Inden X matrixen og error-matrixen kan matrixmultipliceres, transponeres $X$ matrixen fra $(m, 2)$ til $(2, m)$, se @transponeringX for visualisering af transponeringen, så den kan ganges med error på formen $(m,1)$. ved matrixmultiplikation fås:
-$ X^T dot "error" = mat(x_1 e_1+, x_2e_2 +, dots.h + x_m e_m; y_1 e_1+, y_2e_2+, dots.h + y_m e_m) $
+$ X^T dot "error" = mat(x_1 e_1+ x_2e_2 + dots.h + x_m e_m; y_1 e_1+ y_2e_2+ dots.h + y_m e_m) $
 Når denne $(2,1)$-matrix ganges med $2/m$ fås de to partielle afledte, altså gradientvektoren:
 $ 2/m (X^T dot "error") = mat(2/m (x_1 e_1 + x_2 e_2 + dots.h + x_m e_m); 2/m (y_1 e_1 + y_2 e_2 + dots.h + y_m e_m)) = vec((partial L)/(partial a), (partial L)/(partial b)) $
 
-Udtrykket ` 2/m (X.T @ error)` giver dermed gradientvektoren $vec((partial L)/(partial a), (partial L)/(partial b))$ med dimensionen $(2,1)$. I linje 3 ganges denne vektor med `learningrate` og trækkes fra `theta`, hvilket svarer direkte til opdateringsformlen for gradient descent, se @GD_MATH. Efter theta er opdateret så kan det nye residual kan udregnes, og loopet kører det givne antal iterationer. Til slut i loopet bliver parametrene $a$, $b$ og tabsværdien gemt for hver iteration, så algoritmens bevægelse kan følges i loss-landskabet senere.
+Udtrykket ` 2/m (X.T @ error)` giver dermed gradientvektoren $vec((partial L)/(partial a), (partial L)/(partial b))$ med dimensionen $(2,1)$. I linje 3 ganges denne vektor med `learningrate` og trækkes fra `theta`, hvilket svarer direkte til opdateringsformlen for gradient descent, se @GD_MATH. Når theta er opdateret, beregnes det nye residual og loopet kører det givne antal iterationer. Til slut i loopet bliver parametrene $a$, $b$ og tabsværdien gemt for hver iteration, så algoritmens bevægelse kan følges i loss-landskabet senere.
 Til sidst returneres parametrene, deres historik og tabsværdiens historik. \
 ```python  return theta, a_his, b_his, cost_list ``` \ 
 
@@ -73,7 +73,6 @@ Først visualiseres der en 2D-loss graf af tabsværdien, `cost_list`, over itera
 Her bruges den fælles variabel `NOISE` til at vise hvad støjen er på ved programmets kørsel. Dette udskiftes med det givne analyseelement, fx alpha eller antal iterationer.
 
 Der plottes også et 3D loss-landskab ved hjælp af NumPy's meshgrid, hvor tabsfunktionen beregnes over et 100x100-gitter i intervallet $[-10,10]$ for både $a$ og $b$, hvorefter algoritmens optimeringssti, altså `a_his`, `b_his` og  `cost_list` indtegnes oven på fladen. Afgrænsningen til $[-10,10]$ er valgt ud fra de oprindelige paramters værdi, $a=5, b=2$, så det tydeligt kan ses visuelt, hvis de estimerede paramter skubbes langt fra den sande model. Et $100 dot 100 dot m$ gitter er kun praktisk ved få parametre og en moderat datamængde, beregningsmængden vokser hurtigt og da tabsfunktioner med flere end to parametre ikke kan visualiseres direkte i et 3D rum.
-Gitteret er afgrænset til at være i intervallet $[-10, 10]$ fordi parametrene ligger indenfor dette interval. Dette gør at det bliver visuelt synligt i landskabet hvis algoritmen rammer langt væk fra de originale parametre. Derfor arbejdes der i analysen med 100 datapunkter pr. kørsel.
 
 == Optimering med forskellige parametre af algoritmen
 Startværdien har ikke betydning i denne analyse, da funktionen kun har et minimum. Gradient descent kommer altså altid til at pege mod det ene globale minimum. I funktioner hvor der er flere lokale minima, kan startværdien være afgørende for om gradient descent når at pege mod det globale minimum. Yderligere har antallet af iterationer effekt for om gradient descent når minimum. Der bliver dog analyseret for den optimale learningrate, som gør at gradient descent med sikkerhed kan finde minimum inden for det givne antal iterationer.
@@ -81,26 +80,24 @@ Startværdien har ikke betydning i denne analyse, da funktionen kun har et minim
 Til analysen af learningrate generes der et datasæt hvor støj sættes til 2. Dette giver gradient descent mulighed for at undersøge den underliggende sammenhæng uden væsentlig påvirkning af støjen i datasættet. \ Som redegjort for i redegørelsen er learningrate en kritisk parameter, og derfor testes både en lav, en passende og en høj værdi af $alpha$. Et scatterplot af data med `NOISE = 2` kan ses i @stoj2. Her er det tydeligt at det støjfyldte datasæt ligger lidt væk fra den oprindelig model, uden at have outliers der kan påvirke analysen.
 
 #figure(
-  image("/img/6.1/stoj2.png", width: 47%),
+  image("/img/6.1/stoj2.png", width: 62%),
   caption: [Scatterplot af data ved $"NOISE" = 2$],
 ) <stoj2>
 
 \ Gradient descent starter med at blive analyseret ud fra $alpha = 0,01$. Valget af 0,01 er baseret på at det er et klassisk valg når der arbejdes med små ML-modeller, samtidig med at algoritmen er programmeret til ikke at vokse med datasættet. Det er stort nok til at kunne nå minimum inden for 30 steps uden at være så stor at den divergerer. Den kan altså forventes at algoritmen konvergere stabilt og når minimum inden for 30 iterationer. Se @lf_0.01 for loss-værdiens graf af kvadratsum. pr. iteration:
 #figure(
-  image("/img/6.1/lf_alpha0.01.png", width: 70%),
+  image("/img/6.1/lf_alpha0.01.png", width: 62%),
   caption: [Lossværdi pr. iteration ved $alpha$=0.01],
 ) <lf_0.01>
-Her kan vi se at loss funktionen rammer minimum som forventet. Gradient descent finder frem til en matematisk model der er:
+Her kan vi se at loss funktionen rammer minimum som forventet. 
+
+Gradient descent finder frem til en matematisk model der er:
 $ f(x,y) = 4,91x + 2,13y $
 Hvilket er indenfor den nøjagtighedsgrænse og betyder at algoritmen har fundet det underliggende mønster. Det kan yderligere ses på @ll_0.01 af loss-landskabet at algoritmen konvergere pænt og roligt ned af bakken:
 #figure(
   image("/img/6.1/ll_alpha0.01.png", width: 60%),
   caption: [Loss-landskab ved $alpha$=0.01],
 ) <ll_0.01>
-
-\
-\
-\
 
 Sættes learningrate for højt, f.eks. $alpha = 0,12$, kan det forventes at gradient descent divergerer. Skridtene er altså for store til at ramme ned i bakkens minimum. Der er generet nye data ud fra samme matematiske model og gradient descent får lov til at køre.
 #grid(
@@ -123,7 +120,7 @@ Det kan ses på @lf_0.12 at kvadratsumsafvigelsen falder indtil omkring 7 iterat
 Det kan også ses på algoritmens estimerede parametergæt: 
 $ f(x,y) = -1,98x + -1,40y $
 Hvilket er langt over de $ plus.minus 0,5$ parametrerne måtte ligge fra den oprindelige model. 
-Til sidst, hvis $alpha$ er for lille, går det meget langsomt med at finde minimum. Det kan forventes at gradient descent ved en $alpha = 0,001$ konvergerer stabilt mod minimum, men tager for små skridt til at nå minimum på 30 iterationer. 
+Til sidst, hvis $alpha$ er for lille, går det meget langsomt med at finde minimum. Det kan forventes at gradient descent ved en $alpha = 0,001$ konvergerer stabilt mod minimum, men tager for små skridt til at nå minimum på 30 iterationer, se @ll_alpha0.001 . 
 #grid(
   columns: (1fr, 1fr),
   gutter: 8pt,
@@ -140,33 +137,31 @@ Til sidst, hvis $alpha$ er for lille, går det meget langsomt med at finde minim
   ) <lf_0.001>
   ]
 )
-\
-
-Der sker præcis det forventede, gradient descent når ikke til minimum på det givne antal iterationer. Gradient descents estimerede parametergæt bliver på:
+Der sker præcis det forventede, gradient descent når ikke minimum, se @lf_0.001, på det givne antal iterationer. Gradient descents estimerede parametergæt bliver på:
 $ f(x,y) = -2,53x + -2,42y $
-Som igen er langt over den nøjagtighedsgrænse der er sat. Det vil altså sige hverken modellen eller optimeringen er gået godt. Kun ved den rette learningrate blev optimeringen og modellen god. 
-
+Som igen er langt over den nøjagtighedsgrænse der er sat. Det vil altså sige hverken modellen eller optimeringen er gået godt. Kun ved den $alpha = 0.01$ blev optimeringen og modellen god. 
+#pagebreak()
 == Optimering uden støj
-Den mest effektive learningrate var $alpha = 0.01$, så det er den der bliver brugt i resten af analysen. Det vides derfor med sikkerhed også at gradient descent har mulighed for at ramme minimum, hvilket også er derfor at gradient descent får 30 iterationer. Gradient descent kunne se det underliggende mønster i et datasæt med en `NOISE = 2`. Deraf kan det forventes at ved ingen støj, så finder gradient descent minimum og forventeligt endnu tættere på den oprindelige model end da datasættet havde støj. Scatterplottet for datasæt uden støj er udelukkende prikker der ligger oven i hinanden, se @scatter0 . 
+I resten af analysen anvendes $alpha = 0.01$ og 30 iterationer da denne indstilling med sikkerhed kan nå minium. Gradient descent kunne se det underliggende mønster i et datasæt med en `NOISE = 2`. Deraf kan det forventes at ved ingen støj, så finder gradient descent minimum og forventeligt endnu tættere på den oprindelige model end da datasættet havde støj. Scatterplottet for datasæt uden støj er udelukkende prikker der ligger oven i hinanden, se @scatter0 . 
 #figure(
-    image("/img/6.2/scatter_stoj0.png", width: 60%),
+    image("/img/6.2/scatter_stoj0.png", width: 55%),
     caption: [Scatterplot ved støj = 0],
   ) <scatter0>
 
-Lader vi gradient descent køre, ses:
+Køres gradient descent ses bevægelsen på @ll_stoj0 og @lf_stoj0:
 #grid(
   columns: (1fr, 1fr),
   gutter: 8pt,
   [
   #figure(
-    image("/img/6.2/ll_stoj0.png", width: 95%),
+    image("/img/6.2/ll_stoj0.png", width: 100%),
     caption: [Loss-landskab, støj=0],
   ) <ll_stoj0>
   ],
 
   [
   #figure(
-    image("/img/6.2/lf_stoj0.png", width: 107%),
+    image("/img/6.2/lf_stoj0.png", width: 115%),
     caption: [Kvadratsum pr. iteration, støj=0],
   ) <lf_stoj0>
   ],
@@ -174,7 +169,9 @@ Lader vi gradient descent køre, ses:
 
 Her kan det altså ses at gradient descent rammer minimum og ender med parametre som er $0,1$ tæt på den oprindelige model:
 $ f(x,y) = 4,91x + 1,99y $
-Gradient descent finder altså minimum og kommer endnu tættere på den oprindelige funktion end ved `NOISE = 2` præcis som forventet. Køres algoritmen yderligere 4 gange med nye datasæt pr. kørsel, sikres det at det ikke udelukkende var én heldig kørsel, men at der tegner sig et mønster:
+Gradient descent finder altså minimum og kommer endnu tættere på den oprindelige funktion end ved `NOISE = 2` præcis som forventet. 
+
+Køres algoritmen yderligere 4 gange med nye datasæt pr. kørsel, sikres det at det ikke udelukkende var én heldig kørsel, men at der tegner sig et mønster, se @tabel-stoj0:
 
 #figure(
   table(
@@ -203,13 +200,15 @@ Når støjniveauet stiger, kan det forventes at jo mere støj der kommer, desto 
 Det kan forvente at et støjniveau på 10 ikke sætter gradient descent meget af kurs. Det er for det første grundet at de ideelle $z$-værdier spænder mellem $[-35,35]$, hvilket betyder at det lineære mønster stadig er tydeligt ift. støjen. Ydermere fordi støjen er normalfordelt omkring $0$, så vil positive og negative afvigelser i høj grad udligne sig selv henover $100$ datapunkter. På @scatter10 kan det ses at støjdata er længere væk fra de originale data end på @stoj2. 
 
 #figure(
-  image("/img/6.3/scatter_stoj10.png", width: 60%),
+  image("/img/6.3/scatter_stoj10.png", width: 62%),
   caption: [Scatterplot ved støj=10],
 ) <scatter10>
 
-Det bliver også tydeligt på scatterplottet at der er flere outliers ift. den oprindelige data. Køres gradient descent ender den med parametergættene:
+Det bliver også tydeligt på scatterplottet at der er flere outliers ift. den oprindelige data. 
+
+Køres gradient descent ender den med parametergættene:
 $ f(x,y) = 4,92x + 1,99y $
-Hvilket er inden for nøjagtighedsgrænsen, præcis som forventet. Yderligere ses det på kvadratsum pr. iteration grafen og loss-landskabet at gradient descent finder minimum:
+Hvilket er inden for nøjagtighedsgrænsen, præcis som forventet. På @ll_stoj10 og @lf_stoj10 ses det at gradient descent finder minimum:
 
 #grid(
   columns: (1fr, 1fr),
@@ -227,8 +226,8 @@ Hvilket er inden for nøjagtighedsgrænsen, præcis som forventet. Yderligere se
   ) <lf_stoj10>
   ]
 )
-#pagebreak()
-Køres der 4 gange mere ud fra nye data og samme støjniveau fås: 
+
+Se @tabel-stoj10 for de 4 kørslers resultater med samme støjniveau: 
 #figure(
   table(
     columns: (auto, 1fr, 1fr),
@@ -265,18 +264,18 @@ Parameterne $a$ og $b$ har rykket sig fra de oprindelige parameterværdier på $
   gutter: 8pt,
   [
   #figure(
-    image("/img/6.3/ll_stoj100.png", width: 96%),
+    image("/img/6.3/ll_stoj100.png", width: 100%),
     caption: [Loss-landskab, støj=100],
   ) <ll_stoj100>
   ],
   [
   #figure(
-  image("/img/6.3/lf_stoj100.png", width: 118%),
+  image("/img/6.3/lf_stoj100.png", width: 125%),
   caption: [Kvadratsum pr. iteration, støj=100],
   ) <lf_stoj100>
   ]
 )
-
+#pagebreak()
 Igen laves der nye datasæt fire gange mere og kører gradient descent for at se at der faktisk er et mønster, se @tabel-stoj100 for værdierne af parameterne $a$ og $b$ gennem fire kørsler:
 #figure(
   table(
@@ -295,31 +294,33 @@ Igen laves der nye datasæt fire gange mere og kører gradient descent for at se
   ),
   caption: [Estimerede værdier for $a$ og $b$, ved støj = 100],
 ) <tabel-stoj100>
-Her ses en generel tendens til at loss funktionen er blevet forskudt, ligesom det sås i den første kørsel. Kørsel nummer 4 skiller sig dog ud fra resten, ved at parameter $a$ er blevet dobbelt så stor. Det kan ses på loss landskabet at gradient descent rammer udover den givne afgrænsning på $[-10,10]$. Denne afgrænsning er der fordi det er inden for dette rum at det vides at parametergæt der ligger op ad den originale kommer til at være. Ud fra parameterværdien a i kørsel 4 kan det konkluderes ud fra @ll_stoj100test4 at minimum er blevet skubbet for loss funktion til netop en parameterværdi ($a = 10,54$) som er udenfor afgrænsningen. Ud fra loss funktionen kan det dog konkluderes at algoritmen finder et stabilt minimum uden at divergere, se @lf_stoj100test4.:
+Her ses en generel tendens til at loss funktionen er blevet forskudt, ligesom det sås i den første kørsel. Kørsel nummer 5 skiller sig dog ud fra resten, ved at parameter $a$ er blevet dobbelt så stor. Det kan ses på loss landskabet at gradient descent rammer udover den givne afgrænsning på $[-10,10]$. Denne afgrænsning er der fordi det er inden for dette rum at det vides at parametergæt der ligger op ad den originale kommer til at være. 
+På @ll_stoj100test4 ses det, at tabsfunktionens minimum i kørsel 5 er blevet skubbet ud til $a = 10,54$, som ligger uden for det afgrænsede område.
+Ud fra loss funktionen kan det dog konkluderes at algoritmen finder et stabilt minimum uden at divergere, se @lf_stoj100test4:
 #grid(
   columns: (1fr, 1fr),
   gutter: 8pt,
   [
   #figure(
     image("/img/6.3/ll_stoj100test4.png", width: 95%),
-    caption: [Loss-landskab, støj=100, kørsel 4],
+    caption: [Loss-landskab, støj=100, kørsel 5],
   ) <ll_stoj100test4>
   ],
 
   [
   #figure(
     image("/img/6.3/lf_stoj100test4.png", width: 113%),
-    caption: [Kvadratsum pr. iteration, støj=100, kørsel 4],
+    caption: [Kvadratsum pr. iteration, støj=100, kørsel 5],
   ) <lf_stoj100test4>
   ],
 )
-Generelt er det som forventet, der har bare været et datasæt med nogle kraftige positive eller negative x-værdier, som mindste kvadraters metoden straffer endnu kraftigere hvilket har resulteret i et ryk i tabsfunktionens minimum.  
+Generelt er det som forventet, der har bare været et datasæt med kraftige positive eller negative støjværdier, som mindste kvadraters metoden straffer endnu kraftigere hvilket har resulteret i et ryk i tabsfunktionens minimum.  
 
 === Optimering med støj niveau på 200
 Fordobles støjen til 200, kan det forventes at datasættet nu har for meget støj til at gradient descent finde de oprindelige parametre. Det forventes altså ikke at gradient descent kan finde det underliggende mønster i det givne støjfyldte datasæt, hvilket illustreres i @scatter200. Her ses det at der er et tydeligt mønster i den oprindelige data, men at det støjfyldte data ligger spredt meget mere tilfældigt. Selv ved flere kørsler kan det forventes at gradient descent ikke kan finde de oprindelige parametre.
 #figure(
   image("/img/6.3/scatter_stoj200.png", width: 60%),
-  caption: [Kvadratsum pr. iteration, støj=200],
+  caption: [Scatterplot, støj=200],
 ) <scatter200>
 Den første kørsel gav en matematisk model på: 
 $ f(x,y) = 4,17x + -1,97y $
@@ -342,7 +343,8 @@ Hvilket er langt tættere på end forventningen. Parameteren $a$ er kun $-0,83$ 
   ) <lf_stoj200>
   ],
 )
-For at være sikker på at der ikke tegner sig et lignende mønster som i første kørsel, men at den lavede forventning stadig holder og vil danne det sande mønster så kører gradient descent fire gange mere på fire forskellige datasæt, se @tabel-stoj200:
+#pagebreak()
+For at være sikker på at der ikke tegner sig et lignende mønster som i første kørsel, men at forventning stadig holder og vil danne det sande mønster så køres gradient descent fire gange mere på fire forskellige datasæt, se @tabel-stoj200:
 
 #figure(
   table(
@@ -361,14 +363,14 @@ For at være sikker på at der ikke tegner sig et lignende mønster som i først
   ),
   caption: [Estimerede værdier for $a$ og $b$, ved støj = 200],
 ) <tabel-stoj200>
-Det kan ses at der tegnes et mønster i at begge parameterværdierne afviger kraftigt, ofte med mere end $3$ og helt op til over $15$ fra de oprindelige værdier. Det er som forventet at det afviger med de lidt iver $3$ fra de oprindelige.
-På kørsel 2 kan det ses at $b$ værdien, på $b = 17,70$, ryger langt over det som den originale parameterværdi er på. På loss landskabet er der stadig en begrænsning på [-10,10] for området hvor loss tegnes. Men i kørsel 2 ligger b lang udover denne begrænsning, hvilket kan ses på loss-landskabet, hvor landskabet stopper, stien for parametrene fortsætter, se @ll_stoj200test2. Det ligner dog stadig at gradient konvergere og rammer sit forskudte minimum. 
+Det kan ses at der tegnes et mønster i at begge parameterværdierne afviger kraftigt, ofte med mere end $3$ og helt op til over $15$ fra de oprindelige værdier. Det er som forventet at det afviger med de lidt over $3$ fra de oprindelige.
+I kørsel 3 ligger $b = 17,70$ langt uden for afgrænsningen, hvilket kan ses i @ll_stoj200test2, hvor parameterstien fortsætter forbi kanten af det indtegnede loss-landskab.Det ligner dog at gradient konvergere og rammer sit forskudte minimum. 
 #figure(
   image("/img/6.3/ll_stoj200test2.png", width: 60%),
-  caption: [Loss-landskab, støj=200, kørsel 2],
+  caption: [Loss-landskab, støj=200, kørsel 3],
 ) <ll_stoj200test2>
 
 Det viser sig at tegne det mønster som var forventet, hvilket netop er derfor der bliver kørt samme algoritme på nye datasæt fire gange yderligere.
 
-Det kan altså konkluderes på baggrund af analysen af gradient descents evne til at finde underliggende mønstre i datasæt med stigende støj, at det  lykkedes algoritmen at finde minimum for tabsfunktion underordnet støjen. Det var dog ikke muligt ved meget støj at for algoritmen at finde den optimale model til datasættet.
+Det kan altså konkluderes på baggrund af analysen af gradient descents evne til at finde underliggende mønstre i datasæt med stigende støj, at det  lykkedes algoritmen at finde minimum for tabsfunktion underordnet støjen. Det var dog ikke muligt ved meget støj for algoritmen at finde den optimale model til datasættet.
 
