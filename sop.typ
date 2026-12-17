@@ -125,7 +125,7 @@ Antal tegn:
 Opgaven undersøger hvordan partielle afledte og gradienter bruges til at minimere kvadratsumsafvigelsen for funktioner af to variable. Der redegøres for differentiation af funktioner af flere variable, ekstrema, mindste kvadraters metode og gradient descent.
 
 I analysen implementeres gradient descent i Python for at teste effekten af forskellige learningrates og stigende støj, på et syntetisk datasæt genereret ud fra en kendt lineær model. Algoritmen vurderes ud fra de målbare krav om den kan finde minimum for tabsfunktionen og hvor tæt på de oprindelige parametre den kommer. 
-Til sidst perspektiveres der til forskelle og ligheder af store machine learning-modeller som har flere millioner parametre og en 2-parameters funktion, hvoraf parameterne optimeres ved samme matematiske princip.
+Til sidst perspektiveres der til forskelle og ligheder af store machine learning (ML)-modeller som har flere millioner parametre og en 2-parameters funktion, hvoraf parameterne optimeres ved samme matematiske princip.
 
 Opgaven konkluderer at kvadratsumsafvigelsen kan minimeres ved at opstille en tabsfunktion over modellens parametre og iterativt følge den negative gradient mod minimum vha. gradient descent.
 
@@ -144,9 +144,9 @@ Forsideillustration: Egen illustration, senere anvendt som @ll_stoj100 i analyse
 )
 #word-count(total => [
 = Indledning
-Optimering er et vigtigt redskab i vores samfund. Det anvendes til mange forskellige opgaver, alt fra hvordan man kan lave de sundeste müslibarer med den sammensætning af ingredienser som er billigst til billedgenkendelse i machine learning. Ved en machine learning-model på tusinde parametre er en analytisk tilgang ikke specielt effektiv, og det er her hvor optimeringen af multivariable funktioner kommer ind i billedet. Ved hjælp af partielle afledte kan optimeringsalgoritmer numerisk finde de bedste parametre til en model ud fra et datasæt. 
+Optimering er et vigtigt redskab i vores samfund. Det anvendes til mange forskellige opgaver, alt fra hvordan man kan lave de sundeste müslibarer med den sammensætning af ingredienser som er billigst til billedgenkendelse i machine learning (ML). Ved en ML-model på tusinde parametre er en analytisk tilgang ikke specielt effektiv, og det er her hvor optimeringen af multivariable funktioner kommer ind i billedet. Ved hjælp af partielle afledte kan optimeringsalgoritmer numerisk finde de bedste parametre til en model ud fra et datasæt. 
 
-Formålet med opgaven er at undersøge det matematiske grundlag bag numerisk optimering i machine learning. Dette gøres ved at analysere optimeringen af en funktion af to variable ved hjælp af mindste kvadraters metode. I opgaven bliver der således redegjort for funktioner af flere variable med fokus på partielle afledte og gradienter, og deres sammenhæng i optimeringsalgoritmen Gradient Descent. Herefter vil gradient descent algoritmen blive analyseret på syntetisk data med fokus på dens evne til at finde det underliggende mønster i et datasæt med stigende støj. Til slut bliver der perspektiveret til hvordan optimeringen af multivariable funktioner anvendes til træning af store machine learning-modeller.\
+Formålet med opgaven er at undersøge det matematiske grundlag bag numerisk optimering i ML. Dette gøres ved at analysere optimeringen af en funktion af to variable ved hjælp af mindste kvadraters metode. I opgaven bliver der således redegjort for funktioner af flere variable med fokus på partielle afledede og gradienter, og deres sammenhæng i optimeringsalgoritmen Gradient Descent. Herefter vil gradient descent algoritmen blive analyseret på syntetisk data med fokus på dens evne til at finde det underliggende mønster i et datasæt med stigende støj. Til slut bliver der perspektiveret til hvordan optimeringen af multivariable funktioner anvendes til træning af store ML-modeller.\
 
 *Hvordan kan jeg minimere kvadratsums afvigelsen ved funktioner af to variable ved hjælp af partiel afledte?* \
 
@@ -167,7 +167,7 @@ Matematikken bruges til at forstå og forklare hvordan en gradient descent algor
 Informatik udgører den praktiske og eksperimentielle del af opgaven, hvor den matematiske teori omsættes til python-programmer. Der anvendes syntetisk datagenering, hvilket giver fuld kontrol af de sande parametre og støjniveau. Algoritmen implementeres iterativt  og afprøves gennem kontrollerede eksperimenter, hvor hyperparameterne, specielt learningrate, systematisk tunes, før effekten af stigende støj evalueres ud fra de faste og målbare kriterier, nøjagtighed og konvergens. 
 
 == Samspil mellem fagene og metodekritik 
-Sammenfattende bruges matematikken til at forstå optimeringsalgoritmen gradient descent, hvor informatik bruges til at undersøge hvordan den fungerer i praksis. Ved brug af kontrollerede eksperimenter fanges kompleksiteten i virkelig machine learning-modeller ikke - da der er stor forskel på et kontrolleret datasæt med to parametre, og et ukontrolleret datasæt med et ukendt mønster med mange parametre. Det er dog den valgte metode for bedst muligt at vise hvordan kernen i optimering virker. 
+Sammenfattende bruges matematikken til at forstå optimeringsalgoritmen gradient descent, hvor informatik bruges til at undersøge hvordan den fungerer i praksis. Ved brug af kontrollerede eksperimenter fanges kompleksiteten i virkelig ML-modeller ikke - da der er stor forskel på et kontrolleret datasæt med to parametre, og et ukontrolleret datasæt med et ukendt mønster med mange parametre. Det er dog den valgte metode for bedst muligt at vise hvordan kernen i optimering virker. 
 
 #include "afsnit/redegørelse.typ"
 

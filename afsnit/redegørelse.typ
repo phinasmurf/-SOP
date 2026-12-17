@@ -99,7 +99,7 @@ Afgrænses et område funktionsmængden af en funktion, er det garanteret at fin
 Målet med optimering er at finde det globale minimum. På en uafgrænset definitionsmængde er det ikke garanteret at der findes globalt ekstremum, da $"Vm"(f) = ]-infinity ; infinity[ $. Ydermere skal man analytisk ved en afgrænset definitionsmængde finde og sammenligne alle lokale minima. Hvilket hurtigt bliver uoverskueligt eller endda umulige ved komplekse funktioner med mange bakker og dale. Derfor bruges en numerisk tilgang ved hjælp af optimeringsalgoritmer til at finde globalt minimum
 
 = Optimeringsalgoritme
-I maskinlæring anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. Maskinlærings-modeller har typisk tusindvis eller millioner af variable, hvilket gør det kompliceret og beregningsmæssigt uoverkommelig at finde alle ekstrema analytisk med andensordens partielle afledte. Derfor anvendes i praksis numeriske metoder, som er langt mere effektive og finder en tilstrækkelig præcis tilnærmelse af minimum. Optimeringsalgoritmer bygger på matematikken af multivariable funktioner med fokus på partielle afledte og gradienter. 
+I ML anvendes optimeringsalgoritmer til at finde de parametre, der giver den bedst mulige model ud fra store mængder data. ML-modeller har typisk tusindvis eller millioner af variable, hvilket gør det kompliceret og beregningsmæssigt uoverkommelig at finde alle ekstrema analytisk med andensordens partielle afledte. Derfor anvendes i praksis numeriske metoder, som er langt mere effektive og finder en tilstrækkelig præcis tilnærmelse af minimum. Optimeringsalgoritmer bygger på matematikken af multivariable funktioner med fokus på partielle afledte og gradienter. 
 
 == Lineær regression
 Regression er  måden man modellerer og undersøger sammenhængen mellem input og output på baggrund af data, for at forudsige nye værdier. Ved lineær regression beskrives denne sammenhæng med en ret linje, en regressionslinje, som ses som  den sorte linje på @MKM.
@@ -157,7 +157,7 @@ Her er $x_n$ det nuværende punkt, $x_(n+1)$ er den næste værdi, $alpha$ er sk
 Gradient descent starter med en tilfældig værdi for $x_n$ og beregner derefter gradienten i dette punkt. Derefter opdateres værdien af $x_n$ ved at trække gradienten fra den nuværende værdi, multipliceret med skridtlængden. Dette gentages indtil gradienten er tæt på nul, hvilket indikerer at der er fundet et minimum. 
 
 === Loss funktion
-Loss-funktionen (også kaldet tabsfunktionen) bruges i maskinlæring til at vurdere, hvor godt en model passer til data: jo lavere værdi, desto bedre model. Valget af loss-funktionen afhænger af modellen og opgaven, da denne opgave arbejder med lineære modeller, bruges mindste kvadraters funktion i @MK_LF. Gradient descents mål er at minimere denne funktion, så summen af de kvadrerede afvigelser bliver minimeret mest muligt.  
+Loss-funktionen (også kaldet tabsfunktionen) bruges i ML til at vurdere, hvor godt en model passer til data: jo lavere værdi, desto bedre model. Valget af loss-funktionen afhænger af modellen og opgaven, da denne opgave arbejder med lineære modeller, bruges mindste kvadraters funktion i @MK_LF. Gradient descents mål er at minimere denne funktion, så summen af de kvadrerede afvigelser bliver minimeret mest muligt.  
 
 === Begrænsninger med Gradient Descent
 Selvom Gradient descent er en effektiv metode til at minimere loss-funktionen for lineære modeller, så har den flere begrænsninger. 

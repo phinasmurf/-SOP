@@ -76,7 +76,7 @@ Der plottes også et 3D loss-landskab ved hjælp af NumPy's meshgrid, hvor tabsf
 Gitteret er afgrænset til at være i intervallet $[-10, 10]$ fordi parametrene ligger indenfor dette interval. Dette gør at det bliver visuelt synligt i landskabet hvis algoritmen rammer langt væk fra de originale parametre. Derfor arbejdes der i analysen med 100 datapunkter pr. kørsel.
 
 == Optimering med forskellige parametre af algoritmen
-Til at starte med har startværdien ikke en betydning i denne analyse, da funktionen kun har et minimum. Gradient descent kommer altså altid til at pege mod det ene globale minimum. I funktioner hvor der er flere lokale minima, kan startværdien være afgørende for om gradient descent når at pege mod det globale minimum. Yderligere har antallet af iterationer effekt for om gradient descent når minimum. Der bliver dog analyseret for den optimale learningrate, som gør at gradient descent med sikkerhed kan finde minimum inden for det givne antal iterationer.
+Startværdien har ikke betydning i denne analyse, da funktionen kun har et minimum. Gradient descent kommer altså altid til at pege mod det ene globale minimum. I funktioner hvor der er flere lokale minima, kan startværdien være afgørende for om gradient descent når at pege mod det globale minimum. Yderligere har antallet af iterationer effekt for om gradient descent når minimum. Der bliver dog analyseret for den optimale learningrate, som gør at gradient descent med sikkerhed kan finde minimum inden for det givne antal iterationer.
 
 Til analysen af learningrate generes der et datasæt hvor støj sættes til 2. Dette giver gradient descent mulighed for at undersøge den underliggende sammenhæng uden væsentlig påvirkning af støjen i datasættet. \ Som redegjort for i redegørelsen er learningrate en kritisk parameter, og derfor testes både en lav, en passende og en høj værdi af $alpha$. Et scatterplot af data med `NOISE = 2` kan ses i @stoj2. Her er det tydeligt at det støjfyldte datasæt ligger lidt væk fra den oprindelig model, uden at have outliers der kan påvirke analysen.
 
@@ -85,7 +85,7 @@ Til analysen af learningrate generes der et datasæt hvor støj sættes til 2. D
   caption: [Scatterplot af data ved $"NOISE" = 2$],
 ) <stoj2>
 
-\ Gradient descent starter med at blive analyseret ud fra $alpha = 0,01$. Valget af 0,01 er baseret på at det er et klassisk valg når der arbejdes med små machine learning modeller, samtidig med at algoritmen er programmeret til ikke at vokse med datasættet. Det er stort nok til at kunne nå minimum inden for 30 steps uden at være så stor at den divergerer. Den kan altså forventes at algoritmen konvergere stabilt og når minimum inden for 30 iterationer. Se @lf_0.01 for loss-værdiens graf af kvadratsum. pr. iteration:
+\ Gradient descent starter med at blive analyseret ud fra $alpha = 0,01$. Valget af 0,01 er baseret på at det er et klassisk valg når der arbejdes med små ML-modeller, samtidig med at algoritmen er programmeret til ikke at vokse med datasættet. Det er stort nok til at kunne nå minimum inden for 30 steps uden at være så stor at den divergerer. Den kan altså forventes at algoritmen konvergere stabilt og når minimum inden for 30 iterationer. Se @lf_0.01 for loss-værdiens graf af kvadratsum. pr. iteration:
 #figure(
   image("/img/6.1/lf_alpha0.01.png", width: 70%),
   caption: [Lossværdi pr. iteration ved $alpha$=0.01],
