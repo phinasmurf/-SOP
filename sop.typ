@@ -122,12 +122,13 @@ Antal tegn:
 
 #pagebreak()
 #heading(outlined: false, numbering: none)[Resumé]
-Opgaven undersøger hvordan partielle afledte og gradienter bruges i en optimeringsalgoritme til at optimere en funktion af flere variable ud fra et datasæt med stigende støj. Der bliver redegjort for differentiation af funktioner med flere variable hvorved partielle afledte, gradienter og ekstrema forklares.
+Opgaven undersøger hvordan partielle afledte og gradienter bruges til at minimere kvadratsumsafvigelsen for funktioner af to variable. Der redegøres for differentiation af funktioner af flere variable, ekstrema, mindste kvadraters metode og gradient descent.
 
-Der bliver produceret et program som genererer data ud fra en given matematisk model. Yderligere bliver der lagt støj ved brug af en normalfordeling til datasættet. Ud fra de generede data bliver der analyseret for optimeringsalgoritmen gradient descents evne til at finde minimum ved bestemte learning rates. Bagefter bliver gradient descent analyseret ud fra dens evne til at finde parametrene til den oprindelige model med stigende støj i datasættet. Analysen foregår ud fra gradient descents evne til at finde minimum og ud fra hvor tæt på den oprindelige model parameterne kommer.
-Til sidst perspektiveres brugen af optimering af multivariable til machine learning-modeller. Her er der fokus på forskelel og ligheder mellem optimering af en simpel model med to parametre og store modeller med tusindvis til millioner af parametre. 
+I analysen implementeres gradient descent i Python for at teste effekten af forskellige learningrates og stigende støj, på et syntetisk datasæt genereret ud fra en kendt lineær model. Algoritmen vurderes ud fra de målbare krav om den kan finde minimum for tabsfunktionen og hvor tæt på de oprindelige parametre den kommer. 
+Til sidst perspektiveres der til forskelle og ligheder af store machine learning-modeller som har flere millioner parametre og en 2-parameters funktion, hvoraf parameterne optimeres ved samme matematiske princip.
 
-Opgaven konkluderer at man kan minimere kvadratsums afvigelsen ved funktioner af to variable ved hjælp af partielle afledte ved at opstille en tabsfunktion over en matematisk models parametre og derved bruge gradientvektoren til numerisk at nærme sig minimum. Yderligere konkluderes det, at gradient descent kan finde det underliggende mønster i data ved lave støjniveauer, men at høje støjniveauer forskyder tabsfunktionens minimum og dermed forhindrer algoritmen i at finde de oprindelige parametre. Men det var stadig muligt for algoritmen at finde det forskudte minimum. Til slut konkluderes det at der er stor forskel på optimering af to parametre fremfor de tusinde til millioner af parametre som machine learning-modeller skal optimere, men at det grundlæggende matematiske princip bag ved optimering af to parametre er det samme ved store machine learning modeller.
+Opgaven konkluderer at kvadratsumsafvigelsen kan minimeres ved at opstille en tabsfunktion over modellens parametre og iterativt følge den negative gradient mod minimum vha. gradient descent.
+
 
 #pagebreak()
 #outline(title: "Indholdsfortegnelse")
